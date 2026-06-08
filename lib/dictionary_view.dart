@@ -21,13 +21,27 @@ class _DictionaryViewState extends State<DictionaryView> {
   final TextEditingController _undinianController = TextEditingController();
   final TextEditingController _notesController = TextEditingController();
   final TextEditingController _examplesController = TextEditingController();
-  final TextEditingController _customWordTypeController = TextEditingController(); // <-- HERE IT IS
+  final TextEditingController _customWordTypeController =
+      TextEditingController(); // <-- HERE IT IS
   String _selectedWordType = 'Noun';
+  final List<String> _selectedFilters = [];
 
-  List<String> _wordTypes = ['Noun', 'Verb', 'Adjective', 'Adverb', 'Pronoun', 'Preposition','Other...',];
+  List<String> _wordTypes = [
+    'Noun',
+    'Verb',
+    'Adjective',
+    'Adverb',
+    'Pronoun',
+    'Preposition',
+    'Other...',
+  ];
 
   // Global Text Style wrapper pointing out to your custom IPA Font asset mapping
-  final TextStyle _ipaStyle = const TextStyle(fontFamily: 'IPAFont', fontSize: 18, color: Colors.blueAccent);
+  final TextStyle _ipaStyle = const TextStyle(
+    fontFamily: 'IPAFont',
+    fontSize: 18,
+    color: Colors.blueAccent,
+  );
 
   @override
   void initState() {
@@ -38,16 +52,21 @@ class _DictionaryViewState extends State<DictionaryView> {
   // 2. UPDATED: Fetches entries AND dynamically merges unique database word types
   Future<void> _refreshList({String filter = ''}) async {
     setState(() => _isLoading = true);
-    
+
     // Fetch raw entry rows
     final data = await DatabaseHelper.instance.getEntries(searchVal: filter);
-    
+
     // Fetch unique custom word types from SQLite
     final dbWordTypes = await DatabaseHelper.instance.getUniqueWordTypes();
 
     // Baseline predefined array configuration
     final Set<String> mergedTypes = {
-      'Noun', 'Verb', 'Adjective', 'Adverb', 'Pronoun', 'Preposition'
+      'Noun',
+      'Verb',
+      'Adjective',
+      'Adverb',
+      'Pronoun',
+      'Preposition',
     };
 
     // Inject any new distinct types harvested from the database
@@ -57,8 +76,16 @@ class _DictionaryViewState extends State<DictionaryView> {
     final List<String> finalizedList = mergedTypes.toList()..sort();
     finalizedList.add('Other...');
 
+    // FILTER STEP: If filter chips are toggled, filter out anything that doesn't match
+    final List<Map<String, dynamic>> filteredData = data.where((item) {
+      if (_selectedFilters.isEmpty)
+        return true; // Show everything if no chips are selected
+      final String itemType = item['word_type'] ?? 'Unknown';
+      return _selectedFilters.contains(itemType);
+    }).toList();
+
     setState(() {
-      _entriesList = data;
+      _entriesList = filteredData;
       _wordTypes = finalizedList;
       _isLoading = false;
     });
@@ -72,7 +99,7 @@ class _DictionaryViewState extends State<DictionaryView> {
   }
 
   // DIALOG 1: NEW ENTRY ENTRY SUBMISSION FORM
-    void _showAddEntryDialog() {
+  void _showAddEntryDialog() {
     showDialog(
       context: context,
       builder: (dialogContext) {
@@ -84,27 +111,42 @@ class _DictionaryViewState extends State<DictionaryView> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    TextField(controller: _englishController, decoration: const InputDecoration(labelText: 'English Word')),
+                    TextField(
+                      controller: _englishController,
+                      decoration: const InputDecoration(
+                        labelText: 'English Word',
+                      ),
+                    ),
                     const SizedBox(height: 8),
                     TextField(
-                      controller: _undinianController, 
-                      style: const TextStyle(fontFamily: 'IPAFont'), 
-                      decoration: const InputDecoration(labelText: 'Undinian Phonemes (IPA)', hintText: 'e.g., /əˈloʊ.hɑː/'),
+                      controller: _undinianController,
+                      style: const TextStyle(fontFamily: 'IPAFont'),
+                      decoration: const InputDecoration(
+                        labelText: 'Undinian Phonemes (IPA)',
+                        hintText: 'e.g., /əˈloʊ.hɑː/',
+                      ),
                     ),
                     const SizedBox(height: 16),
-                    
+
                     // The Updated Dropdown
                     DropdownButtonFormField<String>(
                       value: _selectedWordType,
-                      items: _wordTypes.map((t) => DropdownMenuItem(value: t, child: Text(t))).toList(),
+                      items: _wordTypes
+                          .map(
+                            (t) => DropdownMenuItem(value: t, child: Text(t)),
+                          )
+                          .toList(),
                       onChanged: (val) {
                         setDialogState(() {
                           _selectedWordType = val ?? 'Noun';
                         });
                       },
-                      decoration: const InputDecoration(labelText: 'Word Type', border: OutlineInputBorder()),
+                      decoration: const InputDecoration(
+                        labelText: 'Word Type',
+                        border: OutlineInputBorder(),
+                      ),
                     ),
-                    
+
                     // DYNAMIC FIELD: Appears only when "Other..." is chosen from the combo box
                     if (_selectedWordType == 'Other...') ...[
                       const SizedBox(height: 8),
@@ -117,17 +159,32 @@ class _DictionaryViewState extends State<DictionaryView> {
                         ),
                       ),
                     ],
-                    
+
                     const SizedBox(height: 8),
-                    TextField(controller: _notesController, decoration: const InputDecoration(labelText: 'Grammar / Usage Notes'), maxLines: 2),
+                    TextField(
+                      controller: _notesController,
+                      decoration: const InputDecoration(
+                        labelText: 'Grammar / Usage Notes',
+                      ),
+                      maxLines: 2,
+                    ),
                     const SizedBox(height: 8),
-                    TextField(controller: _examplesController, decoration: const InputDecoration(labelText: 'Example Sentences'), maxLines: 3),
+                    TextField(
+                      controller: _examplesController,
+                      decoration: const InputDecoration(
+                        labelText: 'Example Sentences',
+                      ),
+                      maxLines: 3,
+                    ),
                   ],
                 ),
               ),
               actions: [
                 TextButton(
-                  onPressed: () { _clearForm(); Navigator.pop(dialogContext); },
+                  onPressed: () {
+                    _clearForm();
+                    Navigator.pop(dialogContext);
+                  },
                   child: const Text('Cancel'),
                 ),
                 ElevatedButton(
@@ -142,7 +199,6 @@ class _DictionaryViewState extends State<DictionaryView> {
     );
   }
 
-
   void _evaluateConstraints(BuildContext formCtx) async {
     final eng = _englishController.text.trim();
     final und = _undinianController.text.trim();
@@ -150,29 +206,45 @@ class _DictionaryViewState extends State<DictionaryView> {
     final notes = _notesController.text.trim();
     final examples = _examplesController.text.trim();
 
-  
     if (type == 'Other...') {
       final customInput = _customWordTypeController.text.trim();
-      
+
       if (customInput.isEmpty) {
         type = 'Unknown'; // Fallback if they left the custom field blank
       } else {
         // AUTOMATIC CAPITALIZATION: Forces 'particle' or 'PARTICLE' -> 'Particle'
-        type = customInput[0].toUpperCase() + customInput.substring(1).toLowerCase();
+        type =
+            customInput[0].toUpperCase() +
+            customInput.substring(1).toLowerCase();
       }
     }
 
-
-
     if (eng.isEmpty || und.isEmpty) return;
 
-    final existingRow = await DatabaseHelper.instance.checkDuplicateEntry(eng, und);
+    final existingRow = await DatabaseHelper.instance.checkDuplicateEntry(
+      eng,
+      und,
+    );
 
     if (existingRow != null) {
       if (!mounted) return;
-      _triggerOverwriteWarning(existingRow['id'], eng, und, type, notes, examples, formCtx);
+      _triggerOverwriteWarning(
+        existingRow['id'],
+        eng,
+        und,
+        type,
+        notes,
+        examples,
+        formCtx,
+      );
     } else {
-      await DatabaseHelper.instance.insertEntry(eng, und, type, notes, examples);
+      await DatabaseHelper.instance.insertEntry(
+        eng,
+        und,
+        type,
+        notes,
+        examples,
+      );
       _clearForm();
       if (formCtx.mounted) Navigator.pop(formCtx);
       _refreshList(filter: _searchController.text);
@@ -180,19 +252,42 @@ class _DictionaryViewState extends State<DictionaryView> {
   }
 
   // DIALOG 2: COMPLETE SYSTEM PROPERTY OVERWRITE CONFIRMATION MODAL
-  void _triggerOverwriteWarning(int existingId, String eng, String und, String type, String notes, String examples, BuildContext formCtx) {
+  void _triggerOverwriteWarning(
+    int existingId,
+    String eng,
+    String und,
+    String type,
+    String notes,
+    String examples,
+    BuildContext formCtx,
+  ) {
     showDialog(
       context: context,
       builder: (warnCtx) {
         return AlertDialog(
           title: const Text('Constraint Match Found'),
-          content: Text('The vocabulary term "$eng" or phone configuration "$und" already exists. Would you like to overwrite all properties for this mapping?'),
+          content: Text(
+            'The vocabulary term "$eng" or phone configuration "$und" already exists. Would you like to overwrite all properties for this mapping?',
+          ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(warnCtx), child: const Text('Cancel')),
+            TextButton(
+              onPressed: () => Navigator.pop(warnCtx),
+              child: const Text('Cancel'),
+            ),
             ElevatedButton(
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.orange, foregroundColor: Colors.white),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.orange,
+                foregroundColor: Colors.white,
+              ),
               onPressed: () async {
-                await DatabaseHelper.instance.updateEntry(existingId, eng, und, type, notes, examples);
+                await DatabaseHelper.instance.updateEntry(
+                  existingId,
+                  eng,
+                  und,
+                  type,
+                  notes,
+                  examples,
+                );
                 _clearForm();
                 if (warnCtx.mounted) Navigator.pop(warnCtx);
                 if (formCtx.mounted) Navigator.pop(formCtx);
@@ -207,7 +302,7 @@ class _DictionaryViewState extends State<DictionaryView> {
   }
 
   // DIALOG 3: DETAILED READ-ONLY PROFILE POPUP SCREEN DISPLAY
- // DIALOG: READ-ONLY DETAILS DISPLAY FEATURING EDIT AND DELETE ACTIONS
+  // DIALOG: READ-ONLY DETAILS DISPLAY FEATURING EDIT AND DELETE ACTIONS
   void _showDetailsPopup(Map<String, dynamic> item) {
     final docId = item['id'] as int;
     final docTitle = item['english'] ?? 'Definition';
@@ -221,7 +316,7 @@ class _DictionaryViewState extends State<DictionaryView> {
             children: [
               Expanded(
                 child: Text(
-                  docTitle, 
+                  docTitle,
                   style: const TextStyle(fontWeight: FontWeight.bold),
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -243,11 +338,14 @@ class _DictionaryViewState extends State<DictionaryView> {
                     tooltip: 'Delete Entry',
                     onPressed: () {
                       Navigator.pop(dialogContext); // Close details sheet panel
-                      _showDeleteConfirmationDialog(docId, docTitle); // Trigger confirmation modal
+                      _showDeleteConfirmationDialog(
+                        docId,
+                        docTitle,
+                      ); // Trigger confirmation modal
                     },
                   ),
                 ],
-              )
+              ),
             ],
           ),
           content: SingleChildScrollView(
@@ -255,20 +353,35 @@ class _DictionaryViewState extends State<DictionaryView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text('Undinian Phonetic Render:', style: TextStyle(color: Colors.grey, fontSize: 13)),
+                const Text(
+                  'Undinian Phonetic Render:',
+                  style: TextStyle(color: Colors.grey, fontSize: 13),
+                ),
                 Text(item['undinian'] ?? '', style: _ipaStyle),
                 const Divider(),
                 Text(
-                  'Grammatical Classification: ${item['word_type']}', 
+                  'Grammatical Classification: ${item['word_type']}',
                   style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 12),
-                const Text('Notes:', style: TextStyle(fontWeight: FontWeight.bold)),
-                Text(item['notes']?.isEmpty ?? true ? 'No notes available.' : item['notes']),
-                const SizedBox(height: 12),
-                const Text('Example Sentences:', style: TextStyle(fontWeight: FontWeight.bold)),
+                const Text(
+                  'Notes:',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
                 Text(
-                  item['example_sentences']?.isEmpty ?? true ? 'No example sentences logged.' : item['example_sentences'],
+                  item['notes']?.isEmpty ?? true
+                      ? 'No notes available.'
+                      : item['notes'],
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'Example Sentences:',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                Text(
+                  item['example_sentences']?.isEmpty ?? true
+                      ? 'No example sentences logged.'
+                      : item['example_sentences'],
                   style: const TextStyle(fontStyle: FontStyle.italic),
                 ),
               ],
@@ -276,7 +389,7 @@ class _DictionaryViewState extends State<DictionaryView> {
           ),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(dialogContext), 
+              onPressed: () => Navigator.pop(dialogContext),
               child: const Text('Dismiss'),
             ),
           ],
@@ -303,8 +416,9 @@ class _DictionaryViewState extends State<DictionaryView> {
       ),
       body: Column(
         children: [
+          // 1. SEARCH INPUT BLOCK
           Padding(
-            padding: const EdgeInsets.all(12.0),
+            padding: const EdgeInsets.fromLTRB(12.0, 12.0, 12.0, 4.0),
             child: TextField(
               controller: _searchController,
               onChanged: _onSearchChanged,
@@ -315,29 +429,95 @@ class _DictionaryViewState extends State<DictionaryView> {
               ),
             ),
           ),
+
+          // 2. NEW DYNAMIC MULTI-SELECT CHIPS FILTER BAR
+          Container(
+            height: 50,
+            padding: const EdgeInsets.symmetric(horizontal: 12.0),
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              children: _wordTypes.map((type) {
+                // Skip the "Other..." utility entry from being a standalone filter chip toggle
+                if (type == 'Other...') return const SizedBox.shrink();
+
+                final isSelected = _selectedFilters.contains(type);
+
+                return Padding(
+                  padding: const EdgeInsets.only(right: 8.0),
+                  child: FilterChip(
+                    label: Text(type),
+                    selected: isSelected,
+                    selectedColor: Colors.deepPurple.withOpacity(0.25),
+                    checkmarkColor: Colors.deepPurple,
+                    onSelected: (bool selected) {
+                      setState(() {
+                        if (selected) {
+                          _selectedFilters.add(
+                            type,
+                          ); // Append filter restriction
+                        } else {
+                          _selectedFilters.remove(
+                            type,
+                          ); // Drop filter restriction
+                        }
+                      });
+                      // Re-trigger refresh loop using the current text query value
+                      _refreshList(filter: _searchController.text);
+                    },
+                  ),
+                );
+              }).toList(),
+            ),
+          ),
+
+          const Divider(height: 1),
+
+          // 3. RESULT SET RENDERING ENGINE
           Expanded(
             child: _isLoading
                 ? const Center(child: CircularProgressIndicator())
                 : _entriesList.isEmpty
-                    ? const Center(child: Text('No dictionary coordinates found.'))
-                    : ListView.builder(
-                        itemCount: _entriesList.length,
-                        itemBuilder: (context, index) {
-                          final item = _entriesList[index];
-                          return Card(
-                            margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                            child: ListTile(
-                              title: Text(item['english'] ?? '', style: const TextStyle(fontWeight: FontWeight.bold)),
-                              // Applies our custom registered phonetic typography configuration block directly
-                              subtitle: Text(item['undinian'] ?? '', style: _ipaStyle),
-                              trailing: Chip(label: Text(item['word_type'] ?? '')),
-                              onTap: () => _showDetailsPopup(item), // Opens full read-only modal sheet layout
-                            ),
-);},),),],),);}
+                ? const Center(child: Text('No dictionary coordinates found.'))
+                : ListView.builder(
+                    itemCount: _entriesList.length,
+                    itemBuilder: (context, index) {
+                      final item = _entriesList[index];
+                      return Card(
+                        margin: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 4,
+                        ),
+                        child: ListTile(
+                          title: Text(
+                            item['english'] ?? '',
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                          subtitle: Text(
+                            item['undinian'] ?? '',
+                            style: _ipaStyle,
+                          ),
+                          trailing: Chip(label: Text(item['word_type'] ?? '')),
+                          onTap: () => _showDetailsPopup(item),
+                        ),
+                      );
+                    },
+                  ),
+          ),
+        ],
+      ),
+    );
+  }
 
-@override
-void dispose() {_searchController.dispose();_englishController.dispose();_undinianController.dispose();_notesController.dispose();_examplesController.dispose();_debounceTimer?.cancel();super.dispose();
-}
+  @override
+  void dispose() {
+    _searchController.dispose();
+    _englishController.dispose();
+    _undinianController.dispose();
+    _notesController.dispose();
+    _examplesController.dispose();
+    _debounceTimer?.cancel();
+    super.dispose();
+  }
 
   // ASYNC SAFE DELETE MODAL PROMPT WINDOW
   void _showDeleteConfirmationDialog(int id, String title) {
@@ -346,14 +526,19 @@ void dispose() {_searchController.dispose();_englishController.dispose();_undini
       builder: (confirmCtx) {
         return AlertDialog(
           title: const Text('Confirm Deletion'),
-          content: Text('Are you sure you want to permanently delete "$title" from the lexicon?'),
+          content: Text(
+            'Are you sure you want to permanently delete "$title" from the lexicon?',
+          ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(confirmCtx),
               child: const Text('Cancel'),
             ),
             ElevatedButton(
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.red, foregroundColor: Colors.white),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+                foregroundColor: Colors.white,
+              ),
               onPressed: () async {
                 final navigator = Navigator.of(confirmCtx);
                 final scaffoldMessenger = ScaffoldMessenger.of(context);
@@ -364,7 +549,9 @@ void dispose() {_searchController.dispose();_englishController.dispose();_undini
 
                 navigator.pop(); // Close out prompt panel display sheets
                 scaffoldMessenger.showSnackBar(
-                  SnackBar(content: Text('"$title" has been successfully removed.')),
+                  SnackBar(
+                    content: Text('"$title" has been successfully removed.'),
+                  ),
                 );
               },
               child: const Text('Delete'),
@@ -384,7 +571,7 @@ void dispose() {_searchController.dispose();_englishController.dispose();_undini
     _examplesController.text = item['example_sentences'] ?? '';
 
     final existingType = item['word_type'] ?? 'Noun';
-    
+
     // Check if the current saved database word type lives inside our preset list bounds
     if (_wordTypes.contains(existingType) && existingType != 'Other...') {
       _selectedWordType = existingType;
@@ -406,23 +593,37 @@ void dispose() {_searchController.dispose();_englishController.dispose();_undini
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    TextField(controller: _englishController, decoration: const InputDecoration(labelText: 'English Word')),
+                    TextField(
+                      controller: _englishController,
+                      decoration: const InputDecoration(
+                        labelText: 'English Word',
+                      ),
+                    ),
                     const SizedBox(height: 8),
                     TextField(
-                      controller: _undinianController, 
-                      style: const TextStyle(fontFamily: 'IPAFont'), 
-                      decoration: const InputDecoration(labelText: 'Undinian Phonemes (IPA)'),
+                      controller: _undinianController,
+                      style: const TextStyle(fontFamily: 'IPAFont'),
+                      decoration: const InputDecoration(
+                        labelText: 'Undinian Phonemes (IPA)',
+                      ),
                     ),
                     const SizedBox(height: 16),
                     DropdownButtonFormField<String>(
                       value: _selectedWordType,
-                      items: _wordTypes.map((t) => DropdownMenuItem(value: t, child: Text(t))).toList(),
+                      items: _wordTypes
+                          .map(
+                            (t) => DropdownMenuItem(value: t, child: Text(t)),
+                          )
+                          .toList(),
                       onChanged: (val) {
                         setDialogState(() {
                           _selectedWordType = val ?? 'Noun';
                         });
                       },
-                      decoration: const InputDecoration(labelText: 'Word Type', border: OutlineInputBorder()),
+                      decoration: const InputDecoration(
+                        labelText: 'Word Type',
+                        border: OutlineInputBorder(),
+                      ),
                     ),
                     if (_selectedWordType == 'Other...') ...[
                       const SizedBox(height: 8),
@@ -436,19 +637,37 @@ void dispose() {_searchController.dispose();_englishController.dispose();_undini
                       ),
                     ],
                     const SizedBox(height: 8),
-                    TextField(controller: _notesController, decoration: const InputDecoration(labelText: 'Grammar / Usage Notes'), maxLines: 2),
+                    TextField(
+                      controller: _notesController,
+                      decoration: const InputDecoration(
+                        labelText: 'Grammar / Usage Notes',
+                      ),
+                      maxLines: 2,
+                    ),
                     const SizedBox(height: 8),
-                    TextField(controller: _examplesController, decoration: const InputDecoration(labelText: 'Example Sentences'), maxLines: 3),
+                    TextField(
+                      controller: _examplesController,
+                      decoration: const InputDecoration(
+                        labelText: 'Example Sentences',
+                      ),
+                      maxLines: 3,
+                    ),
                   ],
                 ),
               ),
               actions: [
                 TextButton(
-                  onPressed: () { _clearForm(); Navigator.pop(editCtx); },
+                  onPressed: () {
+                    _clearForm();
+                    Navigator.pop(editCtx);
+                  },
                   child: const Text('Cancel'),
                 ),
                 ElevatedButton(
-                  style: ElevatedButton.styleFrom(backgroundColor: Colors.blue, foregroundColor: Colors.white),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blue,
+                    foregroundColor: Colors.white,
+                  ),
                   onPressed: () async {
                     final eng = _englishController.text.trim();
                     final und = _undinianController.text.trim();
@@ -458,14 +677,24 @@ void dispose() {_searchController.dispose();_englishController.dispose();_undini
                     String type = _selectedWordType;
                     if (type == 'Other...') {
                       final customInput = _customWordTypeController.text.trim();
-                      type = customInput.isEmpty ? 'Unknown' : customInput.toUpperCase() + customInput.substring(1).toLowerCase();
+                      type = customInput.isEmpty
+                          ? 'Unknown'
+                          : customInput.toUpperCase() +
+                                customInput.substring(1).toLowerCase();
                     }
 
                     if (eng.isEmpty || und.isEmpty) return;
 
                     // Direct system overwrite bypass call since we are explicitly editing this precise entry ID row
-                    await DatabaseHelper.instance.updateEntry(item['id'] as int, eng, und, type, notes, examples);
-                    
+                    await DatabaseHelper.instance.updateEntry(
+                      item['id'] as int,
+                      eng,
+                      und,
+                      type,
+                      notes,
+                      examples,
+                    );
+
                     _clearForm();
                     if (editCtx.mounted) Navigator.pop(editCtx);
                     _refreshList(filter: _searchController.text);
@@ -479,10 +708,4 @@ void dispose() {_searchController.dispose();_englishController.dispose();_undini
       },
     );
   }
-
-
-
-
-
-
 }
