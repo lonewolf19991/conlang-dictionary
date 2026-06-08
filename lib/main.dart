@@ -7,18 +7,13 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart'; // FFI library
 import 'dart:io';
 import 'dart:convert';
 
-
-
 void main() async {
-
-WidgetsFlutterBinding.ensureInitialized();
+  WidgetsFlutterBinding.ensureInitialized();
 
   if (Platform.isLinux || Platform.isWindows) {
     sqfliteFfiInit(); // Boot up FFI bindings
     databaseFactory = databaseFactoryFfi; // Re-route standard sqlite calls
   }
-
-
 
   // Trigger the database helper to open/create the database file before building UI
   final dbHelper = DatabaseHelper.instance;
@@ -33,9 +28,13 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      
       debugShowCheckedModeBanner: false,
-      
+
+      theme: ThemeData(
+        fontFamily:
+            'Charis', // Must match the family name in pubspec.yaml
+      ),
+
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
@@ -48,8 +47,7 @@ class MyApp extends StatelessWidget {
         Locale('en', 'US'), // Add languages your app supports
       ],
 
-      home: HomeScreen(),  
-     
+      home: HomeScreen(),
     );
   }
 }
@@ -77,8 +75,6 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-
-
 class QuillEditorPage extends StatefulWidget {
   const QuillEditorPage({super.key});
 
@@ -90,9 +86,7 @@ class QuillEditorPageState extends State<QuillEditorPage> {
   QuillController _controller = QuillController.basic();
   final TextEditingController _titleController = TextEditingController();
 
-
-
- // This function brings up the input pop-up window
+  // This function brings up the input pop-up window
   void _showSaveDialog() {
     showDialog(
       context: context,
@@ -114,15 +108,20 @@ class QuillEditorPageState extends State<QuillEditorPage> {
             ElevatedButton(
               onPressed: () async {
                 final title = _titleController.text.trim();
-                
+
                 if (title.isEmpty) {
                   return; // Don't save empty titles
                 }
 
-               // FIX: Save Rich Text formatting changes instead of raw stripped plaintext
-                final deltaJsonString = jsonEncode(_controller.document.toDelta().toJson());
+                // FIX: Save Rich Text formatting changes instead of raw stripped plaintext
+                final deltaJsonString = jsonEncode(
+                  _controller.document.toDelta().toJson(),
+                );
 
-                await DatabaseHelper.instance.insertDocument(title, deltaJsonString);
+                await DatabaseHelper.instance.insertDocument(
+                  title,
+                  deltaJsonString,
+                );
 
                 // Clean up and close popups
                 _titleController.clear();
@@ -141,7 +140,7 @@ class QuillEditorPageState extends State<QuillEditorPage> {
     );
   }
 
-// DIALOG 2: LOAD DOCUMENT SELECTOR LOGIC
+  // DIALOG 2: LOAD DOCUMENT SELECTOR LOGIC
   void _showLoadDialog() async {
     // 1. Fetch raw rows from SQLite
     final rawDocuments = await DatabaseHelper.instance.getAllDocuments();
@@ -171,34 +170,42 @@ class QuillEditorPageState extends State<QuillEditorPage> {
                           final docTitle = doc['title'] ?? 'Untitled';
 
                           return ListTile(
-                            leading: const Icon(Icons.description, color: Colors.blue),
+                            leading: const Icon(
+                              Icons.description,
+                              color: Colors.blue,
+                            ),
                             title: Text(docTitle),
                             trailing: IconButton(
                               icon: const Icon(Icons.delete, color: Colors.red),
                               onPressed: () => _showDeleteConfirmation(
-                                docId, 
-                                docTitle, 
+                                docId,
+                                docTitle,
                                 () {
                                   // This will now execute perfectly without crashing!
                                   setDialogState(() {
                                     documents.removeAt(index);
                                   });
-                                }
+                                },
                               ),
                             ),
                             onTap: () {
                               final rawContent = doc['content'] as String;
-                              
+
                               setState(() {
                                 try {
-                                  final List<dynamic> jsonDelta = jsonDecode(rawContent);
-                                  _controller.document = Document.fromJson(jsonDelta);
+                                  final List<dynamic> jsonDelta = jsonDecode(
+                                    rawContent,
+                                  );
+                                  _controller.document = Document.fromJson(
+                                    jsonDelta,
+                                  );
                                 } catch (e) {
-                                  _controller.document = Document()..insert(0, rawContent);
+                                  _controller.document = Document()
+                                    ..insert(0, rawContent);
                                 }
                                 _controller.updateSelection(
-                                  const TextSelection.collapsed(offset: 0), 
-                                  ChangeSource.local
+                                  const TextSelection.collapsed(offset: 0),
+                                  ChangeSource.local,
                                 );
                               });
 
@@ -224,21 +231,28 @@ class QuillEditorPageState extends State<QuillEditorPage> {
     );
   }
 
-void _showDeleteConfirmation(int id, String title, VoidCallback onDeleteSuccess) {
+  void _showDeleteConfirmation(
+    int id,
+    String title,
+    VoidCallback onDeleteSuccess,
+  ) {
     showDialog(
       context: context,
-      builder: (dialogContext) { // Changed to 'dialogContext' to prevent context mixing
+      builder: (dialogContext) {
+        // Changed to 'dialogContext' to prevent context mixing
         return AlertDialog(
           title: const Text('Confirm Delete'),
-          content: Text('Are you sure you want to permanently delete "$title"?'),
+          content: Text(
+            'Are you sure you want to permanently delete "$title"?',
+          ),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(dialogContext), 
+              onPressed: () => Navigator.pop(dialogContext),
               child: const Text('Cancel'),
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.red, 
+                backgroundColor: Colors.red,
                 foregroundColor: Colors.white,
               ),
               onPressed: () async {
@@ -248,13 +262,13 @@ void _showDeleteConfirmation(int id, String title, VoidCallback onDeleteSuccess)
 
                 // 2. Perform the database deletion operation
                 await DatabaseHelper.instance.deleteDocument(id);
-                
+
                 // 3. Update the file list array using your callback function
                 onDeleteSuccess();
-                
+
                 // 4. Safely close the window using your pre-captured navigator instance
-                navigator.pop(); 
-                
+                navigator.pop();
+
                 // 5. Show confirmation message safely
                 scaffoldMessenger.showSnackBar(
                   SnackBar(content: Text('"$title" deleted.')),
@@ -268,21 +282,17 @@ void _showDeleteConfirmation(int id, String title, VoidCallback onDeleteSuccess)
     );
   }
 
-
-
-
   @override
- Widget build(BuildContext context) {
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Quill Editor'),
         actions: [
-           IconButton(
+          IconButton(
             icon: const Icon(Icons.folder_open),
             tooltip: 'Load Document',
             onPressed: _showLoadDialog,
           ),
-
 
           // The new Save button right on the top bar
           IconButton(

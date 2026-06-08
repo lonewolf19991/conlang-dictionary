@@ -14,6 +14,7 @@ class DatabaseHelper {
   Future<Database> get database async {
     if (_database != null) return _database!;
     _database = await _initDatabase();
+    
     return _database!;
   }
 
@@ -27,20 +28,25 @@ class DatabaseHelper {
     // Open database and handle initial structure creation
     return await openDatabase(
       path,
-      version: 1,
+      version: 3,
       onCreate: _onCreate,
     );
   }
 
   // 5. Define your initial SQL tables here
   Future<void> _onCreate(Database db, int version) async {
+    // Legacy support blocks
     await db.execute('''
-      CREATE TABLE documents (
+      CREATE TABLE IF NOT EXISTS documents (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         title TEXT,
         content TEXT
       )
     ''');
+    
+    await _createDictionaryEntriesTable(db);
+
+
   }
 
 Future<int> insertDocument(String title, String contentJson) async {
@@ -54,6 +60,43 @@ Future<int> insertDocument(String title, String contentJson) async {
     conflictAlgorithm: ConflictAlgorithm.replace,
   );
 }
+
+Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
+    if (oldVersion < 3) {
+      await _createDictionaryEntriesTable(db);
+    }
+  }
+
+  Future<void> _createDictionaryEntriesTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS dictionary_entries (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        english TEXT UNIQUE,
+        undinian TEXT UNIQUE,
+        word_type TEXT,
+        notes TEXT,
+        example_sentences TEXT
+      )
+    ''');
+  }
+
+ // --- DICTIONARY ENTRIES EXECUTION QUERIES ---
+
+  // Check unique constraints across English or Undinian columns
+  Future<Map<String, dynamic>?> checkDuplicateEntry(String english, String undinian) async {
+    final db = await instance.database;
+    final results = await db.query(
+      'dictionary_entries',
+      where: 'english = ? OR undinian = ?',
+      whereArgs: [english, undinian],
+      limit: 1,
+    );
+    return results.isNotEmpty ? results.first : null;
+  }
+
+
+
+
 
 Future<List<Map<String, dynamic>>> getAllDocuments() async {
   final db = await instance.database;
