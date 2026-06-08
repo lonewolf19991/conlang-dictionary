@@ -207,12 +207,49 @@ class _DictionaryViewState extends State<DictionaryView> {
   }
 
   // DIALOG 3: DETAILED READ-ONLY PROFILE POPUP SCREEN DISPLAY
+ // DIALOG: READ-ONLY DETAILS DISPLAY FEATURING EDIT AND DELETE ACTIONS
   void _showDetailsPopup(Map<String, dynamic> item) {
+    final docId = item['id'] as int;
+    final docTitle = item['english'] ?? 'Definition';
+
     showDialog(
       context: context,
-      builder: (context) {
+      builder: (dialogContext) {
         return AlertDialog(
-          title: Text(item['english'] ?? 'Definition Breakdown', style: const TextStyle(fontWeight: FontWeight.bold)),
+          title: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Text(
+                  docTitle, 
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              Row(
+                children: [
+                  // 1. EDIT BUTTON ACTION HOOK
+                  IconButton(
+                    icon: const Icon(Icons.edit, color: Colors.blue),
+                    tooltip: 'Edit Entry',
+                    onPressed: () {
+                      Navigator.pop(dialogContext); // Close details sheet panel
+                      _showEditFormDialog(item); // Open edit preset form layout
+                    },
+                  ),
+                  // 2. DELETE BUTTON ACTION HOOK
+                  IconButton(
+                    icon: const Icon(Icons.delete, color: Colors.red),
+                    tooltip: 'Delete Entry',
+                    onPressed: () {
+                      Navigator.pop(dialogContext); // Close details sheet panel
+                      _showDeleteConfirmationDialog(docId, docTitle); // Trigger confirmation modal
+                    },
+                  ),
+                ],
+              )
+            ],
+          ),
           content: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -221,7 +258,10 @@ class _DictionaryViewState extends State<DictionaryView> {
                 const Text('Undinian Phonetic Render:', style: TextStyle(color: Colors.grey, fontSize: 13)),
                 Text(item['undinian'] ?? '', style: _ipaStyle),
                 const Divider(),
-                Text('Grammatical Classification: ${item['word_type']}', style: const TextStyle(fontWeight: FontWeight.w600)),
+                Text(
+                  'Grammatical Classification: ${item['word_type']}', 
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
                 const SizedBox(height: 12),
                 const Text('Notes:', style: TextStyle(fontWeight: FontWeight.bold)),
                 Text(item['notes']?.isEmpty ?? true ? 'No notes available.' : item['notes']),
@@ -235,7 +275,10 @@ class _DictionaryViewState extends State<DictionaryView> {
             ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Dismiss')),
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext), 
+              child: const Text('Dismiss'),
+            ),
           ],
         );
       },
@@ -293,4 +336,153 @@ class _DictionaryViewState extends State<DictionaryView> {
 );},),),],),);}
 
 @override
-void dispose() {_searchController.dispose();_englishController.dispose();_undinianController.dispose();_notesController.dispose();_examplesController.dispose();_debounceTimer?.cancel();super.dispose();}}
+void dispose() {_searchController.dispose();_englishController.dispose();_undinianController.dispose();_notesController.dispose();_examplesController.dispose();_debounceTimer?.cancel();super.dispose();
+}
+
+  // ASYNC SAFE DELETE MODAL PROMPT WINDOW
+  void _showDeleteConfirmationDialog(int id, String title) {
+    showDialog(
+      context: context,
+      builder: (confirmCtx) {
+        return AlertDialog(
+          title: const Text('Confirm Deletion'),
+          content: Text('Are you sure you want to permanently delete "$title" from the lexicon?'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(confirmCtx),
+              child: const Text('Cancel'),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.red, foregroundColor: Colors.white),
+              onPressed: () async {
+                final navigator = Navigator.of(confirmCtx);
+                final scaffoldMessenger = ScaffoldMessenger.of(context);
+
+                // Erase row execution query execution transaction loop
+                await DatabaseHelper.instance.deleteEntry(id);
+                _refreshList(filter: _searchController.text);
+
+                navigator.pop(); // Close out prompt panel display sheets
+                scaffoldMessenger.showSnackBar(
+                  SnackBar(content: Text('"$title" has been successfully removed.')),
+                );
+              },
+              child: const Text('Delete'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  // EDITS AN EXISTING ENTRY BY PRE-FILLING THE ENTRY FORM DIALOGUE
+  void _showEditFormDialog(Map<String, dynamic> item) {
+    // 1. Assign existing string values into text input fields
+    _englishController.text = item['english'] ?? '';
+    _undinianController.text = item['undinian'] ?? '';
+    _notesController.text = item['notes'] ?? '';
+    _examplesController.text = item['example_sentences'] ?? '';
+
+    final existingType = item['word_type'] ?? 'Noun';
+    
+    // Check if the current saved database word type lives inside our preset list bounds
+    if (_wordTypes.contains(existingType) && existingType != 'Other...') {
+      _selectedWordType = existingType;
+    } else {
+      // If it was a custom type, set dropdown to 'Other...' and load text fields
+      _selectedWordType = 'Other...';
+      _customWordTypeController.text = existingType;
+    }
+
+    // 2. Launch the standard submission dialog window (Using the exact same view build fields)
+    showDialog(
+      context: context,
+      builder: (editCtx) {
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+            return AlertDialog(
+              title: Text('Edit "${item['english']}"'),
+              content: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    TextField(controller: _englishController, decoration: const InputDecoration(labelText: 'English Word')),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: _undinianController, 
+                      style: const TextStyle(fontFamily: 'IPAFont'), 
+                      decoration: const InputDecoration(labelText: 'Undinian Phonemes (IPA)'),
+                    ),
+                    const SizedBox(height: 16),
+                    DropdownButtonFormField<String>(
+                      value: _selectedWordType,
+                      items: _wordTypes.map((t) => DropdownMenuItem(value: t, child: Text(t))).toList(),
+                      onChanged: (val) {
+                        setDialogState(() {
+                          _selectedWordType = val ?? 'Noun';
+                        });
+                      },
+                      decoration: const InputDecoration(labelText: 'Word Type', border: OutlineInputBorder()),
+                    ),
+                    if (_selectedWordType == 'Other...') ...[
+                      const SizedBox(height: 8),
+                      TextField(
+                        controller: _customWordTypeController,
+                        decoration: const InputDecoration(
+                          labelText: 'Enter Custom Word Type',
+                          hintText: 'e.g., Interjection, Particle',
+                          border: OutlineInputBorder(),
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 8),
+                    TextField(controller: _notesController, decoration: const InputDecoration(labelText: 'Grammar / Usage Notes'), maxLines: 2),
+                    const SizedBox(height: 8),
+                    TextField(controller: _examplesController, decoration: const InputDecoration(labelText: 'Example Sentences'), maxLines: 3),
+                  ],
+                ),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () { _clearForm(); Navigator.pop(editCtx); },
+                  child: const Text('Cancel'),
+                ),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(backgroundColor: Colors.blue, foregroundColor: Colors.white),
+                  onPressed: () async {
+                    final eng = _englishController.text.trim();
+                    final und = _undinianController.text.trim();
+                    final notes = _notesController.text.trim();
+                    final examples = _examplesController.text.trim();
+
+                    String type = _selectedWordType;
+                    if (type == 'Other...') {
+                      final customInput = _customWordTypeController.text.trim();
+                      type = customInput.isEmpty ? 'Unknown' : customInput.toUpperCase() + customInput.substring(1).toLowerCase();
+                    }
+
+                    if (eng.isEmpty || und.isEmpty) return;
+
+                    // Direct system overwrite bypass call since we are explicitly editing this precise entry ID row
+                    await DatabaseHelper.instance.updateEntry(item['id'] as int, eng, und, type, notes, examples);
+                    
+                    _clearForm();
+                    if (editCtx.mounted) Navigator.pop(editCtx);
+                    _refreshList(filter: _searchController.text);
+                  },
+                  child: const Text('Update Entry'),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
+
+
+
+
+
+}

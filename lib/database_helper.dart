@@ -170,7 +170,15 @@ Future<List<String>> getUniqueWordTypes() async {
     return List.generate(maps.length, (i) => maps[i]['word_type'] as String);
   }
 
-
+// NEW METHOD: Erases a single dictionary row matching the target ID
+  Future<int> deleteEntry(int id) async {
+    final db = await instance.database;
+    return await db.delete(
+      'dictionary_entries',
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
 
 
 
