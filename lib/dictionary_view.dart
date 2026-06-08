@@ -2,6 +2,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'database_helper.dart';
 import 'pdf_helper.dart';
+import 'csv_helper.dart';
+
 
 class DictionaryView extends StatefulWidget {
   final bool isSidebar;
@@ -635,6 +637,15 @@ class _DictionaryViewState extends State<DictionaryView> {
         appBar: AppBar(
           title: const Text('Standalone Dictionary Explorer'),
           actions: [
+             IconButton(
+              icon: const Icon(Icons.grid_on_rounded),
+              tooltip: 'Export CSV Spreadsheet',
+              onPressed: () => _showCsvOptionsDialog(),
+            ),
+
+
+
+
             // PRINTER ACTION ICON HOOK
             IconButton(
               icon: const Icon(Icons.print_rounded),
@@ -713,6 +724,61 @@ void _showPrintOptionsDialog() {
       },
     );
   }
+
+  void _showCsvOptionsDialog() {
+    showDialog(
+      context: context,
+      builder: (dialogCtx) {
+        return AlertDialog(
+          title: const Text('Export Dictionary to CSV'),
+          content: const Text(
+            'Choose whether you want to generate a CSV spreadsheet '
+            'of the complete dictionary records or only apply the '
+            'current filtered active search coordinates.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogCtx),
+              child: const Text('Cancel'),
+            ),
+            // CHOICE 1: Filtered Selection Dataset Only
+            TextButton(
+              onPressed: () async {
+                Navigator.pop(dialogCtx);
+                await CsvHelper.generateDictionaryCsv(
+                  entries: _entriesList, // Uses current list visible on screen
+                  isAll: false,
+                );
+              },
+              child: const Text('Filtered Only'),
+            ),
+            // CHOICE 2: Complete Global Data Logs
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.deepPurple,
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () async {
+                Navigator.pop(dialogCtx);
+                // Fetch unfiltered words directly from the database helper
+                final allEntries = await DatabaseHelper.instance.getEntries(
+                  searchVal: '',
+                );
+                await CsvHelper.generateDictionaryCsv(
+                  entries: allEntries,
+                  isAll: true,
+                );
+              },
+              child: const Text('Export Whole Dictionary'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+
+
 
 
 
