@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'database_helper.dart'; // Import your helper file
-import 'package:sqflite/sqflite.dart'; // Core library
-import 'package:sqflite_common_ffi/sqflite_ffi.dart'; // FFI library
+import 'database_helper.dart';
+import 'dictionary_view.dart';
+import 'package:sqflite/sqflite.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'dart:io';
 import 'dart:convert';
 
@@ -11,11 +12,10 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   if (Platform.isLinux || Platform.isWindows) {
-    sqfliteFfiInit(); // Boot up FFI bindings
-    databaseFactory = databaseFactoryFfi; // Re-route standard sqlite calls
+    sqfliteFfiInit();
+    databaseFactory = databaseFactoryFfi;
   }
 
-  // Trigger the database helper to open/create the database file before building UI
   final dbHelper = DatabaseHelper.instance;
   await dbHelper.database;
 
@@ -29,25 +29,15 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-
-      theme: ThemeData(
-        fontFamily:
-            'Charis', // Must match the family name in pubspec.yaml
-      ),
-
+      theme: ThemeData(fontFamily: 'IPAFont'),
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
-
-        // This line fixes the error:
         FlutterQuillLocalizations.delegate,
       ],
-      supportedLocales: const [
-        Locale('en', 'US'), // Add languages your app supports
-      ],
-
-      home: HomeScreen(),
+      supportedLocales: const [Locale('en', 'US')],
+      home: const HomeScreen(),
     );
   }
 }
@@ -58,17 +48,49 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Text Editor')),
+      appBar: AppBar(title: const Text('Main Menu')),
       body: Center(
-        child: ElevatedButton(
-          onPressed: () {
-            // This context now correctly sits inside the MaterialApp tree!
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (c) => const QuillEditorPage()),
-            );
-          },
-          child: const Text('Open Text Editor'),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            ElevatedButton.icon(
+              icon: const Icon(Icons.edit),
+              label: const Text('Open Text Editor'),
+              style: ElevatedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 12,
+                ),
+              ),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (c) => const QuillEditorPage()),
+                );
+              },
+            ),
+
+            const SizedBox(height: 24),
+
+            ElevatedButton.icon(
+              icon: const Icon(Icons.menu_book),
+              label: const Text('Open Dictionary Browser'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.deepPurple,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 12,
+                ),
+              ),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (c) => const DictionaryView()),
+                );
+              },
+            ),
+          ],
         ),
       ),
     );
@@ -86,7 +108,6 @@ class QuillEditorPageState extends State<QuillEditorPage> {
   QuillController _controller = QuillController.basic();
   final TextEditingController _titleController = TextEditingController();
 
-  // This function brings up the input pop-up window
   void _showSaveDialog() {
     showDialog(
       context: context,
@@ -102,18 +123,14 @@ class QuillEditorPageState extends State<QuillEditorPage> {
           ),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(context), // Close window
+              onPressed: () => Navigator.pop(context),
               child: const Text('Cancel'),
             ),
             ElevatedButton(
               onPressed: () async {
                 final title = _titleController.text.trim();
+                if (title.isEmpty) return;
 
-                if (title.isEmpty) {
-                  return; // Don't save empty titles
-                }
-
-                // FIX: Save Rich Text formatting changes instead of raw stripped plaintext
                 final deltaJsonString = jsonEncode(
                   _controller.document.toDelta().toJson(),
                 );
@@ -123,10 +140,9 @@ class QuillEditorPageState extends State<QuillEditorPage> {
                   deltaJsonString,
                 );
 
-                // Clean up and close popups
                 _titleController.clear();
                 if (mounted) {
-                  Navigator.pop(context); // Close dialog
+                  Navigator.pop(context);
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text('"$title" saved successfully!')),
                   );
@@ -140,14 +156,10 @@ class QuillEditorPageState extends State<QuillEditorPage> {
     );
   }
 
-  // DIALOG 2: LOAD DOCUMENT SELECTOR LOGIC
   void _showLoadDialog() async {
-    // 1. Fetch raw rows from SQLite
     final rawDocuments = await DatabaseHelper.instance.getAllDocuments();
-
     if (!mounted) return;
 
-    // 2. FIX: Convert the read-only DB list into a standard, modifiable Dart List
     final documents = List<Map<String, dynamic>>.from(rawDocuments);
 
     showDialog(
@@ -177,16 +189,12 @@ class QuillEditorPageState extends State<QuillEditorPage> {
                             title: Text(docTitle),
                             trailing: IconButton(
                               icon: const Icon(Icons.delete, color: Colors.red),
-                              onPressed: () => _showDeleteConfirmation(
-                                docId,
-                                docTitle,
-                                () {
-                                  // This will now execute perfectly without crashing!
-                                  setDialogState(() {
-                                    documents.removeAt(index);
-                                  });
-                                },
-                              ),
+                              onPressed: () =>
+                                  _showDeleteConfirmation(docId, docTitle, () {
+                                    setDialogState(() {
+                                      documents.removeAt(index);
+                                    });
+                                  }),
                             ),
                             onTap: () {
                               final rawContent = doc['content'] as String;
@@ -239,7 +247,6 @@ class QuillEditorPageState extends State<QuillEditorPage> {
     showDialog(
       context: context,
       builder: (dialogContext) {
-        // Changed to 'dialogContext' to prevent context mixing
         return AlertDialog(
           title: const Text('Confirm Delete'),
           content: Text(
@@ -256,20 +263,13 @@ class QuillEditorPageState extends State<QuillEditorPage> {
                 foregroundColor: Colors.white,
               ),
               onPressed: () async {
-                // 1. Capture the navigator instance BEFORE running the async database call
                 final navigator = Navigator.of(dialogContext);
                 final scaffoldMessenger = ScaffoldMessenger.of(context);
 
-                // 2. Perform the database deletion operation
                 await DatabaseHelper.instance.deleteDocument(id);
-
-                // 3. Update the file list array using your callback function
                 onDeleteSuccess();
 
-                // 4. Safely close the window using your pre-captured navigator instance
                 navigator.pop();
-
-                // 5. Show confirmation message safely
                 scaffoldMessenger.showSnackBar(
                   SnackBar(content: Text('"$title" deleted.')),
                 );
@@ -293,8 +293,6 @@ class QuillEditorPageState extends State<QuillEditorPage> {
             tooltip: 'Load Document',
             onPressed: _showLoadDialog,
           ),
-
-          // The new Save button right on the top bar
           IconButton(
             icon: const Icon(Icons.save),
             tooltip: 'Save Document',
@@ -327,6 +325,7 @@ class QuillEditorPageState extends State<QuillEditorPage> {
   @override
   void dispose() {
     _controller.dispose();
+    _titleController.dispose();
     super.dispose();
   }
 }
