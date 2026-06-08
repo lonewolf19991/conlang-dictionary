@@ -505,11 +505,17 @@ class _DictionaryViewState extends State<DictionaryView> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const Text(
-                'Undinian Lexicon Browser',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                'Undinian Lexicon Browser', 
+                style: TextStyle(
+                  fontWeight: FontWeight.bold, 
+                  fontSize: 16,
+                ),
               ),
               IconButton(
-                icon: const Icon(Icons.playlist_add, color: Colors.deepPurple),
+                icon: const Icon(
+                  Icons.playlist_add, 
+                  color: Colors.deepPurple,
+                ),
                 onPressed: _showAddEntryDialog,
                 tooltip: 'Add Entry',
               ),
@@ -517,7 +523,10 @@ class _DictionaryViewState extends State<DictionaryView> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 4.0),
+          padding: const EdgeInsets.symmetric(
+            horizontal: 12.0, 
+            vertical: 4.0,
+          ),
           child: TextField(
             controller: _searchController,
             onChanged: _onSearchChanged,
@@ -529,77 +538,91 @@ class _DictionaryViewState extends State<DictionaryView> {
             ),
           ),
         ),
-        Container(
-          height: 45,
-          padding: const EdgeInsets.symmetric(horizontal: 12.0),
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            children: _wordTypes.map((type) {
-              if (type == 'Other...') return const SizedBox.shrink();
-              final isSelected = _selectedFilters.contains(type);
-              return Padding(
-                padding: const EdgeInsets.only(right: 6.0),
-                child: FilterChip(
+        
+        // --- FIXED: CHANGED FROM SCROLLING LISTVIEW TO MULTI-LINE WRAP ---
+        Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: 12.0, 
+            vertical: 6.0,
+          ),
+          child: SizedBox(
+            width: double.maxFinite, // Forces Wrap to use all available width
+            child: Wrap(
+              spacing: 6.0, // Horizontal gap spacing between chips
+              runSpacing: 4.0, // Vertical gap spacing between wrapped lines
+              children: _wordTypes.map((type) {
+                if (type == 'Other...') return const SizedBox.shrink();
+                final isSelected = _selectedFilters.contains(type);
+                
+                return FilterChip(
                   label: Text(type, style: const TextStyle(fontSize: 12)),
                   selected: isSelected,
                   selectedColor: Colors.deepPurple.withOpacity(0.25),
                   checkmarkColor: Colors.deepPurple,
-                  padding: EdgeInsets.zero,
+                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6.0, 
+                    vertical: 2.0,
+                  ),
                   onSelected: (bool selected) {
                     setState(() {
-                      if (selected) {
-                        _selectedFilters.add(type);
-                      } else {
-                        _selectedFilters.remove(type);
+                      if (selected) { 
+                        _selectedFilters.add(type); 
+                      } else { 
+                        _selectedFilters.remove(type); 
                       }
                     });
                     _refreshList(filter: _searchController.text);
                   },
-                ),
-              );
-            }).toList(),
+                );
+              }).toList(),
+            ),
           ),
         ),
+        
         const Divider(height: 1),
         Expanded(
           child: _isLoading
               ? const Center(child: CircularProgressIndicator())
               : _entriesList.isEmpty
-              ? const Center(child: Text('No coordinates found.'))
-              : ListView.builder(
-                  itemCount: _entriesList.length,
-                  itemBuilder: (context, index) {
-                    final item = _entriesList[index];
-                    return Card(
-                      margin: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 4,
-                      ),
-                      child: ListTile(
-                        dense: true,
-                        title: Text(
-                          item['english'] ?? '',
-                          style: const TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                        subtitle: Text(
-                          item['undinian'] ?? '',
-                          style: _ipaStyle,
-                        ),
-                        trailing: Text(
-                          item['word_type'] ?? '',
-                          style: const TextStyle(
-                            color: Colors.grey,
-                            fontSize: 11,
+                  ? const Center(child: Text('No coordinates found.'))
+                  : ListView.builder(
+                      itemCount: _entriesList.length,
+                      itemBuilder: (context, index) {
+                        final item = _entriesList[index];
+                        return Card(
+                          margin: const EdgeInsets.symmetric(
+                            horizontal: 8, 
+                            vertical: 4,
                           ),
-                        ),
-                        onTap: () => _showDetailsPopup(item),
-                      ),
-                    );
-                  },
-                ),
+                          child: ListTile(
+                            dense: true,
+                            title: Text(
+                              item['english'] ?? '', 
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            subtitle: Text(
+                              item['undinian'] ?? '', 
+                              style: _ipaStyle,
+                            ),
+                            trailing: Text(
+                              item['word_type'] ?? '', 
+                              style: const TextStyle(
+                                color: Colors.grey, 
+                                fontSize: 11,
+                              ),
+                            ),
+                            onTap: () => _showDetailsPopup(item),
+                          ),
+                        );
+                      },
+                    ),
         ),
       ],
     );
+
     if (widget.isSidebar) {
       return Container(
         color: Theme.of(context).cardColor,
