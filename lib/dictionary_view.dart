@@ -24,7 +24,7 @@ class _DictionaryViewState extends State<DictionaryView> {
   final TextEditingController _customWordTypeController = TextEditingController(); // <-- HERE IT IS
   String _selectedWordType = 'Noun';
 
-  final List<String> _wordTypes = ['Noun', 'Verb', 'Adjective', 'Adverb', 'Pronoun', 'Preposition','Other...',];
+  List<String> _wordTypes = ['Noun', 'Verb', 'Adjective', 'Adverb', 'Pronoun', 'Preposition','Other...',];
 
   // Global Text Style wrapper pointing out to your custom IPA Font asset mapping
   final TextStyle _ipaStyle = const TextStyle(fontFamily: 'IPAFont', fontSize: 18, color: Colors.blueAccent);
@@ -35,11 +35,31 @@ class _DictionaryViewState extends State<DictionaryView> {
     _refreshList();
   }
 
+  // 2. UPDATED: Fetches entries AND dynamically merges unique database word types
   Future<void> _refreshList({String filter = ''}) async {
     setState(() => _isLoading = true);
+    
+    // Fetch raw entry rows
     final data = await DatabaseHelper.instance.getEntries(searchVal: filter);
+    
+    // Fetch unique custom word types from SQLite
+    final dbWordTypes = await DatabaseHelper.instance.getUniqueWordTypes();
+
+    // Baseline predefined array configuration
+    final Set<String> mergedTypes = {
+      'Noun', 'Verb', 'Adjective', 'Adverb', 'Pronoun', 'Preposition'
+    };
+
+    // Inject any new distinct types harvested from the database
+    mergedTypes.addAll(dbWordTypes);
+
+    // Keep "Other..." strictly appended to the very end of our selectable options
+    final List<String> finalizedList = mergedTypes.toList()..sort();
+    finalizedList.add('Other...');
+
     setState(() {
       _entriesList = data;
+      _wordTypes = finalizedList;
       _isLoading = false;
     });
   }
@@ -126,9 +146,23 @@ class _DictionaryViewState extends State<DictionaryView> {
   void _evaluateConstraints(BuildContext formCtx) async {
     final eng = _englishController.text.trim();
     final und = _undinianController.text.trim();
-    final type = _selectedWordType;
+    String type = _selectedWordType;
     final notes = _notesController.text.trim();
     final examples = _examplesController.text.trim();
+
+  
+    if (type == 'Other...') {
+      final customInput = _customWordTypeController.text.trim();
+      
+      if (customInput.isEmpty) {
+        type = 'Unknown'; // Fallback if they left the custom field blank
+      } else {
+        // AUTOMATIC CAPITALIZATION: Forces 'particle' or 'PARTICLE' -> 'Particle'
+        type = customInput[0].toUpperCase() + customInput.substring(1).toLowerCase();
+      }
+    }
+
+
 
     if (eng.isEmpty || und.isEmpty) return;
 

@@ -162,5 +162,16 @@ Future<int> deleteDocument(int id) async {
 }
 
 
+Future<List<String>> getUniqueWordTypes() async {
+    final db = await instance.database;
+    final List<Map<String, dynamic>> maps = await db.rawQuery(
+      "SELECT DISTINCT word_type FROM dictionary_entries WHERE word_type IS NOT NULL AND word_type != ''"
+    );
+    return List.generate(maps.length, (i) => maps[i]['word_type'] as String);
+  }
+
+
+
+
 
 }
