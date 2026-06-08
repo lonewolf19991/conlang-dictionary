@@ -1,6 +1,6 @@
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
-
+import 'dart:convert';
 
 class DatabaseHelper {
   // 1. Create a private constructor to enforce a singleton pattern
@@ -43,18 +43,22 @@ class DatabaseHelper {
     ''');
   }
 
-Future<int> insertDocument(String title, String content) async {
+Future<int> insertDocument(String title, String contentJson) async {
   final db = await instance.database;
   return await db.insert(
     'documents',
     {
       'title': title,
-      'content': content,
+      'content': contentJson,
     },
+    conflictAlgorithm: ConflictAlgorithm.replace,
   );
 }
 
-
+Future<List<Map<String, dynamic>>> getAllDocuments() async {
+  final db = await instance.database;
+  return await db.query('documents', orderBy: 'id DESC');
+}
 
 
 }

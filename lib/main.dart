@@ -5,6 +5,7 @@ import 'database_helper.dart'; // Import your helper file
 import 'package:sqflite/sqflite.dart'; // Core library
 import 'package:sqflite_common_ffi/sqflite_ffi.dart'; // FFI library
 import 'dart:io';
+import 'dart:convert';
 
 
 
@@ -86,7 +87,7 @@ class QuillEditorPage extends StatefulWidget {
 }
 
 class QuillEditorPageState extends State<QuillEditorPage> {
-  final QuillController _controller = QuillController.basic();
+  QuillController _controller = QuillController.basic();
   final TextEditingController _titleController = TextEditingController();
 
 
@@ -118,11 +119,10 @@ class QuillEditorPageState extends State<QuillEditorPage> {
                   return; // Don't save empty titles
                 }
 
-                // Convert the document to plain text (or use Delta json encoding)
-                final plainTextContent = _controller.document.toPlainText();
+               // FIX: Save Rich Text formatting changes instead of raw stripped plaintext
+                final deltaJsonString = jsonEncode(_controller.document.toDelta().toJson());
 
-                // Save to SQLite
-                await DatabaseHelper.instance.insertDocument(title, plainTextContent);
+                await DatabaseHelper.instance.insertDocument(title, deltaJsonString);
 
                 // Clean up and close popups
                 _titleController.clear();
@@ -141,6 +141,76 @@ class QuillEditorPageState extends State<QuillEditorPage> {
     );
   }
 
+// DIALOG 2: LOAD DOCUMENT SELECTOR LOGIC
+  void _showLoadDialog() async {
+    // 1. Fetch current rows from SQLite
+    final documents = await DatabaseHelper.instance.getAllDocuments();
+
+    if (!mounted) return;
+
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text('Load Document'),
+          content: documents.isEmpty
+              ? const Text('No saved documents found.')
+              : SizedBox(
+                  width: double.maxFinite,
+                  child: ListView.builder(
+                    shrinkWrap: true,
+                    itemCount: documents.length,
+                    itemBuilder: (context, index) {
+                      final doc = documents[index];
+                      return ListTile(
+                        leading: const Icon(Icons.description, color: Colors.blue),
+                        title: Text(doc['title'] ?? 'Untitled'),
+                        onTap: () {
+                          // 2. Decode the database string back into Delta records
+                          final rawContent = doc['content'] as String;
+                          
+                          try {
+                            final List<dynamic> jsonDelta = jsonDecode(rawContent);
+                            
+                            // 3. Rebuild controller document layer to inject the rich text
+                            setState(() {
+                              _controller = QuillController(
+                                document: Document.fromJson(jsonDelta),
+                                selection: const TextSelection.collapsed(offset: 0),
+                              );
+                            });
+                          } catch (e) {
+                            // Fallback if the database row was old plain text instead of JSON
+                            setState(() {
+                              _controller = QuillController(
+                                document: Document()..insert(0, rawContent),
+                                selection: const TextSelection.collapsed(offset: 0),
+                              );
+                            });
+                          }
+
+                          Navigator.pop(context); // Close dialog window
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text('Loaded "${doc['title']}"')),
+                          );
+                        },
+                      );
+                    },
+                  ),
+                ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Close'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+
+
 
 
   @override
@@ -149,6 +219,13 @@ class QuillEditorPageState extends State<QuillEditorPage> {
       appBar: AppBar(
         title: const Text('Quill Editor'),
         actions: [
+           IconButton(
+            icon: const Icon(Icons.folder_open),
+            tooltip: 'Load Document',
+            onPressed: _showLoadDialog,
+          ),
+
+
           // The new Save button right on the top bar
           IconButton(
             icon: const Icon(Icons.save),
