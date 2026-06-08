@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'database_helper.dart';
+import 'pdf_helper.dart';
 
 class DictionaryView extends StatefulWidget {
   final bool isSidebar;
@@ -623,6 +624,7 @@ class _DictionaryViewState extends State<DictionaryView> {
       ],
     );
 
+    // --- UPDATED CONDITIONAL WRAPPING RULES IN DICTIONARY_VIEW.DART ---
     if (widget.isSidebar) {
       return Container(
         color: Theme.of(context).cardColor,
@@ -630,10 +632,22 @@ class _DictionaryViewState extends State<DictionaryView> {
       );
     } else {
       return Scaffold(
-        appBar: AppBar(title: const Text('Standalone Dictionary Explorer')),
+        appBar: AppBar(
+          title: const Text('Standalone Dictionary Explorer'),
+          actions: [
+            // PRINTER ACTION ICON HOOK
+            IconButton(
+              icon: const Icon(Icons.print_rounded),
+              tooltip: 'Export / Print PDF',
+              onPressed: () => _showPrintOptionsDialog(),
+            ),
+            const SizedBox(width: 8),
+          ],
+        ),
         body: mainContentColumn,
       );
     }
+   // Ends Widget build
   }
 
   @override
@@ -647,4 +661,60 @@ class _DictionaryViewState extends State<DictionaryView> {
     _debounceTimer?.cancel();
     super.dispose();
   }
+
+void _showPrintOptionsDialog() {
+    showDialog(
+      context: context,
+      builder: (dialogCtx) {
+        return AlertDialog(
+          title: const Text('Export Dictionary to PDF'),
+          content: const Text(
+            'Choose whether you want to print the complete dictionary '
+            'or only apply the current filtered search items.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogCtx),
+              child: const Text('Cancel'),
+            ),
+            // CHOICE 1: Print Active Filter State Records Only
+            TextButton(
+              onPressed: () async {
+                Navigator.pop(dialogCtx);
+                // Entries array list is already alpha-sorted by english inside _refreshList
+                await PdfHelper.generateDictionaryPdf(
+                  entries: _entriesList, 
+                  printAll: false,
+                );
+              },
+              child: const Text('Filtered Only'),
+            ),
+            // CHOICE 2: Print Global Unfiltered Collection Rows
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.deepPurple,
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () async {
+                Navigator.pop(dialogCtx);
+                // Pull a raw complete copy sorted fresh from our SQLite helper class
+                final allEntries = await DatabaseHelper.instance.getEntries(
+                  searchVal: '',
+                );
+                await PdfHelper.generateDictionaryPdf(
+                  entries: allEntries, 
+                  printAll: true,
+                );
+              },
+              child: const Text('Print Whole Dictionary'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+
+
+
 }
