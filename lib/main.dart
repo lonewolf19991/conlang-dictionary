@@ -7,6 +7,8 @@ import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'dart:io';
 import 'dart:convert';
+import 'pdf_helper.dart';
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -282,6 +284,32 @@ class QuillEditorPageState extends State<QuillEditorPage> {
       appBar: AppBar(
         title: const Text('Quill Editor Workspace'),
         actions: [
+           // NEW WORKSPACE PRINT BUTTON
+          IconButton(
+            icon: const Icon(Icons.print_rounded),
+            tooltip: 'Print Document to PDF',
+            onPressed: () async {
+              // 1. Extract plain text straight from the Quill layer
+              final plainText = _controller.document.toPlainText().trim();
+              
+              if (plainText.isEmpty) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Cannot print an empty document!')),
+                );
+                return;
+              }
+
+              // 2. Fetch the active document title variable if it exists
+              final docTitle = _titleController.text.trim();
+
+              // 3. Fire the PDF document engine layout builder
+              await PdfHelper.generateDocumentPdf(
+                documentTitle: docTitle.isEmpty ? 'Undinian Document' : docTitle,
+                plainTextContent: plainText,
+              );
+            },
+          ),
+
           IconButton(
             icon: const Icon(Icons.folder_open),
             tooltip: 'Load Document',

@@ -27,11 +27,11 @@ class PdfHelper {
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               children: [
                 pw.Text(
-                  printAll 
-                      ? 'Undinian Lexicon - Full Edition' 
+                  printAll
+                      ? 'Undinian Lexicon - Full Edition'
                       : 'Undinian Lexicon - Filtered Selection',
                   style: pw.TextStyle(
-                    fontSize: 22, 
+                    fontSize: 22,
                     fontWeight: pw.FontWeight.bold,
                   ),
                 ),
@@ -47,15 +47,15 @@ class PdfHelper {
           // Core Data Layout Table
           pw.TableHelper.fromTextArray(
             headers: [
-              'English Definition', 
-              'Undinian Phonetics', 
-              'Type', 
-              'Notes & Examples'
+              'English Definition',
+              'Undinian Phonetics',
+              'Type',
+              'Notes & Examples',
             ],
             data: entries.map((item) {
               final notes = item['notes'] ?? '';
               final examples = item['example_sentences'] ?? '';
-              
+
               // Combine text blocks safely for the layout row column
               String details = notes;
               if (examples.isNotEmpty) {
@@ -71,7 +71,7 @@ class PdfHelper {
               ];
             }).toList(),
             headerStyle: pw.TextStyle(
-              fontWeight: pw.FontWeight.bold, 
+              fontWeight: pw.FontWeight.bold,
               color: PdfColors.white,
             ),
             headerDecoration: const pw.BoxDecoration(
@@ -94,6 +94,65 @@ class PdfHelper {
     await Printing.layoutPdf(
       onLayout: (PdfPageFormat format) async => pdf.save(),
       name: printAll ? 'Full_Dictionary.pdf' : 'Filtered_Dictionary.pdf',
+    );
+  }
+
+  // NEW METHOD: Generates a printable PDF from the text editor workspace
+  static Future<void> generateDocumentPdf({
+    required String documentTitle,
+    required String plainTextContent,
+  }) async {
+    final pdf = pw.Document();
+
+    // Load your registered IPA font asset for phonetic support
+    final fontData = await rootBundle.load(
+      'assets/fonts/charisRegular.ttf',
+    );
+    final ipaFont = pw.Font.ttf(fontData);
+
+    // Split text by newlines to handle paragraph separation gracefully
+    final List<String> paragraphs = plainTextContent.split('\n');
+
+    pdf.addPage(
+      pw.MultiPage(
+        pageFormat: PdfPageFormat.letter,
+        margin: const pw.EdgeInsets.all(54), // Elegant printing margins
+        build: (context) => [
+          // Document Header Title Block
+          pw.Text(
+            documentTitle.isEmpty ? 'Untitled Document' : documentTitle,
+            style: pw.TextStyle(
+              font: ipaFont,
+              fontSize: 26,
+              fontWeight: pw.FontWeight.bold,
+            ),
+          ),
+          pw.SizedBox(height: 4),
+          pw.Container(height: 2, color: PdfColors.grey300),
+          pw.SizedBox(height: 18),
+
+          // Paragraph Rendering Loop
+          ...paragraphs.map((text) {
+            return pw.Padding(
+              padding: const pw.EdgeInsets.only(bottom: 8.0),
+              child: pw.Text(
+                text,
+                style: pw.TextStyle(
+                  font: ipaFont,
+                  fontSize: 12,
+                  lineSpacing: 4, // Clean line spacing for readability
+                ),
+              ),
+            );
+          }),
+        ],
+      ),
+    );
+
+    // Open the native Linux system layout print preview frame
+    await Printing.layoutPdf(
+      onLayout: (PdfPageFormat format) async => pdf.save(),
+      name: '${documentTitle.replaceAll(' ', '_')}.pdf',
     );
   }
 }
