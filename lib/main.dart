@@ -55,7 +55,7 @@ class HomeScreen extends StatelessWidget {
           children: [
             ElevatedButton.icon(
               icon: const Icon(Icons.edit),
-              label: const Text('Open Text Editor'),
+              label: const Text('Open Text Editor Workspace'),
               style: ElevatedButton.styleFrom(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 24,
@@ -69,9 +69,7 @@ class HomeScreen extends StatelessWidget {
                 );
               },
             ),
-
             const SizedBox(height: 24),
-
             ElevatedButton.icon(
               icon: const Icon(Icons.menu_book),
               label: const Text('Open Dictionary Browser'),
@@ -86,7 +84,9 @@ class HomeScreen extends StatelessWidget {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (c) => const DictionaryView()),
+                  MaterialPageRoute(
+                    builder: (c) => const DictionaryView(isSidebar: false),
+                  ),
                 );
               },
             ),
@@ -105,8 +105,9 @@ class QuillEditorPage extends StatefulWidget {
 }
 
 class QuillEditorPageState extends State<QuillEditorPage> {
-  QuillController _controller = QuillController.basic();
+  final QuillController _controller = QuillController.basic();
   final TextEditingController _titleController = TextEditingController();
+  bool _isSidebarOpen = true;
 
   void _showSaveDialog() {
     showDialog(
@@ -143,9 +144,9 @@ class QuillEditorPageState extends State<QuillEditorPage> {
                 _titleController.clear();
                 if (mounted) {
                   Navigator.pop(context);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('"$title" saved successfully!')),
-                  );
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(SnackBar(content: Text('"$title" saved!')));
                 }
               },
               child: const Text('Save'),
@@ -198,7 +199,6 @@ class QuillEditorPageState extends State<QuillEditorPage> {
                             ),
                             onTap: () {
                               final rawContent = doc['content'] as String;
-
                               setState(() {
                                 try {
                                   final List<dynamic> jsonDelta = jsonDecode(
@@ -216,11 +216,7 @@ class QuillEditorPageState extends State<QuillEditorPage> {
                                   ChangeSource.local,
                                 );
                               });
-
                               Navigator.pop(context);
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text('Loaded "$docTitle"')),
-                              );
                             },
                           );
                         },
@@ -249,9 +245,7 @@ class QuillEditorPageState extends State<QuillEditorPage> {
       builder: (dialogContext) {
         return AlertDialog(
           title: const Text('Confirm Delete'),
-          content: Text(
-            'Are you sure you want to permanently delete "$title"?',
-          ),
+          content: Text('Delete "$title" permanently?'),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
@@ -263,14 +257,14 @@ class QuillEditorPageState extends State<QuillEditorPage> {
                 foregroundColor: Colors.white,
               ),
               onPressed: () async {
-                final navigator = Navigator.of(dialogContext);
-                final scaffoldMessenger = ScaffoldMessenger.of(context);
+                final nav = Navigator.of(dialogContext);
+                final messenger = ScaffoldMessenger.of(context);
 
                 await DatabaseHelper.instance.deleteDocument(id);
                 onDeleteSuccess();
 
-                navigator.pop();
-                scaffoldMessenger.showSnackBar(
+                nav.pop();
+                messenger.showSnackBar(
                   SnackBar(content: Text('"$title" deleted.')),
                 );
               },
@@ -286,7 +280,7 @@ class QuillEditorPageState extends State<QuillEditorPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Quill Editor'),
+        title: const Text('Quill Editor Workspace'),
         actions: [
           IconButton(
             icon: const Icon(Icons.folder_open),
@@ -298,26 +292,69 @@ class QuillEditorPageState extends State<QuillEditorPage> {
             tooltip: 'Save Document',
             onPressed: _showSaveDialog,
           ),
+          const VerticalDivider(
+            width: 20,
+            thickness: 1,
+            indent: 12,
+            endIndent: 12,
+          ),
+          IconButton(
+            icon: Icon(
+              _isSidebarOpen
+                  ? Icons.grid_view_rounded
+                  : Icons.view_sidebar_outlined,
+            ),
+            tooltip: 'Toggle Sidebar Dictionary',
+            onPressed: () => setState(() => _isSidebarOpen = !_isSidebarOpen),
+          ),
         ],
       ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            QuillSimpleToolbar(
-              controller: _controller,
-              config: const QuillSimpleToolbarConfig(),
-            ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: QuillEditor.basic(
+      body: Row(
+        children: [
+          Expanded(
+            child: Column(
+              children: [
+                QuillSimpleToolbar(
                   controller: _controller,
-                  config: const QuillEditorConfig(),
+                  config: const QuillSimpleToolbarConfig(),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: QuillEditor.basic(
+                      controller: _controller,
+                      config: const QuillEditorConfig(),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          GestureDetector(
+            onTap: () => setState(() => _isSidebarOpen = !_isSidebarOpen),
+            child: Container(
+              width: 12,
+              color: Colors.grey.withOpacity(0.1),
+              child: Center(
+                child: Icon(
+                  _isSidebarOpen ? Icons.chevron_right : Icons.chevron_left,
+                  size: 14,
+                  color: Colors.grey,
                 ),
               ),
             ),
-          ],
-        ),
+          ),
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeInOut,
+            width: _isSidebarOpen ? 380 : 0,
+            child: ClipRect(
+              child: _isSidebarOpen
+                  ? const DictionaryView(isSidebar: true)
+                  : const SizedBox.shrink(),
+            ),
+          ),
+        ],
       ),
     );
   }
