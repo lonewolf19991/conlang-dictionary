@@ -143,72 +143,130 @@ class QuillEditorPageState extends State<QuillEditorPage> {
 
 // DIALOG 2: LOAD DOCUMENT SELECTOR LOGIC
   void _showLoadDialog() async {
-    // 1. Fetch current rows from SQLite
-    final documents = await DatabaseHelper.instance.getAllDocuments();
+    // 1. Fetch raw rows from SQLite
+    final rawDocuments = await DatabaseHelper.instance.getAllDocuments();
 
     if (!mounted) return;
+
+    // 2. FIX: Convert the read-only DB list into a standard, modifiable Dart List
+    final documents = List<Map<String, dynamic>>.from(rawDocuments);
 
     showDialog(
       context: context,
       builder: (context) {
-        return AlertDialog(
-          title: const Text('Load Document'),
-          content: documents.isEmpty
-              ? const Text('No saved documents found.')
-              : SizedBox(
-                  width: double.maxFinite,
-                  child: ListView.builder(
-                    shrinkWrap: true,
-                    itemCount: documents.length,
-                    itemBuilder: (context, index) {
-                      final doc = documents[index];
-                      return ListTile(
-                        leading: const Icon(Icons.description, color: Colors.blue),
-                        title: Text(doc['title'] ?? 'Untitled'),
-                        onTap: () {
-                          // 2. Decode the database string back into Delta records
-                          final rawContent = doc['content'] as String;
-                          
-                          try {
-                            final List<dynamic> jsonDelta = jsonDecode(rawContent);
-                            
-                            // 3. Rebuild controller document layer to inject the rich text
-                            setState(() {
-                              _controller = QuillController(
-                                document: Document.fromJson(jsonDelta),
-                                selection: const TextSelection.collapsed(offset: 0),
-                              );
-                            });
-                          } catch (e) {
-                            // Fallback if the database row was old plain text instead of JSON
-                            setState(() {
-                              _controller = QuillController(
-                                document: Document()..insert(0, rawContent),
-                                selection: const TextSelection.collapsed(offset: 0),
-                              );
-                            });
-                          }
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+            return AlertDialog(
+              title: const Text('Load Document'),
+              content: documents.isEmpty
+                  ? const Text('No saved documents found.')
+                  : SizedBox(
+                      width: double.maxFinite,
+                      child: ListView.builder(
+                        shrinkWrap: true,
+                        itemCount: documents.length,
+                        itemBuilder: (context, index) {
+                          final doc = documents[index];
+                          final docId = doc['id'] as int;
+                          final docTitle = doc['title'] ?? 'Untitled';
 
-                          Navigator.pop(context); // Close dialog window
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('Loaded "${doc['title']}"')),
+                          return ListTile(
+                            leading: const Icon(Icons.description, color: Colors.blue),
+                            title: Text(docTitle),
+                            trailing: IconButton(
+                              icon: const Icon(Icons.delete, color: Colors.red),
+                              onPressed: () => _showDeleteConfirmation(
+                                docId, 
+                                docTitle, 
+                                () {
+                                  // This will now execute perfectly without crashing!
+                                  setDialogState(() {
+                                    documents.removeAt(index);
+                                  });
+                                }
+                              ),
+                            ),
+                            onTap: () {
+                              final rawContent = doc['content'] as String;
+                              
+                              setState(() {
+                                try {
+                                  final List<dynamic> jsonDelta = jsonDecode(rawContent);
+                                  _controller.document = Document.fromJson(jsonDelta);
+                                } catch (e) {
+                                  _controller.document = Document()..insert(0, rawContent);
+                                }
+                                _controller.updateSelection(
+                                  const TextSelection.collapsed(offset: 0), 
+                                  ChangeSource.local
+                                );
+                              });
+
+                              Navigator.pop(context);
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(content: Text('Loaded "$docTitle"')),
+                              );
+                            },
                           );
                         },
-                      );
-                    },
-                  ),
+                      ),
+                    ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Close'),
                 ),
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
+void _showDeleteConfirmation(int id, String title, VoidCallback onDeleteSuccess) {
+    showDialog(
+      context: context,
+      builder: (dialogContext) { // Changed to 'dialogContext' to prevent context mixing
+        return AlertDialog(
+          title: const Text('Confirm Delete'),
+          content: Text('Are you sure you want to permanently delete "$title"?'),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Close'),
+              onPressed: () => Navigator.pop(dialogContext), 
+              child: const Text('Cancel'),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red, 
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () async {
+                // 1. Capture the navigator instance BEFORE running the async database call
+                final navigator = Navigator.of(dialogContext);
+                final scaffoldMessenger = ScaffoldMessenger.of(context);
+
+                // 2. Perform the database deletion operation
+                await DatabaseHelper.instance.deleteDocument(id);
+                
+                // 3. Update the file list array using your callback function
+                onDeleteSuccess();
+                
+                // 4. Safely close the window using your pre-captured navigator instance
+                navigator.pop(); 
+                
+                // 5. Show confirmation message safely
+                scaffoldMessenger.showSnackBar(
+                  SnackBar(content: Text('"$title" deleted.')),
+                );
+              },
+              child: const Text('Delete'),
             ),
           ],
         );
       },
     );
   }
-
 
 
 
