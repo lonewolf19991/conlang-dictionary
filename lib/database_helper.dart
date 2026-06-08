@@ -60,5 +60,16 @@ Future<List<Map<String, dynamic>>> getAllDocuments() async {
   return await db.query('documents', orderBy: 'id DESC');
 }
 
+// Add this inside your DatabaseHelper class
+Future<int> deleteDocument(int id) async {
+  final db = await instance.database;
+  return await db.delete(
+    'documents',
+    where: 'id = ?',
+    whereArgs: [id],
+  );
+}
+
+
 
 }
