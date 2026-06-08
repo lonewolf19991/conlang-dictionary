@@ -58,7 +58,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Flutter Quill Demo')),
+      appBar: AppBar(title: const Text('Text Editor')),
       body: Center(
         child: ElevatedButton(
           onPressed: () {
@@ -68,7 +68,7 @@ class HomeScreen extends StatelessWidget {
               MaterialPageRoute(builder: (c) => const QuillEditorPage()),
             );
           },
-          child: const Text('Go to Another View'),
+          child: const Text('Open Text Editor'),
         ),
       ),
     );

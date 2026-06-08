@@ -95,6 +95,54 @@ Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
   }
 
 
+// Pure data row insert wrapper execution
+  Future<int> insertEntry(String eng, String und, String type, String notes, String examples) async {
+    final db = await instance.database;
+    return await db.insert(
+      'dictionary_entries',
+      {
+        'english': eng,
+        'undinian': und,
+        'word_type': type,
+        'notes': notes,
+        'example_sentences': examples,
+      },
+    );
+  }
+
+  // Overwrites all properties matching a target ID row reference
+  Future<int> updateEntry(int id, String eng, String und, String type, String notes, String examples) async {
+    final db = await instance.database;
+    return await db.update(
+      'dictionary_entries',
+      {
+        'english': eng,
+        'undinian': und,
+        'word_type': type,
+        'notes': notes,
+        'example_sentences': examples,
+      },
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
+
+  // Query engine filtered exclusively by the target language columns
+  Future<List<Map<String, dynamic>>> getEntries({String searchVal = ''}) async {
+    final db = await instance.database;
+    if (searchVal.isEmpty) {
+      return await db.query('dictionary_entries', orderBy: 'english ASC');
+    }
+    return await db.query(
+      'dictionary_entries',
+      where: 'english LIKE ? OR undinian LIKE ?',
+      whereArgs: ['%$searchVal%', '%$searchVal%'],
+      orderBy: 'english ASC',
+    );
+  }
+
+
+
 
 
 
