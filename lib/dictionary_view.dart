@@ -21,9 +21,10 @@ class _DictionaryViewState extends State<DictionaryView> {
   final TextEditingController _undinianController = TextEditingController();
   final TextEditingController _notesController = TextEditingController();
   final TextEditingController _examplesController = TextEditingController();
+  final TextEditingController _customWordTypeController = TextEditingController(); // <-- HERE IT IS
   String _selectedWordType = 'Noun';
 
-  final List<String> _wordTypes = ['Noun', 'Verb', 'Adjective', 'Adverb', 'Pronoun', 'Preposition'];
+  final List<String> _wordTypes = ['Noun', 'Verb', 'Adjective', 'Adverb', 'Pronoun', 'Preposition','Other...',];
 
   // Global Text Style wrapper pointing out to your custom IPA Font asset mapping
   final TextStyle _ipaStyle = const TextStyle(fontFamily: 'IPAFont', fontSize: 18, color: Colors.blueAccent);
@@ -51,7 +52,7 @@ class _DictionaryViewState extends State<DictionaryView> {
   }
 
   // DIALOG 1: NEW ENTRY ENTRY SUBMISSION FORM
-  void _showAddEntryDialog() {
+    void _showAddEntryDialog() {
     showDialog(
       context: context,
       builder: (dialogContext) {
@@ -67,16 +68,36 @@ class _DictionaryViewState extends State<DictionaryView> {
                     const SizedBox(height: 8),
                     TextField(
                       controller: _undinianController, 
-                      style: const TextStyle(fontFamily: 'IPAFont'), // IPA preview while typing inside form
+                      style: const TextStyle(fontFamily: 'IPAFont'), 
                       decoration: const InputDecoration(labelText: 'Undinian Phonemes (IPA)', hintText: 'e.g., /əˈloʊ.hɑː/'),
                     ),
                     const SizedBox(height: 16),
+                    
+                    // The Updated Dropdown
                     DropdownButtonFormField<String>(
                       value: _selectedWordType,
                       items: _wordTypes.map((t) => DropdownMenuItem(value: t, child: Text(t))).toList(),
-                      onChanged: (val) => setDialogState(() => _selectedWordType = val ?? 'Noun'),
+                      onChanged: (val) {
+                        setDialogState(() {
+                          _selectedWordType = val ?? 'Noun';
+                        });
+                      },
                       decoration: const InputDecoration(labelText: 'Word Type', border: OutlineInputBorder()),
                     ),
+                    
+                    // DYNAMIC FIELD: Appears only when "Other..." is chosen from the combo box
+                    if (_selectedWordType == 'Other...') ...[
+                      const SizedBox(height: 8),
+                      TextField(
+                        controller: _customWordTypeController,
+                        decoration: const InputDecoration(
+                          labelText: 'Enter Custom Word Type',
+                          hintText: 'e.g., Interjection, Particle, Conjunction',
+                          border: OutlineInputBorder(),
+                        ),
+                      ),
+                    ],
+                    
                     const SizedBox(height: 8),
                     TextField(controller: _notesController, decoration: const InputDecoration(labelText: 'Grammar / Usage Notes'), maxLines: 2),
                     const SizedBox(height: 8),
@@ -100,6 +121,7 @@ class _DictionaryViewState extends State<DictionaryView> {
       },
     );
   }
+
 
   void _evaluateConstraints(BuildContext formCtx) async {
     final eng = _englishController.text.trim();
