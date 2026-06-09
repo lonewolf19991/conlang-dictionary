@@ -495,98 +495,116 @@ class QuillEditorPageState extends State<QuillEditorPage> {
     }
 
     // Opens a clean scrollable diagnostic panel sheet at the bottom
-    showModalBottomSheet(
-      context: context,
-      builder: (sheetCtx) {
-        return Container(
-          padding: const EdgeInsets.all(16.0),
-          height: 350,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'English Analysis Findings (${errors.length})',
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18,
-                  color: Colors.deepPurple,
+    
+    showDialog(
+  context: context,
+  builder: (dialogCtx) {
+    return Dialog(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12.0),
+      ),
+      child: Container(
+        padding: const EdgeInsets.all(16.0),
+        constraints: const BoxConstraints(maxHeight: 500, maxWidth: 600),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'English Analysis Findings (${errors.length})',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18,
+                    color: Colors.deepPurple,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 8),
-              const Divider(),
-              Expanded(
-                child: ListView.builder(
-                  itemCount: errors.length,
-                  itemBuilder: (context, index) {
-                    final err = errors[index];
-                    return Card(
-                      margin: const EdgeInsets.symmetric(vertical: 4.0),
-                      color: Colors.red.shade50,
-                      child: ListTile(
-                        title: Text(
-                          err.message,
-                          style: const TextStyle(fontWeight: FontWeight.w600),
-                        ),
-                        subtitle: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const SizedBox(height: 4),
-                            Text(
-                              'Context: "...${err.contextText}..."',
-                              style: const TextStyle(
-                                fontStyle: FontStyle.italic,
-                                fontSize: 12,
-                              ),
-                            ),
-                            if (err.replacements.isNotEmpty) ...[
-                              const SizedBox(height: 6),
-                              Wrap(
-                                spacing: 6.0,
-                                children: err.replacements.take(3).map((
-                                  suggestion,
-                                ) {
-                                  return ActionChip(
-                                    label: Text(
-                                      suggestion,
-                                      style: const TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 11,
-                                      ),
-                                    ),
-                                    backgroundColor: Colors.green.shade700,
-                                    padding: EdgeInsets.zero,
-                                    onPressed: () {
-                                      // Directly replace text at calculated offset lines
-                                      setState(() {
-                                        _controller.replaceText(
-                                          err.offset,
-                                          err.length,
-                                          suggestion,
-                                          TextSelection.collapsed(
-                                            offset:
-                                                err.offset + suggestion.length,
-                                          ),
-                                        );
-                                      });
-                                      Navigator.pop(sheetCtx);
-                                      _runGrammarCheck(); // Loop scan to fix offsets
-                                    },
-                                  );
-                                }).toList(),
-                              ),
-                            ],
-                          ],
-                        ),
+                IconButton(
+                  icon: const Icon(Icons.close),
+                  onPressed: () => Navigator.pop(dialogCtx),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            const Divider(),
+            Expanded(
+              child: ListView.builder(
+                itemCount: errors.length,
+                itemBuilder: (context, index) {
+                  final err = errors[index];
+                  return Card(
+                    margin: const EdgeInsets.symmetric(vertical: 4.0),
+                    color: Colors.red.shade50,
+                    child: ListTile(
+                      title: Text(
+                        err.message,
+                        style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
-                    );
-                  },
-                ),
+                      subtitle: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(height: 4),
+                          Text(
+                            'Context: "...${err.contextText}..."',
+                            style: const TextStyle(
+                              fontStyle: FontStyle.italic,
+                              fontSize: 12,
+                            ),
+                          ),
+                          if (err.replacements.isNotEmpty) ...[
+                            const SizedBox(height: 6),
+                            Wrap(
+                              spacing: 6.0,
+                              children: err.replacements.take(3).map((
+                                suggestion,
+                              ) {
+                                return ActionChip(
+                                  label: Text(
+                                    suggestion,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 11,
+                                    ),
+                                  ),
+                                  backgroundColor: Colors.green.shade700,
+                                  padding: EdgeInsets.zero,
+                                  onPressed: () {
+                                    setState(() {
+                                      _controller.replaceText(
+                                        err.offset,
+                                        err.length,
+                                        suggestion,
+                                        TextSelection.collapsed(
+                                          offset: err.offset + suggestion.length,
+                                        ),
+                                      );
+                                    });
+                                    Navigator.pop(dialogCtx);
+                                    _runGrammarCheck();
+                                  },
+                                );
+                              }).toList(),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  );
+                },
               ),
-            ],
-          ),
-        );
-      },
+            ),
+          ],
+        ),
+      ),
     );
+  },
+);
+
+
+
+
   }
 
   void _showSaveDialog() {
