@@ -3,7 +3,7 @@ import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'database_helper.dart';
 import 'dictionary_view.dart';
-import 'import_view.dart'; // REQUIRED: Imports your custom bulk csv importer tool
+import 'import_view.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'dart:io';
@@ -11,6 +11,7 @@ import 'dart:convert';
 import 'pdf_helper.dart';
 import 'undinian_generator.dart';
 import 'languagetool_helper.dart';
+import 'generator_dialog_helper.dart'; // ADD THIS IMPORT
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -68,7 +69,7 @@ class HomeScreen extends StatelessWidget {
                   vertical: 12,
                 ),
               ),
-              onPressed: () => _showGeneratorDialog(context),
+              onPressed: () => _handleGeneratorDialog(context),
             ),
 
             const SizedBox(height: 24),
@@ -117,7 +118,7 @@ class HomeScreen extends StatelessWidget {
 
             const SizedBox(height: 24),
 
-            // BUTTON 3: FIXED AND ROUTED BULK CSV LOADER PIPELINE
+            // BUTTON 3: BULK CSV LOADER PIPELINE
             ElevatedButton.icon(
               icon: const Icon(Icons.file_upload_rounded),
               label: const Text('Bulk Import Vocabulary (CSV)'),
@@ -133,8 +134,7 @@ class HomeScreen extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (c) =>
-                        const ImportView(), // Safely opens file view
+                    builder: (c) => const ImportView(),
                   ),
                 );
               },
@@ -161,246 +161,37 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  void _showGeneratorDialog(BuildContext context) {
-    final TextEditingController latinCtrl = TextEditingController();
-    final TextEditingController engCtrl = TextEditingController();
-
-    // Additional Form Controllers for Tweaking and Saving
-    final TextEditingController undinianTweakCtrl = TextEditingController();
-    final TextEditingController notesCtrl = TextEditingController();
-    final TextEditingController examplesCtrl = TextEditingController();
-
-    String typeChoice = 'Noun';
-    String generatedResult = '';
-
-    showDialog(
+  // REFACTORED: Use GeneratorDialogHelper
+  void _handleGeneratorDialog(BuildContext context) {
+    GeneratorDialogHelper.showGeneratorDialog(
       context: context,
-      barrierDismissible: false, // Prevents closing accidentally mid-form
-      builder: (dialogCtx) {
-        return StatefulBuilder(
-          builder: (context, setDialogState) {
-            return AlertDialog(
-              title: const Text('Deterministic Phoneme Generator'),
-              content: SizedBox(
-                width: 450,
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      // --- STEP 1 FIELDS ---
-                      TextField(
-                        controller: latinCtrl,
-                        enabled: generatedResult
-                            .isEmpty, // Freeze inputs while editing
-                        decoration: const InputDecoration(
-                          labelText: 'Latin Root Term',
-                          hintText: 'e.g., aqua, amica, currere',
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      TextField(
-                        controller: engCtrl,
-                        enabled: generatedResult.isEmpty,
-                        decoration: const InputDecoration(
-                          labelText: 'English Meaning Context',
-                          hintText: 'e.g., water, friend, run',
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-
-                      // --- FIXED: COMBOBOX REMANCE ENABLED AT ALL TIMES ---
-                      DropdownButtonFormField<String>(
-                        value: typeChoice,
-                        items: const [
-                          DropdownMenuItem(value: 'Noun', child: Text('Noun')),
-                          DropdownMenuItem(value: 'Verb', child: Text('Verb')),
-                          DropdownMenuItem(
-                            value: 'Adjective',
-                            child: Text('Adjective'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'Adverb',
-                            child: Text('Adverb'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'Pronoun',
-                            child: Text('Pronoun'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'Preposition',
-                            child: Text('Preposition'),
-                          ),
-                        ],
-                        onChanged: (v) {
-                          setDialogState(() => typeChoice = v ?? 'Noun');
-                        },
-                        decoration: const InputDecoration(
-                          labelText: 'Target Inflection Class',
-                          border: OutlineInputBorder(),
-                        ),
-                      ),
-
-                      // --- STEP 2 FIELDS (Expands once word is generated) ---
-                      if (generatedResult.isNotEmpty) ...[
-                        const Padding(
-                          padding: EdgeInsets.symmetric(vertical: 16.0),
-                          child: Divider(
-                            thickness: 2,
-                            color: Colors.deepPurple,
-                          ),
-                        ),
-                        const Text(
-                          'Tweak & Add Metadata:',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: Colors.deepPurple,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        TextField(
-                          controller: undinianTweakCtrl,
-                          style: const TextStyle(
-                            fontFamily: 'IPAFont',
-                            fontSize: 18,
-                          ),
-                          decoration: const InputDecoration(
-                            labelText:
-                                'Undinian Phonetic Word (Tweak if needed)',
-                            border: OutlineInputBorder(),
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        TextField(
-                          controller: notesCtrl,
-                          maxLines: 2,
-                          decoration: const InputDecoration(
-                            labelText: 'Grammar / Usage Notes',
-                            border: OutlineInputBorder(),
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        TextField(
-                          controller: examplesCtrl,
-                          maxLines: 2,
-                          decoration: const InputDecoration(
-                            labelText: 'Example Sentences',
-                            border: OutlineInputBorder(),
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(dialogCtx),
-                  child: const Text('Close'),
-                ),
-
-                if (generatedResult.isEmpty)
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.deepPurple,
-                      foregroundColor: Colors.white,
-                    ),
-                    onPressed: () {
-                      final lat = latinCtrl.text.trim();
-                      final eng = engCtrl.text.trim();
-                      if (lat.isEmpty || eng.isEmpty) return;
-
-                      // Run standard calculation pass using the active selection choice
-                      final result = UndinianGenerator.convertToUndinian(
-                        latin: lat,
-                        english: eng,
-                        wordType: typeChoice,
-                      );
-
-                      setDialogState(() {
-                        generatedResult = result;
-                        undinianTweakCtrl.text = result;
-                      });
-                    },
-                    child: const Text('Generate Word'),
-                  )
-                else ...[
-                  TextButton(
-                    onPressed: () {
-                      setDialogState(() {
-                        latinCtrl.clear();
-                        engCtrl.clear();
-                        undinianTweakCtrl.clear();
-                        notesCtrl.clear();
-                        examplesCtrl.clear();
-                        generatedResult = '';
-                        typeChoice = 'Noun';
-                      });
-                    },
-                    child: const Text('Start Fresh / New Root'),
-                  ),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.green.shade700,
-                      foregroundColor: Colors.white,
-                    ),
-                    onPressed: () async {
-                      final eng = engCtrl.text.trim();
-                      final tweakedUnd = undinianTweakCtrl.text.trim();
-                      final notes = notesCtrl.text.trim();
-                      final examples = examplesCtrl.text.trim();
-
-                      if (eng.isEmpty || tweakedUnd.isEmpty) return;
-
-                      // Write to the SQLite dictionary_entries database table
-                      await DatabaseHelper.instance.insertEntry(
-                        eng,
-                        tweakedUnd,
-                        typeChoice, // Saves whatever option you manipulated the combobox to
-                        notes,
-                        examples,
-                      );
-
-                      if (context.mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              'Successfully added "$tweakedUnd" ($typeChoice)!',
-                            ),
-                          ),
-                        );
-                      }
-
-                      setDialogState(() {
-                        latinCtrl.clear();
-                        engCtrl.clear();
-                        undinianTweakCtrl.clear();
-                        notesCtrl.clear();
-                        examplesCtrl.clear();
-                        generatedResult = '';
-                        typeChoice = 'Noun';
-                      });
-                    },
-                    child: const Text('Save to Dictionary'),
-                  ),
-                ],
-              ],
-            );
-          },
+      onSave: (eng, und, type, notes, examples) async {
+        await DatabaseHelper.instance.insertEntry(
+          eng,
+          und,
+          type,
+          notes,
+          examples,
         );
+
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('Successfully added "$und" ($type)!'),
+            ),
+          );
+        }
       },
     );
   }
 
   void _handleDatabaseRestoration(BuildContext context) async {
-    // 1. Trigger a quick modal loading spinner window to block accidental double taps
     showDialog(
       context: context,
       barrierDismissible: false,
       builder: (ctx) => const Center(
         child: Card(
           child: Padding(
-            // <-- FIXED: Wrapped the column in a Padding widget
             padding: EdgeInsets.all(24),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -415,14 +206,11 @@ class HomeScreen extends StatelessWidget {
       ),
     );
 
-    // 2. Execute the background Git pull and SQLite re-serialization sequence
     final String result = await DatabaseHelper.instance
         .restoreDatabaseFromGitHub();
 
-    // 3. Pop the loading dialog window off the layout stack safely
     if (context.mounted) Navigator.pop(context);
 
-    // 4. Alert the user regarding execution status via snackbars
     if (context.mounted) {
       if (result == 'Success') {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -434,7 +222,6 @@ class HomeScreen extends StatelessWidget {
           ),
         );
       } else {
-        // Show explicit error notices if Git or parsing chokes
         showDialog(
           context: context,
           builder: (ctx) => AlertDialog(
@@ -468,7 +255,7 @@ class QuillEditorPageState extends State<QuillEditorPage> {
   final TextEditingController _titleController = TextEditingController();
   bool _isSidebarOpen = true;
 
-  // --- NEW METHOD: RUNS THE BACKGROUND ENGLISH SPELLCHECK SCANNER ---
+  // --- GRAMMAR CHECK FOR ENGLISH ---
   void _runGrammarCheck() async {
     final String plainText = _controller.document.toPlainText().trim();
 
@@ -494,117 +281,112 @@ class QuillEditorPageState extends State<QuillEditorPage> {
       return;
     }
 
-    // Opens a clean scrollable diagnostic panel sheet at the bottom
-    
     showDialog(
-  context: context,
-  builder: (dialogCtx) {
-    return Dialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12.0),
-      ),
-      child: Container(
-        padding: const EdgeInsets.all(16.0),
-        constraints: const BoxConstraints(maxHeight: 500, maxWidth: 600),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      context: context,
+      builder: (dialogCtx) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12.0),
+          ),
+          child: Container(
+            padding: const EdgeInsets.all(16.0),
+            constraints: const BoxConstraints(maxHeight: 500, maxWidth: 600),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  'English Analysis Findings (${errors.length})',
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 18,
-                    color: Colors.deepPurple,
-                  ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'English Analysis Findings (${errors.length})',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 18,
+                        color: Colors.deepPurple,
+                      ),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.close),
+                      onPressed: () => Navigator.pop(dialogCtx),
+                    ),
+                  ],
                 ),
-                IconButton(
-                  icon: const Icon(Icons.close),
-                  onPressed: () => Navigator.pop(dialogCtx),
+                const SizedBox(height: 8),
+                const Divider(),
+                Expanded(
+                  child: ListView.builder(
+                    itemCount: errors.length,
+                    itemBuilder: (context, index) {
+                      final err = errors[index];
+                      return Card(
+                        margin: const EdgeInsets.symmetric(vertical: 4.0),
+                        color: Colors.red.shade50,
+                        child: ListTile(
+                          title: Text(
+                            err.message,
+                            style: const TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                          subtitle: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const SizedBox(height: 4),
+                              Text(
+                                'Context: "...${err.contextText}..."',
+                                style: const TextStyle(
+                                  fontStyle: FontStyle.italic,
+                                  fontSize: 12,
+                                ),
+                              ),
+                              if (err.replacements.isNotEmpty) ...[
+                                const SizedBox(height: 6),
+                                Wrap(
+                                  spacing: 6.0,
+                                  children: err.replacements.take(3).map((
+                                    suggestion,
+                                  ) {
+                                    return ActionChip(
+                                      label: Text(
+                                        suggestion,
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 11,
+                                        ),
+                                      ),
+                                      backgroundColor: Colors.green.shade700,
+                                      padding: EdgeInsets.zero,
+                                      onPressed: () {
+                                        setState(() {
+                                          _controller.replaceText(
+                                            err.offset,
+                                            err.length,
+                                            suggestion,
+                                            TextSelection.collapsed(
+                                              offset: err.offset +
+                                                  suggestion.length,
+                                            ),
+                                          );
+                                        });
+                                        Navigator.pop(dialogCtx);
+                                        _runGrammarCheck();
+                                      },
+                                    );
+                                  }).toList(),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
                 ),
               ],
             ),
-            const SizedBox(height: 8),
-            const Divider(),
-            Expanded(
-              child: ListView.builder(
-                itemCount: errors.length,
-                itemBuilder: (context, index) {
-                  final err = errors[index];
-                  return Card(
-                    margin: const EdgeInsets.symmetric(vertical: 4.0),
-                    color: Colors.red.shade50,
-                    child: ListTile(
-                      title: Text(
-                        err.message,
-                        style: const TextStyle(fontWeight: FontWeight.w600),
-                      ),
-                      subtitle: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const SizedBox(height: 4),
-                          Text(
-                            'Context: "...${err.contextText}..."',
-                            style: const TextStyle(
-                              fontStyle: FontStyle.italic,
-                              fontSize: 12,
-                            ),
-                          ),
-                          if (err.replacements.isNotEmpty) ...[
-                            const SizedBox(height: 6),
-                            Wrap(
-                              spacing: 6.0,
-                              children: err.replacements.take(3).map((
-                                suggestion,
-                              ) {
-                                return ActionChip(
-                                  label: Text(
-                                    suggestion,
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 11,
-                                    ),
-                                  ),
-                                  backgroundColor: Colors.green.shade700,
-                                  padding: EdgeInsets.zero,
-                                  onPressed: () {
-                                    setState(() {
-                                      _controller.replaceText(
-                                        err.offset,
-                                        err.length,
-                                        suggestion,
-                                        TextSelection.collapsed(
-                                          offset: err.offset + suggestion.length,
-                                        ),
-                                      );
-                                    });
-                                    Navigator.pop(dialogCtx);
-                                    _runGrammarCheck();
-                                  },
-                                );
-                              }).toList(),
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
-  },
-);
-
-
-
-
   }
 
   void _showSaveDialog() {
@@ -642,9 +424,9 @@ class QuillEditorPageState extends State<QuillEditorPage> {
                 _titleController.clear();
                 if (mounted) {
                   Navigator.pop(context);
-                  ScaffoldMessenger.of(
-                    context,
-                  ).showSnackBar(SnackBar(content: Text('"$title" saved!')));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text('"$title" saved!')),
+                  );
                 }
               },
               child: const Text('Save'),
@@ -690,10 +472,10 @@ class QuillEditorPageState extends State<QuillEditorPage> {
                               icon: const Icon(Icons.delete, color: Colors.red),
                               onPressed: () =>
                                   _showDeleteConfirmation(docId, docTitle, () {
-                                    setDialogState(() {
-                                      documents.removeAt(index);
-                                    });
-                                  }),
+                                setDialogState(() {
+                                  documents.removeAt(index);
+                                });
+                              }),
                             ),
                             onTap: () {
                               final rawContent = doc['content'] as String;
@@ -743,7 +525,6 @@ class QuillEditorPageState extends State<QuillEditorPage> {
       builder: (dialogContext) {
         return AlertDialog(
           title: const Text('Confirm Delete'),
-
           content: Text('Delete "$title" permanently?'),
           actions: [
             TextButton(
@@ -774,8 +555,7 @@ class QuillEditorPageState extends State<QuillEditorPage> {
   }
 
   @override
-  Widget
-  build(BuildContext context) {
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Quill Editor Workspace'),

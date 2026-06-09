@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'database_helper.dart';
 import 'pdf_helper.dart';
 import 'csv_helper.dart';
+import 'generator_dialog_helper.dart'; // ADD THIS IMPORT
 
 
 class DictionaryView extends StatefulWidget {
@@ -88,6 +89,31 @@ class _DictionaryViewState extends State<DictionaryView> {
     _debounceTimer = Timer(const Duration(milliseconds: 500), () {
       _refreshList(filter: value);
     });
+  }
+
+  // NEW METHOD: Handle generator dialog with callback
+  void _handleGeneratorDialog() {
+    GeneratorDialogHelper.showGeneratorDialog(
+      context: context,
+      onSave: (eng, und, type, notes, examples) async {
+        await DatabaseHelper.instance.insertEntry(
+          eng,
+          und,
+          type,
+          notes,
+          examples,
+        );
+
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('Successfully added "$und" ($type)!'),
+            ),
+          );
+          _refreshList(filter: _searchController.text);
+        }
+      },
+    );
   }
 
   void _showAddEntryDialog() {
@@ -514,13 +540,25 @@ class _DictionaryViewState extends State<DictionaryView> {
                   fontSize: 16,
                 ),
               ),
-              IconButton(
-                icon: const Icon(
-                  Icons.playlist_add, 
-                  color: Colors.deepPurple,
-                ),
-                onPressed: _showAddEntryDialog,
-                tooltip: 'Add Entry',
+              Row(
+                children: [
+                  IconButton(
+                    icon: const Icon(
+                      Icons.psychology_outlined, 
+                      color: Colors.deepPurple,
+                    ),
+                    onPressed: () => _handleGeneratorDialog(),
+                    tooltip: 'Generate Undinian Word',
+                  ),
+                  IconButton(
+                    icon: const Icon(
+                      Icons.playlist_add, 
+                      color: Colors.deepPurple,
+                    ),
+                    onPressed: _showAddEntryDialog,
+                    tooltip: 'Add Entry',
+                  ),
+                ],
               ),
             ],
           ),
@@ -542,17 +580,17 @@ class _DictionaryViewState extends State<DictionaryView> {
           ),
         ),
         
-        // --- FIXED: CHANGED FROM SCROLLING LISTVIEW TO MULTI-LINE WRAP ---
+        // --- FILTER CHIPS ---
         Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: 12.0, 
             vertical: 6.0,
           ),
           child: SizedBox(
-            width: double.maxFinite, // Forces Wrap to use all available width
+            width: double.maxFinite,
             child: Wrap(
-              spacing: 6.0, // Horizontal gap spacing between chips
-              runSpacing: 4.0, // Vertical gap spacing between wrapped lines
+              spacing: 6.0,
+              runSpacing: 4.0,
               children: _wordTypes.map((type) {
                 if (type == 'Other...') return const SizedBox.shrink();
                 final isSelected = _selectedFilters.contains(type);
@@ -626,7 +664,7 @@ class _DictionaryViewState extends State<DictionaryView> {
       ],
     );
 
-    // --- UPDATED CONDITIONAL WRAPPING RULES IN DICTIONARY_VIEW.DART ---
+    // --- CONDITIONAL WRAPPING ---
     if (widget.isSidebar) {
       return Container(
         color: Theme.of(context).cardColor,
@@ -643,9 +681,6 @@ class _DictionaryViewState extends State<DictionaryView> {
               onPressed: () => _showCsvOptionsDialog(),
             ),
 
-
-
-
             // PRINTER ACTION ICON HOOK
             IconButton(
               icon: const Icon(Icons.print_rounded),
@@ -658,7 +693,6 @@ class _DictionaryViewState extends State<DictionaryView> {
         body: mainContentColumn,
       );
     }
-   // Ends Widget build
   }
 
   @override
@@ -673,7 +707,7 @@ class _DictionaryViewState extends State<DictionaryView> {
     super.dispose();
   }
 
-void _showPrintOptionsDialog() {
+  void _showPrintOptionsDialog() {
     showDialog(
       context: context,
       builder: (dialogCtx) {
@@ -692,7 +726,6 @@ void _showPrintOptionsDialog() {
             TextButton(
               onPressed: () async {
                 Navigator.pop(dialogCtx);
-                // Entries array list is already alpha-sorted by english inside _refreshList
                 await PdfHelper.generateDictionaryPdf(
                   entries: _entriesList, 
                   printAll: false,
@@ -708,7 +741,6 @@ void _showPrintOptionsDialog() {
               ),
               onPressed: () async {
                 Navigator.pop(dialogCtx);
-                // Pull a raw complete copy sorted fresh from our SQLite helper class
                 final allEntries = await DatabaseHelper.instance.getEntries(
                   searchVal: '',
                 );
@@ -746,7 +778,7 @@ void _showPrintOptionsDialog() {
               onPressed: () async {
                 Navigator.pop(dialogCtx);
                 await CsvHelper.generateDictionaryCsv(
-                  entries: _entriesList, // Uses current list visible on screen
+                  entries: _entriesList,
                   isAll: false,
                 );
               },
@@ -760,7 +792,6 @@ void _showPrintOptionsDialog() {
               ),
               onPressed: () async {
                 Navigator.pop(dialogCtx);
-                // Fetch unfiltered words directly from the database helper
                 final allEntries = await DatabaseHelper.instance.getEntries(
                   searchVal: '',
                 );
@@ -776,11 +807,4 @@ void _showPrintOptionsDialog() {
       },
     );
   }
-
-
-
-
-
-
-
 }
