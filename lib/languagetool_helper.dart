@@ -52,8 +52,13 @@ class LanguageToolHelper {
         ),
       );
 
+      // DEBUG: Print the entire response
+    print("LanguageTool Response Status: ${response.statusCode}");
+    print("LanguageTool Full Response: ${response.data}");
+
       if (response.statusCode == 200 && response.data != null) {
         final List<dynamic> matches = response.data['matches'] ?? [];
+        print("Matches Found: ${matches.length}");
         return matches.map((m) => LanguageToolMatch.fromJson(m)).toList();
       }
     } catch (e) {
