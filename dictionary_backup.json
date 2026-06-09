@@ -78,5 +78,13 @@
     "word_type": "Noun",
     "notes": "The lowest cardinal number.",
     "example_sentences": "One plus one equals two."
+  },
+  {
+    "id": 12,
+    "english": "Two",
+    "undinian": "/tuː/",
+    "word_type": "Noun",
+    "notes": "Follows the number one.",
+    "example_sentences": "I have two siblings."
   }
 ]
