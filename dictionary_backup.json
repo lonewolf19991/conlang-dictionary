@@ -78,13 +78,5 @@
     "word_type": "Noun",
     "notes": "Follows the number one.",
     "example_sentences": "I have two siblings."
-  },
-  {
-    "id": 13,
-    "english": "Three",
-    "undinian": "/θriː/",
-    "word_type": "Noun",
-    "notes": "Follows the number two.",
-    "example_sentences": "A triangle has three sides."
   }
 ]
