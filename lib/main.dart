@@ -10,6 +10,7 @@ import 'dart:io';
 import 'dart:convert';
 import 'pdf_helper.dart';
 import 'undinian_generator.dart';
+import 'languagetool_helper.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -138,7 +139,7 @@ class HomeScreen extends StatelessWidget {
                 );
               },
             ),
-           const SizedBox(height: 24),
+            const SizedBox(height: 24),
 
             // BUTTON 5: REMOTE RECOVERY AND FORCE RESTORATION FROM GITHUB
             ElevatedButton.icon(
@@ -147,28 +148,28 @@ class HomeScreen extends StatelessWidget {
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.amber.shade900,
                 foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 12,
+                ),
               ),
               onPressed: () => _handleDatabaseRestoration(context),
             ),
-
-          
-          
           ],
         ),
       ),
     );
   }
 
-      void _showGeneratorDialog(BuildContext context) {
+  void _showGeneratorDialog(BuildContext context) {
     final TextEditingController latinCtrl = TextEditingController();
     final TextEditingController engCtrl = TextEditingController();
-    
+
     // Additional Form Controllers for Tweaking and Saving
     final TextEditingController undinianTweakCtrl = TextEditingController();
     final TextEditingController notesCtrl = TextEditingController();
     final TextEditingController examplesCtrl = TextEditingController();
-    
+
     String typeChoice = 'Noun';
     String generatedResult = '';
 
@@ -190,7 +191,8 @@ class HomeScreen extends StatelessWidget {
                       // --- STEP 1 FIELDS ---
                       TextField(
                         controller: latinCtrl,
-                        enabled: generatedResult.isEmpty, // Freeze inputs while editing
+                        enabled: generatedResult
+                            .isEmpty, // Freeze inputs while editing
                         decoration: const InputDecoration(
                           labelText: 'Latin Root Term',
                           hintText: 'e.g., aqua, amica, currere',
@@ -206,17 +208,29 @@ class HomeScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 16),
-                      
+
                       // --- FIXED: COMBOBOX REMANCE ENABLED AT ALL TIMES ---
                       DropdownButtonFormField<String>(
                         value: typeChoice,
                         items: const [
                           DropdownMenuItem(value: 'Noun', child: Text('Noun')),
                           DropdownMenuItem(value: 'Verb', child: Text('Verb')),
-                          DropdownMenuItem(value: 'Adjective', child: Text('Adjective')),
-                          DropdownMenuItem(value: 'Adverb', child: Text('Adverb')),
-                          DropdownMenuItem(value: 'Pronoun', child: Text('Pronoun')),
-                          DropdownMenuItem(value: 'Preposition', child: Text('Preposition')),
+                          DropdownMenuItem(
+                            value: 'Adjective',
+                            child: Text('Adjective'),
+                          ),
+                          DropdownMenuItem(
+                            value: 'Adverb',
+                            child: Text('Adverb'),
+                          ),
+                          DropdownMenuItem(
+                            value: 'Pronoun',
+                            child: Text('Pronoun'),
+                          ),
+                          DropdownMenuItem(
+                            value: 'Preposition',
+                            child: Text('Preposition'),
+                          ),
                         ],
                         onChanged: (v) {
                           setDialogState(() => typeChoice = v ?? 'Noun');
@@ -231,21 +245,28 @@ class HomeScreen extends StatelessWidget {
                       if (generatedResult.isNotEmpty) ...[
                         const Padding(
                           padding: EdgeInsets.symmetric(vertical: 16.0),
-                          child: Divider(thickness: 2, color: Colors.deepPurple),
+                          child: Divider(
+                            thickness: 2,
+                            color: Colors.deepPurple,
+                          ),
                         ),
                         const Text(
                           'Tweak & Add Metadata:',
                           style: TextStyle(
-                            fontWeight: FontWeight.bold, 
+                            fontWeight: FontWeight.bold,
                             color: Colors.deepPurple,
                           ),
                         ),
                         const SizedBox(height: 8),
                         TextField(
                           controller: undinianTweakCtrl,
-                          style: const TextStyle(fontFamily: 'IPAFont', fontSize: 18),
+                          style: const TextStyle(
+                            fontFamily: 'IPAFont',
+                            fontSize: 18,
+                          ),
                           decoration: const InputDecoration(
-                            labelText: 'Undinian Phonetic Word (Tweak if needed)',
+                            labelText:
+                                'Undinian Phonetic Word (Tweak if needed)',
                             border: OutlineInputBorder(),
                           ),
                         ),
@@ -298,7 +319,7 @@ class HomeScreen extends StatelessWidget {
 
                       setDialogState(() {
                         generatedResult = result;
-                        undinianTweakCtrl.text = result; 
+                        undinianTweakCtrl.text = result;
                       });
                     },
                     child: const Text('Generate Word'),
@@ -333,16 +354,20 @@ class HomeScreen extends StatelessWidget {
 
                       // Write to the SQLite dictionary_entries database table
                       await DatabaseHelper.instance.insertEntry(
-                        eng, 
-                        tweakedUnd, 
+                        eng,
+                        tweakedUnd,
                         typeChoice, // Saves whatever option you manipulated the combobox to
-                        notes, 
+                        notes,
                         examples,
                       );
 
                       if (context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('Successfully added "$tweakedUnd" ($typeChoice)!')),
+                          SnackBar(
+                            content: Text(
+                              'Successfully added "$tweakedUnd" ($typeChoice)!',
+                            ),
+                          ),
                         );
                       }
 
@@ -369,12 +394,13 @@ class HomeScreen extends StatelessWidget {
 
   void _handleDatabaseRestoration(BuildContext context) async {
     // 1. Trigger a quick modal loading spinner window to block accidental double taps
-   showDialog(
+    showDialog(
       context: context,
       barrierDismissible: false,
       builder: (ctx) => const Center(
         child: Card(
-          child: Padding( // <-- FIXED: Wrapped the column in a Padding widget
+          child: Padding(
+            // <-- FIXED: Wrapped the column in a Padding widget
             padding: EdgeInsets.all(24),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -390,7 +416,8 @@ class HomeScreen extends StatelessWidget {
     );
 
     // 2. Execute the background Git pull and SQLite re-serialization sequence
-    final String result = await DatabaseHelper.instance.restoreDatabaseFromGitHub();
+    final String result = await DatabaseHelper.instance
+        .restoreDatabaseFromGitHub();
 
     // 3. Pop the loading dialog window off the layout stack safely
     if (context.mounted) Navigator.pop(context);
@@ -400,7 +427,9 @@ class HomeScreen extends StatelessWidget {
       if (result == 'Success') {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('🎉 Dictionary successfully restored and synchronized from GitHub!'),
+            content: Text(
+              '🎉 Dictionary successfully restored and synchronized from GitHub!',
+            ),
             backgroundColor: Colors.green,
           ),
         );
@@ -409,24 +438,22 @@ class HomeScreen extends StatelessWidget {
         showDialog(
           context: context,
           builder: (ctx) => AlertDialog(
-            title: const Text('Restoration Failed', style: TextStyle(color: Colors.red)),
+            title: const Text(
+              'Restoration Failed',
+              style: TextStyle(color: Colors.red),
+            ),
             content: Text(result),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx),
                 child: const Text('OK'),
-              )
+              ),
             ],
           ),
         );
       }
     }
   }
-
-
-
-
-
 }
 
 class QuillEditorPage extends StatefulWidget {
@@ -440,6 +467,127 @@ class QuillEditorPageState extends State<QuillEditorPage> {
   final QuillController _controller = QuillController.basic();
   final TextEditingController _titleController = TextEditingController();
   bool _isSidebarOpen = true;
+
+  // --- NEW METHOD: RUNS THE BACKGROUND ENGLISH SPELLCHECK SCANNER ---
+  void _runGrammarCheck() async {
+    final String plainText = _controller.document.toPlainText().trim();
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Analyzing English text structures...'),
+        duration: Duration(seconds: 1),
+      ),
+    );
+
+    final List<LanguageToolMatch> errors =
+        await LanguageToolHelper.checkEnglishText(plainText);
+
+    if (!mounted) return;
+
+    if (errors.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('No English spelling or grammar errors found!'),
+          backgroundColor: Colors.green,
+        ),
+      );
+      return;
+    }
+
+    // Opens a clean scrollable diagnostic panel sheet at the bottom
+    showModalBottomSheet(
+      context: context,
+      builder: (sheetCtx) {
+        return Container(
+          padding: const EdgeInsets.all(16.0),
+          height: 350,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'English Analysis Findings (${errors.length})',
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                  color: Colors.deepPurple,
+                ),
+              ),
+              const SizedBox(height: 8),
+              const Divider(),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: errors.length,
+                  itemBuilder: (context, index) {
+                    final err = errors[index];
+                    return Card(
+                      margin: const EdgeInsets.symmetric(vertical: 4.0),
+                      color: Colors.red.shade50,
+                      child: ListTile(
+                        title: Text(
+                          err.message,
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                        subtitle: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const SizedBox(height: 4),
+                            Text(
+                              'Context: "...${err.contextText}..."',
+                              style: const TextStyle(
+                                fontStyle: FontStyle.italic,
+                                fontSize: 12,
+                              ),
+                            ),
+                            if (err.replacements.isNotEmpty) ...[
+                              const SizedBox(height: 6),
+                              Wrap(
+                                spacing: 6.0,
+                                children: err.replacements.take(3).map((
+                                  suggestion,
+                                ) {
+                                  return ActionChip(
+                                    label: Text(
+                                      suggestion,
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 11,
+                                      ),
+                                    ),
+                                    backgroundColor: Colors.green.shade700,
+                                    padding: EdgeInsets.zero,
+                                    onPressed: () {
+                                      // Directly replace text at calculated offset lines
+                                      setState(() {
+                                        _controller.replaceText(
+                                          err.offset,
+                                          err.length,
+                                          suggestion,
+                                          TextSelection.collapsed(
+                                            offset:
+                                                err.offset + suggestion.length,
+                                          ),
+                                        );
+                                      });
+                                      Navigator.pop(sheetCtx);
+                                      _runGrammarCheck(); // Loop scan to fix offsets
+                                    },
+                                  );
+                                }).toList(),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
 
   void _showSaveDialog() {
     showDialog(
@@ -577,6 +725,7 @@ class QuillEditorPageState extends State<QuillEditorPage> {
       builder: (dialogContext) {
         return AlertDialog(
           title: const Text('Confirm Delete'),
+
           content: Text('Delete "$title" permanently?'),
           actions: [
             TextButton(
@@ -591,7 +740,6 @@ class QuillEditorPageState extends State<QuillEditorPage> {
               onPressed: () async {
                 final nav = Navigator.of(dialogContext);
                 final messenger = ScaffoldMessenger.of(context);
-
                 await DatabaseHelper.instance.deleteDocument(id);
                 onDeleteSuccess();
                 nav.pop();
@@ -608,11 +756,21 @@ class QuillEditorPageState extends State<QuillEditorPage> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget
+  build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Quill Editor Workspace'),
         actions: [
+          // NEW BLUE ACTION ICON FOR GRAMMAR/SPELLING CHECKS
+          IconButton(
+            icon: const Icon(
+              Icons.spellcheck_rounded,
+              color: Colors.blueAccent,
+            ),
+            tooltip: 'Check English Grammar & Spelling',
+            onPressed: _runGrammarCheck,
+          ),
           IconButton(
             icon: const Icon(Icons.print_rounded),
             tooltip: 'Print Document to PDF',
@@ -702,12 +860,6 @@ class QuillEditorPageState extends State<QuillEditorPage> {
       ),
     );
   }
-
-
-
-
-
-
 
   @override
   void dispose() {
