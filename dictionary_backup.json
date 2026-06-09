@@ -102,13 +102,5 @@
     "word_type": "Noun",
     "notes": "Follows the number three.",
     "example_sentences": "Cars typically have four wheels."
-  },
-  {
-    "id": 15,
-    "english": "Five",
-    "undinian": "/faɪv/",
-    "word_type": "Noun",
-    "notes": "Follows the number four.",
-    "example_sentences": "High five means hand slapping."
   }
 ]
