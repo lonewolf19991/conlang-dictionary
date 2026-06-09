@@ -3,12 +3,12 @@ import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'database_helper.dart';
 import 'dictionary_view.dart';
+import 'import_view.dart'; // REQUIRED: Imports your custom bulk csv importer tool
 import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'dart:io';
 import 'dart:convert';
 import 'pdf_helper.dart';
-
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -55,6 +55,7 @@ class HomeScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            // BUTTON 1: Open Text Editor Workspace
             ElevatedButton.icon(
               icon: const Icon(Icons.edit),
               label: const Text('Open Text Editor Workspace'),
@@ -71,7 +72,10 @@ class HomeScreen extends StatelessWidget {
                 );
               },
             ),
+
             const SizedBox(height: 24),
+
+            // BUTTON 2: Open Standalone Dictionary Browser
             ElevatedButton.icon(
               icon: const Icon(Icons.menu_book),
               label: const Text('Open Dictionary Browser'),
@@ -88,6 +92,31 @@ class HomeScreen extends StatelessWidget {
                   context,
                   MaterialPageRoute(
                     builder: (c) => const DictionaryView(isSidebar: false),
+                  ),
+                );
+              },
+            ),
+
+            const SizedBox(height: 24),
+
+            // BUTTON 3: FIXED AND ROUTED BULK CSV LOADER PIPELINE
+            ElevatedButton.icon(
+              icon: const Icon(Icons.file_upload_rounded),
+              label: const Text('Bulk Import Vocabulary (CSV)'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.green.shade700,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 12,
+                ),
+              ),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (c) =>
+                        const ImportView(), // Safely opens file view
                   ),
                 );
               },
@@ -264,7 +293,6 @@ class QuillEditorPageState extends State<QuillEditorPage> {
 
                 await DatabaseHelper.instance.deleteDocument(id);
                 onDeleteSuccess();
-
                 nav.pop();
                 messenger.showSnackBar(
                   SnackBar(content: Text('"$title" deleted.')),
@@ -284,32 +312,19 @@ class QuillEditorPageState extends State<QuillEditorPage> {
       appBar: AppBar(
         title: const Text('Quill Editor Workspace'),
         actions: [
-           // NEW WORKSPACE PRINT BUTTON
           IconButton(
             icon: const Icon(Icons.print_rounded),
             tooltip: 'Print Document to PDF',
             onPressed: () async {
-              // 1. Extract plain text straight from the Quill layer
               final plainText = _controller.document.toPlainText().trim();
-              
-              if (plainText.isEmpty) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Cannot print an empty document!')),
-                );
-                return;
-              }
-
-              // 2. Fetch the active document title variable if it exists
+              if (plainText.isEmpty) return;
               final docTitle = _titleController.text.trim();
-
-              // 3. Fire the PDF document engine layout builder
               await PdfHelper.generateDocumentPdf(
-                documentTitle: docTitle.isEmpty ? 'Undinian Document' : docTitle,
+                documentTitle: docTitle.isEmpty ? 'Translation' : docTitle,
                 plainTextContent: plainText,
               );
             },
           ),
-
           IconButton(
             icon: const Icon(Icons.folder_open),
             tooltip: 'Load Document',

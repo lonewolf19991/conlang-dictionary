@@ -181,5 +181,19 @@ Future<List<String>> getUniqueWordTypes() async {
   }
 
 
+// NEW METHOD: Scans for conflicts with any lists of words from a CSV
+  Future<bool> doesWordExist(String english, String undinian) async {
+    final db = await instance.database;
+    final res = await db.query(
+      'dictionary_entries',
+      where: 'english = ? OR undinian = ?',
+      whereArgs: [english, undinian],
+      limit: 1,
+    );
+    return res.isNotEmpty;
+  }
+
+
+
 
 }

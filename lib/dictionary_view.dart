@@ -188,7 +188,7 @@ class _DictionaryViewState extends State<DictionaryView> {
         type = 'Unknown';
       } else {
         type =
-            customInput.toUpperCase() + customInput.substring(1).toLowerCase();
+            customInput[0].toUpperCase() + customInput.substring(1).toLowerCase();
       }
     }
 
