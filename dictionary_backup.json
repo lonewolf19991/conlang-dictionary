@@ -70,5 +70,13 @@
     "word_type": "Noun",
     "notes": "",
     "example_sentences": ""
+  },
+  {
+    "id": 11,
+    "english": "One",
+    "undinian": "/wʌn/",
+    "word_type": "Noun",
+    "notes": "The lowest cardinal number.",
+    "example_sentences": "One plus one equals two."
   }
 ]
