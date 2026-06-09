@@ -138,6 +138,22 @@ class HomeScreen extends StatelessWidget {
                 );
               },
             ),
+           const SizedBox(height: 24),
+
+            // BUTTON 5: REMOTE RECOVERY AND FORCE RESTORATION FROM GITHUB
+            ElevatedButton.icon(
+              icon: const Icon(Icons.cloud_download_rounded),
+              label: const Text('Restore Database from GitHub'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.amber.shade900,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+              ),
+              onPressed: () => _handleDatabaseRestoration(context),
+            ),
+
+          
+          
           ],
         ),
       ),
@@ -349,6 +365,62 @@ class HomeScreen extends StatelessWidget {
         );
       },
     );
+  }
+
+  void _handleDatabaseRestoration(BuildContext context) async {
+    // 1. Trigger a quick modal loading spinner window to block accidental double taps
+   showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => const Center(
+        child: Card(
+          child: Padding( // <-- FIXED: Wrapped the column in a Padding widget
+            padding: EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                CircularProgressIndicator(),
+                SizedBox(height: 16),
+                Text('Fetching repository assets and rebuilding tables...'),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+
+    // 2. Execute the background Git pull and SQLite re-serialization sequence
+    final String result = await DatabaseHelper.instance.restoreDatabaseFromGitHub();
+
+    // 3. Pop the loading dialog window off the layout stack safely
+    if (context.mounted) Navigator.pop(context);
+
+    // 4. Alert the user regarding execution status via snackbars
+    if (context.mounted) {
+      if (result == 'Success') {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('🎉 Dictionary successfully restored and synchronized from GitHub!'),
+            backgroundColor: Colors.green,
+          ),
+        );
+      } else {
+        // Show explicit error notices if Git or parsing chokes
+        showDialog(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: const Text('Restoration Failed', style: TextStyle(color: Colors.red)),
+            content: Text(result),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('OK'),
+              )
+            ],
+          ),
+        );
+      }
+    }
   }
 
 
@@ -630,6 +702,12 @@ class QuillEditorPageState extends State<QuillEditorPage> {
       ),
     );
   }
+
+
+
+
+
+
 
   @override
   void dispose() {

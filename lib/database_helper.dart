@@ -1,41 +1,61 @@
+import 'dart:convert';
+import 'dart:io';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
-import 'dart:convert';
 
 class DatabaseHelper {
-  // 1. Create a private constructor to enforce a singleton pattern
   DatabaseHelper._internal();
   static final DatabaseHelper instance = DatabaseHelper._internal();
 
-  // 2. Keep a reference to the active database instance
   static Database? _database;
 
-  // 3. Provide a public getter that securely retrieves or initializes the DB
   Future<Database> get database async {
     if (_database != null) return _database!;
     _database = await _initDatabase();
-    
     return _database!;
   }
 
-  // 4. Open the connection to the system file path
   Future<Database> _initDatabase() async {
-    // Get the standard database directory matching the target OS (Android/iOS)
-    final dbPath = await getDatabasesPath();
-    // Combine path strings into a single valid file location path
-    final path = join(dbPath, 'app_database.db');
+    // FIXED: Instead of system cache folders, point directly to your project directory
+    final path = join(Directory.current.path, 'app_database.db');
+    
+    final bool dbFileExists = await File(path).existsSync();
 
-    // Open database and handle initial structure creation
-    return await openDatabase(
+    final Database db = await openDatabase(
       path,
       version: 3,
       onCreate: _onCreate,
+      onUpgrade: _onUpgrade,
     );
+
+    // RESTORE ENGINE: If the binary .db is lost/wiped, auto-rebuild it from your Git JSON tracking file
+    if (!dbFileExists) {
+      final File backupFile = File('dictionary_backup.json');
+      if (await backupFile.existsSync()) {
+        final String contents = await backupFile.readAsString();
+        final List<dynamic> jsonList = jsonDecode(contents);
+        
+        await db.transaction((txn) async {
+          for (var item in jsonList) {
+            await txn.insert(
+              'dictionary_entries',
+              {
+                'english': item['english'],
+                'undinian': item['undinian'],
+                'word_type': item['word_type'],
+                'notes': item['notes'],
+                'example_sentences': item['example_sentences'],
+              },
+            );
+          }
+        });
+      }
+    }
+
+    return db;
   }
 
-  // 5. Define your initial SQL tables here
   Future<void> _onCreate(Database db, int version) async {
-    // Legacy support blocks
     await db.execute('''
       CREATE TABLE IF NOT EXISTS documents (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -43,25 +63,10 @@ class DatabaseHelper {
         content TEXT
       )
     ''');
-    
     await _createDictionaryEntriesTable(db);
-
-
   }
 
-Future<int> insertDocument(String title, String contentJson) async {
-  final db = await instance.database;
-  return await db.insert(
-    'documents',
-    {
-      'title': title,
-      'content': contentJson,
-    },
-    conflictAlgorithm: ConflictAlgorithm.replace,
-  );
-}
-
-Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
+  Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
     if (oldVersion < 3) {
       await _createDictionaryEntriesTable(db);
     }
@@ -80,117 +85,151 @@ Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
     ''');
   }
 
- // --- DICTIONARY ENTRIES EXECUTION QUERIES ---
+  // --- BACKGROUND TEXT SERIALIZATION & AUTOMATED GIT PUSH ---
+  Future<void> triggerGitBackup() async {
+    try {
+      final db = await database;
+      final List<Map<String, dynamic>> records = 
+          await db.query('dictionary_entries', orderBy: 'id ASC');
 
-  // Check unique constraints across English or Undinian columns
+      // 1. Generate beautifully formatted JSON that Git can track perfectly line-by-line
+      final String jsonOutput = const JsonEncoder.withIndent('  ').convert(records);
+      final File backupFile = File('dictionary_backup.json');
+      await backupFile.writeAsString(jsonOutput);
+
+      // 2. Execute your sync shell script in the background asynchronously
+      // Using Process.start runs it unlinked so it won't freeze your UI while pushing to GitHub
+      final File scriptFile = File('./sync_lexicon.sh');
+      if (await scriptFile.existsSync()) {
+        await Process.start('sh', ['./sync_lexicon.sh'], mode: ProcessStartMode.detached);
+      }
+    } catch (e) {
+      stdout.writeln('Background sync warning: $e');
+    }
+  }
+
+  // --- EXISTING QUILL DOCUMENT METHODS ---
+  Future<int> insertDocument(String title, String contentJson) async {
+    final db = await instance.database;
+    return await db.insert('documents', {'title': title, 'content': contentJson},
+        conflictAlgorithm: ConflictAlgorithm.replace);
+  }
+
+  Future<List<Map<String, dynamic>>> getAllDocuments() async {
+    final db = await instance.database;
+    return await db.query('documents', orderBy: 'id DESC');
+  }
+
+  Future<int> deleteDocument(int id) async {
+    final db = await instance.database;
+    return await db.delete('documents', where: 'id = ?', whereArgs: [id]);
+  }
+
+  // --- DICTIONARY METHODS CONNECTED TO SYNC ENGINE ---
   Future<Map<String, dynamic>?> checkDuplicateEntry(String english, String undinian) async {
     final db = await instance.database;
-    final results = await db.query(
-      'dictionary_entries',
-      where: 'english = ? OR undinian = ?',
-      whereArgs: [english, undinian],
-      limit: 1,
-    );
+    final results = await db.query('dictionary_entries',
+      where: 'english = ? OR undinian = ?', whereArgs: [english, undinian], limit: 1);
     return results.isNotEmpty ? results.first : null;
   }
 
+  Future<bool> doesWordExist(String english, String undinian) async {
+    final db = await instance.database;
+    final res = await db.query('dictionary_entries',
+      where: 'english = ? OR undinian = ?', whereArgs: [english, undinian], limit: 1);
+    return res.isNotEmpty;
+  }
 
-// Pure data row insert wrapper execution
   Future<int> insertEntry(String eng, String und, String type, String notes, String examples) async {
     final db = await instance.database;
-    return await db.insert(
-      'dictionary_entries',
-      {
-        'english': eng,
-        'undinian': und,
-        'word_type': type,
-        'notes': notes,
-        'example_sentences': examples,
-      },
-    );
+    final id = await db.insert('dictionary_entries', {
+      'english': eng, 'undinian': und, 'word_type': type, 'notes': notes, 'example_sentences': examples
+    });
+    await triggerGitBackup(); // Synchronizes JSON and fires bash push script
+    return id;
   }
 
-  // Overwrites all properties matching a target ID row reference
   Future<int> updateEntry(int id, String eng, String und, String type, String notes, String examples) async {
     final db = await instance.database;
-    return await db.update(
-      'dictionary_entries',
-      {
-        'english': eng,
-        'undinian': und,
-        'word_type': type,
-        'notes': notes,
-        'example_sentences': examples,
-      },
-      where: 'id = ?',
-      whereArgs: [id],
-    );
+    final count = await db.update('dictionary_entries', {
+      'english': eng, 'undinian': und, 'word_type': type, 'notes': notes, 'example_sentences': examples
+    }, where: 'id = ?', whereArgs: [id]);
+    await triggerGitBackup(); // Synchronizes JSON and fires bash push script
+    return count;
   }
 
-  // Query engine filtered exclusively by the target language columns
+  Future<int> deleteEntry(int id) async {
+    final db = await instance.database;
+    final count = await db.delete('dictionary_entries', where: 'id = ?', whereArgs: [id]);
+    await triggerGitBackup(); // Synchronizes JSON and fires bash push script
+    return count;
+  }
+
   Future<List<Map<String, dynamic>>> getEntries({String searchVal = ''}) async {
     final db = await instance.database;
     if (searchVal.isEmpty) {
       return await db.query('dictionary_entries', orderBy: 'english ASC');
     }
-    return await db.query(
-      'dictionary_entries',
-      where: 'english LIKE ? OR undinian LIKE ?',
-      whereArgs: ['%$searchVal%', '%$searchVal%'],
-      orderBy: 'english ASC',
-    );
+    return await db.query('dictionary_entries',
+      where: 'english LIKE ? OR undinian LIKE ?', whereArgs: ['%$searchVal%', '%$searchVal%'], orderBy: 'english ASC');
   }
 
-
-
-
-
-
-Future<List<Map<String, dynamic>>> getAllDocuments() async {
-  final db = await instance.database;
-  return await db.query('documents', orderBy: 'id DESC');
-}
-
-// Add this inside your DatabaseHelper class
-Future<int> deleteDocument(int id) async {
-  final db = await instance.database;
-  return await db.delete(
-    'documents',
-    where: 'id = ?',
-    whereArgs: [id],
-  );
-}
-
-
-Future<List<String>> getUniqueWordTypes() async {
-    final db = await instance.database;
+  Future<List<String>> getUniqueWordTypes() async {
+    final db = await database;
     final List<Map<String, dynamic>> maps = await db.rawQuery(
       "SELECT DISTINCT word_type FROM dictionary_entries WHERE word_type IS NOT NULL AND word_type != ''"
     );
     return List.generate(maps.length, (i) => maps[i]['word_type'] as String);
   }
 
-// NEW METHOD: Erases a single dictionary row matching the target ID
-  Future<int> deleteEntry(int id) async {
-    final db = await instance.database;
-    return await db.delete(
-      'dictionary_entries',
-      where: 'id = ?',
-      whereArgs: [id],
-    );
-  }
+ Future<String> restoreDatabaseFromGitHub() async {
+    try {
+      // 1. Run git pull to download the latest json from your remote repository
+      final ProcessResult pullResult = await Process.run('git', ['pull', 'origin', 'master']);
+      
+      if (pullResult.exitCode != 0) {
+        return 'Git Pull Failed:\n${pullResult.stderr}';
+      }
 
+      // 2. Locate the freshly pulled backup file
+      final File backupFile = File('dictionary_backup.json');
+      if (!await backupFile.existsSync()) {
+        return 'Restore Cancelled: "dictionary_backup.json" was not found in your repository root.';
+      }
 
-// NEW METHOD: Scans for conflicts with any lists of words from a CSV
-  Future<bool> doesWordExist(String english, String undinian) async {
-    final db = await instance.database;
-    final res = await db.query(
-      'dictionary_entries',
-      where: 'english = ? OR undinian = ?',
-      whereArgs: [english, undinian],
-      limit: 1,
-    );
-    return res.isNotEmpty;
+      // 3. Read and decode the text definitions array
+      final String contents = await backupFile.readAsString();
+      final List<dynamic> jsonList = jsonDecode(contents);
+
+      if (jsonList.isEmpty) {
+        return 'Restore Cancelled: The backup file is empty.';
+      }
+
+      final db = await database;
+
+      // 4. Perform transaction: Clear out old rows and inject the fresh backup dataset
+      await db.transaction((txn) async {
+        // Clear old rows to prevent unique constraint conflicts on merge
+        await txn.delete('dictionary_entries'); 
+
+        for (var item in jsonList) {
+          await txn.insert(
+            'dictionary_entries',
+            {
+              'english': item['english'],
+              'undinian': item['undinian'],
+              'word_type': item['word_type'],
+              'notes': item['notes'],
+              'example_sentences': item['example_sentences'],
+            },
+          );
+        }
+      });
+
+      return 'Success'; // Signals UI compilation loops completed perfectly
+    } catch (e) {
+      return 'Restoration Error: ${e.toString()}';
+    }
   }
 
 
