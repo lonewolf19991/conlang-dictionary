@@ -606,5 +606,21 @@
     "word_type": "Adjective",
     "notes": "",
     "example_sentences": ""
+  },
+  {
+    "id": 85,
+    "english": "Who",
+    "undinian": "Mɛrum",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 86,
+    "english": "Where",
+    "undinian": "Koʁe",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
   }
 ]
