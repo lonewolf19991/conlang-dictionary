@@ -830,5 +830,13 @@
     "word_type": "Function",
     "notes": "",
     "example_sentences": ""
+  },
+  {
+    "id": 113,
+    "english": "One",
+    "undinian": "Imi",
+    "word_type": "Number",
+    "notes": "",
+    "example_sentences": ""
   }
 ]
