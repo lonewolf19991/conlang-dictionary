@@ -966,5 +966,13 @@
     "word_type": "Number",
     "notes": "Added an i to make it easier to pronounce",
     "example_sentences": ""
+  },
+  {
+    "id": 130,
+    "english": "Eighteen",
+    "undinian": "Limeniɾem",
+    "word_type": "Number",
+    "notes": "Added i to comply with phonotactics",
+    "example_sentences": ""
   }
 ]
