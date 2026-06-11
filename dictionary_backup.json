@@ -974,5 +974,13 @@
     "word_type": "Number",
     "notes": "Added i to comply with phonotactics",
     "example_sentences": ""
+  },
+  {
+    "id": 131,
+    "english": "Nineteen",
+    "undinian": "Doʒeuɾem",
+    "word_type": "Number",
+    "notes": "",
+    "example_sentences": ""
   }
 ]
