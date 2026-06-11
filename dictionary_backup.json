@@ -1382,5 +1382,13 @@
     "word_type": "Pronoun",
     "notes": "",
     "example_sentences": ""
+  },
+  {
+    "id": 182,
+    "english": "Someone",
+    "undinian": "Uremude",
+    "word_type": "Pronoun",
+    "notes": "From ‘Some’",
+    "example_sentences": ""
   }
 ]
