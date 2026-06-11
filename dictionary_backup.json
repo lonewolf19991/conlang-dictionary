@@ -1398,5 +1398,13 @@
     "word_type": "Pronoun",
     "notes": "From ‘Any’",
     "example_sentences": ""
+  },
+  {
+    "id": 184,
+    "english": "Everyone",
+    "undinian": "ʎemude",
+    "word_type": "Pronoun",
+    "notes": "From ‘Every’",
+    "example_sentences": ""
   }
 ]
