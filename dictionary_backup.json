@@ -1350,5 +1350,13 @@
     "word_type": "Pronoun",
     "notes": "",
     "example_sentences": ""
+  },
+  {
+    "id": 178,
+    "english": "Myself",
+    "undinian": "Aremude",
+    "word_type": "Pronoun",
+    "notes": "Ude suffix",
+    "example_sentences": ""
   }
 ]
