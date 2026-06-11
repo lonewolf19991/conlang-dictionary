@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'dart:typed_data';
-import 'package:csv/csv.dart'; // Core formal library package
+import 'package:csv/csv.dart';
 import 'package:printing/printing.dart';
 
 class CsvHelper {

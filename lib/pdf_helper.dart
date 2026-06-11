@@ -104,7 +104,7 @@ class PdfHelper {
   }) async {
     final pdf = pw.Document();
 
-    // Load your registered IPA font asset for phonetic support
+    // Load the registered IPA font asset for phonetic support
     final fontData = await rootBundle.load(
       'assets/fonts/charisRegular.ttf',
     );

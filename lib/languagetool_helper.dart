@@ -37,9 +37,7 @@ class LanguageToolHelper {
     if (text.trim().isEmpty) return [];
 
     try {
-      // FIXED: Wrap the data map inside Transformer.urlEncodeMap() 
-      // This physically encodes the parameters into a true URL form stream,
-      // completely satisfying the cloud router and clearing the 405 exception.
+      
       final response = await _dio.post(
         'https://api.languagetool.org/v2/check',
         data: Transformer.urlEncodeMap({

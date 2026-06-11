@@ -16,7 +16,7 @@ class DatabaseHelper {
   }
 
   Future<Database> _initDatabase() async {
-    // FIXED: Instead of system cache folders, point directly to your project directory
+    // FIXED: Instead of system cache folders, point directly to the project directory
     final path = join(Directory.current.path, 'app_database.db');
     
     final bool dbFileExists = await File(path).existsSync();
@@ -28,7 +28,7 @@ class DatabaseHelper {
       onUpgrade: _onUpgrade,
     );
 
-    // RESTORE ENGINE: If the binary .db is lost/wiped, auto-rebuild it from your Git JSON tracking file
+    // RESTORE ENGINE: If the binary .db is lost/wiped, auto-rebuild it from the Git JSON tracking file
     if (!dbFileExists) {
       final File backupFile = File('dictionary_backup.json');
       if (await backupFile.existsSync()) {
@@ -97,8 +97,8 @@ class DatabaseHelper {
       final File backupFile = File('dictionary_backup.json');
       await backupFile.writeAsString(jsonOutput);
 
-      // 2. Execute your sync shell script in the background asynchronously
-      // Using Process.start runs it unlinked so it won't freeze your UI while pushing to GitHub
+      // 2. Execute sync shell script in the background asynchronously
+      // Using Process.start runs it unlinked so it won't freeze the UI while pushing to GitHub
       final File scriptFile = File('./sync_lexicon.sh');
       if (await scriptFile.existsSync()) {
         await Process.start('sh', ['./sync_lexicon.sh'], mode: ProcessStartMode.detached);
@@ -184,7 +184,7 @@ class DatabaseHelper {
 
  Future<String> restoreDatabaseFromGitHub() async {
     try {
-      // 1. Run git pull to download the latest json from your remote repository
+      // 1. Run git pull to download the latest json from the remote repository
       final ProcessResult pullResult = await Process.run('git', ['pull', 'origin', 'master']);
       
       if (pullResult.exitCode != 0) {

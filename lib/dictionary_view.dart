@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'database_helper.dart';
 import 'pdf_helper.dart';
 import 'csv_helper.dart';
-import 'generator_dialog_helper.dart'; // ADD THIS IMPORT
+import 'generator_dialog_helper.dart'; 
 
 
 class DictionaryView extends StatefulWidget {
