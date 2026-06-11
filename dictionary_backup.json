@@ -958,5 +958,13 @@
     "word_type": "Number",
     "notes": "Added i to comply with phonotactics",
     "example_sentences": ""
+  },
+  {
+    "id": 129,
+    "english": "Seventeen",
+    "undinian": "Noʁeiɾem",
+    "word_type": "Number",
+    "notes": "Added an i to make it easier to pronounce",
+    "example_sentences": ""
   }
 ]
