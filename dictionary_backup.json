@@ -950,5 +950,13 @@
     "word_type": "Number",
     "notes": "Added i to comply with phonotactics",
     "example_sentences": ""
+  },
+  {
+    "id": 128,
+    "english": "Sixteen",
+    "undinian": "ʎøsiɾem",
+    "word_type": "Number",
+    "notes": "Added i to comply with phonotactics",
+    "example_sentences": ""
   }
 ]
