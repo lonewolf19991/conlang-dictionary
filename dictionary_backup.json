@@ -1430,5 +1430,13 @@
     "word_type": "Particle",
     "notes": "Used as verb negation particle",
     "example_sentences": ""
+  },
+  {
+    "id": 188,
+    "english": "Yes",
+    "undinian": "Dø",
+    "word_type": "Particle",
+    "notes": "",
+    "example_sentences": ""
   }
 ]
