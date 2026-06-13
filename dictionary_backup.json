@@ -1422,5 +1422,13 @@
     "word_type": "Pronoun",
     "notes": "Mude added for easier pronunciation",
     "example_sentences": ""
+  },
+  {
+    "id": 187,
+    "english": "Not",
+    "undinian": "Mei",
+    "word_type": "Particle",
+    "notes": "Used as verb negation particle",
+    "example_sentences": ""
   }
 ]
