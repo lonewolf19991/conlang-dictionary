@@ -1,0 +1,3946 @@
+[
+  {
+    "id": 2,
+    "english": "Ocean",
+    "undinian": "ʎømenaɾus",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 3,
+    "english": "I",
+    "undinian": "Aɾem",
+    "word_type": "Pronoun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 4,
+    "english": "Beautiful",
+    "undinian": "Meiʁu",
+    "word_type": "Adjective",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 5,
+    "english": "Hand",
+    "undinian": "Koten",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 6,
+    "english": "Eye",
+    "undinian": "Le",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 7,
+    "english": "Mouth",
+    "undinian": "Kadu",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 8,
+    "english": "Heart",
+    "undinian": "œ̃ʒena",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 9,
+    "english": "Blood",
+    "undinian": "Beme",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 10,
+    "english": "Head",
+    "undinian": "Piɔn",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 18,
+    "english": "Tongue",
+    "undinian": "Tadu",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 19,
+    "english": "Tooth",
+    "undinian": "Tame",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 20,
+    "english": "Water",
+    "undinian": "ʎømena",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 21,
+    "english": "Fire",
+    "undinian": "Kɔden",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 22,
+    "english": "Earth",
+    "undinian": "Boiʁ",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 23,
+    "english": "Air",
+    "undinian": "Fɔs",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 24,
+    "english": "Sun",
+    "undinian": "Mipɛ",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 25,
+    "english": "Moon",
+    "undinian": "ʃøfu",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 26,
+    "english": "Wind",
+    "undinian": "Fɔɾem",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 27,
+    "english": "Stone",
+    "undinian": "Bope",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 28,
+    "english": "Tree",
+    "undinian": "Eʎuma",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 29,
+    "english": "River",
+    "undinian": "Uʎami",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 30,
+    "english": "Sky",
+    "undinian": "Fusɑ̃",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 31,
+    "english": "Friend",
+    "undinian": "Emau",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 32,
+    "english": "Stranger",
+    "undinian": "Tobau",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 33,
+    "english": "Family",
+    "undinian": "Ame",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 34,
+    "english": "Child",
+    "undinian": "Eimus",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 35,
+    "english": "Parent",
+    "undinian": "Daeli",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 36,
+    "english": "Mother",
+    "undinian": "Lameni",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 37,
+    "english": "Father",
+    "undinian": "Bomeni",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 38,
+    "english": "Brother",
+    "undinian": "Zoeku",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 39,
+    "english": "Sister",
+    "undinian": "Maeku",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 40,
+    "english": "Aunt",
+    "undinian": "Aumeni",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 41,
+    "english": "Uncle",
+    "undinian": "Bokeni",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 42,
+    "english": "Grandfather",
+    "undinian": "Meʁunebomeni",
+    "word_type": "Noun",
+    "notes": "Compound of 'Wise father'",
+    "example_sentences": ""
+  },
+  {
+    "id": 43,
+    "english": "Grandmother",
+    "undinian": "Meʁunelameni",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 44,
+    "english": "Cousin",
+    "undinian": "Taeku",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 45,
+    "english": "Father in law",
+    "undinian": "œ̃ʒenabomeni",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 46,
+    "english": "Mother in law",
+    "undinian": "œ̃ʒenalameni",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 47,
+    "english": "Brother in law",
+    "undinian": "œ̃ʒenazoeku",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 48,
+    "english": "Sister in law",
+    "undinian": "œ̃ʒenamaeku",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 49,
+    "english": "Binder",
+    "undinian": "Bømuʒa",
+    "word_type": "Noun",
+    "notes": "The Binder ocupation, someone who binds.",
+    "example_sentences": ""
+  },
+  {
+    "id": 50,
+    "english": "Builder",
+    "undinian": "œ̃depuruʒa",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 51,
+    "english": "Carver",
+    "undinian": "Zamuʒa",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 52,
+    "english": "Coupist/Putschist",
+    "undinian": "Kefuʒa",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 53,
+    "english": "Crafter",
+    "undinian": "Kumuʒa",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 54,
+    "english": "Customer",
+    "undinian": "œ̃ʁuʒa",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 55,
+    "english": "Diner",
+    "undinian": "Konariʒa",
+    "word_type": "Noun",
+    "notes": "Someone who eats at a place.",
+    "example_sentences": ""
+  },
+  {
+    "id": 56,
+    "english": "Drinker (Alcohol)",
+    "undinian": "Metakuʒa",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 57,
+    "english": "Dye/color",
+    "undinian": "ʒuriʒa",
+    "word_type": "Noun",
+    "notes": "Occupation of someone dedicated to dying things.",
+    "example_sentences": ""
+  },
+  {
+    "id": 58,
+    "english": "Farmer",
+    "undinian": "Nopumiʒa",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 59,
+    "english": "Fighter",
+    "undinian": "Kepuʒa",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 60,
+    "english": "Harvester",
+    "undinian": "Nopuriʒa",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 61,
+    "english": "Hunter",
+    "undinian": "Mepesuʒa",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 62,
+    "english": "Leader",
+    "undinian": "Kateno",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 63,
+    "english": "Listener",
+    "undinian": "Melaruʒa",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 64,
+    "english": "Lover",
+    "undinian": "œ̃ʒeʁuʒa",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 65,
+    "english": "Orator",
+    "undinian": "Menaʁiʒa",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 66,
+    "english": "Protector",
+    "undinian": "Maʁuʒa",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 67,
+    "english": "Scholar",
+    "undinian": "Kotaʁasuʒa",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 68,
+    "english": "Seller",
+    "undinian": "mɑ̃uʁuʒa",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 69,
+    "english": "Singer",
+    "undinian": "Minamiʒa",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 70,
+    "english": "Smith",
+    "undinian": "Padusuʒa",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 71,
+    "english": "Walker (Fuller)",
+    "undinian": "Zøbuʒa",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 72,
+    "english": "Watchkeeper",
+    "undinian": "Fanasuʒa",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 73,
+    "english": "Weaver",
+    "undinian": "œ̃ʁemiʒa",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 74,
+    "english": "Good",
+    "undinian": "Laman",
+    "word_type": "Adjective",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 75,
+    "english": "Bad",
+    "undinian": "ʁøksɔ",
+    "word_type": "Adjective",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 76,
+    "english": "Small",
+    "undinian": "fuɛ",
+    "word_type": "Adjective",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 77,
+    "english": "Large",
+    "undinian": "Koeu",
+    "word_type": "Adjective",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 78,
+    "english": "Hot",
+    "undinian": "Kɔdepi",
+    "word_type": "Adjective",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 79,
+    "english": "Cold",
+    "undinian": "ʎømɔʁ",
+    "word_type": "Adjective",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 80,
+    "english": "Soft",
+    "undinian": "mɛnami",
+    "word_type": "Adjective",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 81,
+    "english": "Hard",
+    "undinian": "Kaksate",
+    "word_type": "Adjective",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 82,
+    "english": "Bright",
+    "undinian": "Boɾeni",
+    "word_type": "Adjective",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 83,
+    "english": "Dark",
+    "undinian": "Kabape",
+    "word_type": "Adjective",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 84,
+    "english": "Wise",
+    "undinian": "Meʁune",
+    "word_type": "Adjective",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 85,
+    "english": "Who",
+    "undinian": "Mɛɾum",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 86,
+    "english": "Where",
+    "undinian": "Koʁe",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 87,
+    "english": "When",
+    "undinian": "œ̃pe",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 88,
+    "english": "Why",
+    "undinian": "Doʁe",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 89,
+    "english": "How",
+    "undinian": "Mu",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 90,
+    "english": "Which",
+    "undinian": "ɑ̃dui",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 91,
+    "english": "All",
+    "undinian": "Tɔ",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 92,
+    "english": "Many",
+    "undinian": "Kunem",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 93,
+    "english": "Few",
+    "undinian": "Iʒoɾem",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 94,
+    "english": "Some",
+    "undinian": "Uɾem",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 95,
+    "english": "Every",
+    "undinian": "ʎem",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 96,
+    "english": "None/Zero",
+    "undinian": "Seø",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 97,
+    "english": "More",
+    "undinian": "ɾem",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 98,
+    "english": "Less",
+    "undinian": "Fue",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 99,
+    "english": "Most",
+    "undinian": "ɾemu",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 100,
+    "english": "Least",
+    "undinian": "Fua",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 101,
+    "english": "Than",
+    "undinian": "ʁim",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 102,
+    "english": "Very",
+    "undinian": "Bɑ̃o",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 103,
+    "english": "Also",
+    "undinian": "Mɑ̃",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 104,
+    "english": "Because",
+    "undinian": "Done",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 105,
+    "english": "If",
+    "undinian": "Nemu",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 106,
+    "english": "Then",
+    "undinian": "ʁem",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 107,
+    "english": "Before",
+    "undinian": "œ̃ʒam",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 108,
+    "english": "After",
+    "undinian": "œ̃ɾepo",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 109,
+    "english": "Again",
+    "undinian": "Dueni",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 110,
+    "english": "Still",
+    "undinian": "Mabo",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 111,
+    "english": "Maybe",
+    "undinian": "Teili",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 112,
+    "english": "Any",
+    "undinian": "ʎemu",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 113,
+    "english": "One",
+    "undinian": "Imi",
+    "word_type": "Number",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 114,
+    "english": "Two",
+    "undinian": "Temi",
+    "word_type": "Number",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 115,
+    "english": "Three",
+    "undinian": "ʁepu",
+    "word_type": "Number",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 116,
+    "english": "Four",
+    "undinian": "Lam",
+    "word_type": "Number",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 117,
+    "english": "Five",
+    "undinian": "ʃom",
+    "word_type": "Number",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 118,
+    "english": "Six",
+    "undinian": "ʎøs",
+    "word_type": "Number",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 119,
+    "english": "Seven",
+    "undinian": "Noʁe",
+    "word_type": "Number",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 120,
+    "english": "Eight",
+    "undinian": "Limen",
+    "word_type": "Number",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 121,
+    "english": "Nine",
+    "undinian": "Doʒeu",
+    "word_type": "Number",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 122,
+    "english": "Ten",
+    "undinian": "Iɾem",
+    "word_type": "Number",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 123,
+    "english": "Eleven",
+    "undinian": "Imiɾem",
+    "word_type": "Number",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 124,
+    "english": "Twelve",
+    "undinian": "Temiɾem",
+    "word_type": "Number",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 125,
+    "english": "Thirteen",
+    "undinian": "ʁepuɾem",
+    "word_type": "Number",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 126,
+    "english": "Fourteen",
+    "undinian": "Lamiɾem",
+    "word_type": "Number",
+    "notes": "Added i to comply with phonotactics",
+    "example_sentences": ""
+  },
+  {
+    "id": 127,
+    "english": "Fifteen",
+    "undinian": "ʃomiɾem",
+    "word_type": "Number",
+    "notes": "Added i to comply with phonotactics",
+    "example_sentences": ""
+  },
+  {
+    "id": 128,
+    "english": "Sixteen",
+    "undinian": "ʎøsiɾem",
+    "word_type": "Number",
+    "notes": "Added i to comply with phonotactics",
+    "example_sentences": ""
+  },
+  {
+    "id": 129,
+    "english": "Seventeen",
+    "undinian": "Noʁeiɾem",
+    "word_type": "Number",
+    "notes": "Added an i to make it easier to pronounce",
+    "example_sentences": ""
+  },
+  {
+    "id": 130,
+    "english": "Eighteen",
+    "undinian": "Limeniɾem",
+    "word_type": "Number",
+    "notes": "Added i to comply with phonotactics",
+    "example_sentences": ""
+  },
+  {
+    "id": 131,
+    "english": "Nineteen",
+    "undinian": "Doʒeuɾem",
+    "word_type": "Number",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 132,
+    "english": "Twenty",
+    "undinian": "Temiʒem",
+    "word_type": "Number",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 133,
+    "english": "Twenty one",
+    "undinian": "Imi Temiʒem",
+    "word_type": "Number",
+    "notes": "Literally: One Twenty",
+    "example_sentences": ""
+  },
+  {
+    "id": 134,
+    "english": "Thirty",
+    "undinian": "ʁepuʒem",
+    "word_type": "Number",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 135,
+    "english": "Forty",
+    "undinian": "Lamiʒem",
+    "word_type": "Number",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 136,
+    "english": "Fifty",
+    "undinian": "ʃomiʒem",
+    "word_type": "Number",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 137,
+    "english": "Sixty",
+    "undinian": "ʎøsiʒem",
+    "word_type": "Number",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 138,
+    "english": "Seventy",
+    "undinian": "Noʁeʒem",
+    "word_type": "Number",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 139,
+    "english": "Eighty",
+    "undinian": "Limeniʒem",
+    "word_type": "Number",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 140,
+    "english": "Ninety",
+    "undinian": "Doʒeuʒem",
+    "word_type": "Number",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 141,
+    "english": "One hundred",
+    "undinian": "Iɾemiʒem",
+    "word_type": "Number",
+    "notes": "Literally: Ten Ten suffix",
+    "example_sentences": ""
+  },
+  {
+    "id": 142,
+    "english": "First",
+    "undinian": "Imimazɔ",
+    "word_type": "Number",
+    "notes": "Imi",
+    "example_sentences": ""
+  },
+  {
+    "id": 143,
+    "english": "Second",
+    "undinian": "Temimazɔ",
+    "word_type": "Number",
+    "notes": "Temi",
+    "example_sentences": ""
+  },
+  {
+    "id": 144,
+    "english": "Third",
+    "undinian": "ʁepumazɔ",
+    "word_type": "Number",
+    "notes": "ʁepu",
+    "example_sentences": ""
+  },
+  {
+    "id": 145,
+    "english": "Fourth",
+    "undinian": "Lamimazɔ",
+    "word_type": "Number",
+    "notes": "Lam",
+    "example_sentences": ""
+  },
+  {
+    "id": 146,
+    "english": "Fifth",
+    "undinian": "ʃomimazɔ",
+    "word_type": "Number",
+    "notes": "ʃom",
+    "example_sentences": ""
+  },
+  {
+    "id": 147,
+    "english": "Sixth",
+    "undinian": "ʎøsimazɔ",
+    "word_type": "Number",
+    "notes": "ʎøs",
+    "example_sentences": ""
+  },
+  {
+    "id": 148,
+    "english": "Seventh",
+    "undinian": "Noʁemazɔ",
+    "word_type": "Number",
+    "notes": "Noʁe",
+    "example_sentences": ""
+  },
+  {
+    "id": 149,
+    "english": "Eighth",
+    "undinian": "Limenimazɔ",
+    "word_type": "Number",
+    "notes": "Limen",
+    "example_sentences": ""
+  },
+  {
+    "id": 150,
+    "english": "Ninth",
+    "undinian": "Doʒeumazɔ",
+    "word_type": "Number",
+    "notes": "Doʒeu",
+    "example_sentences": ""
+  },
+  {
+    "id": 151,
+    "english": "Tenth",
+    "undinian": "Iɾemimazɔ",
+    "word_type": "Number",
+    "notes": "Iɾem",
+    "example_sentences": ""
+  },
+  {
+    "id": 152,
+    "english": "Eleventh",
+    "undinian": "Imiɾemimazɔ",
+    "word_type": "Number",
+    "notes": "Imiɾem",
+    "example_sentences": ""
+  },
+  {
+    "id": 153,
+    "english": "Twelfth",
+    "undinian": "Temiɾemimazɔ",
+    "word_type": "Number",
+    "notes": "Temiɾem",
+    "example_sentences": ""
+  },
+  {
+    "id": 154,
+    "english": "Thirteenth",
+    "undinian": "ʁepuɾemimazɔ",
+    "word_type": "Number",
+    "notes": "ʁepuɾem",
+    "example_sentences": ""
+  },
+  {
+    "id": 155,
+    "english": "Fourteenth",
+    "undinian": "Lamiɾemimazɔ",
+    "word_type": "Number",
+    "notes": "Lamiɾem",
+    "example_sentences": ""
+  },
+  {
+    "id": 156,
+    "english": "Fifteenth",
+    "undinian": "ʃomiɾemimazɔ",
+    "word_type": "Number",
+    "notes": "ʃomiɾem",
+    "example_sentences": ""
+  },
+  {
+    "id": 157,
+    "english": "Sixteenth",
+    "undinian": "ʎøsiɾemimazɔ",
+    "word_type": "Number",
+    "notes": "ʎøsiɾem",
+    "example_sentences": ""
+  },
+  {
+    "id": 158,
+    "english": "Seventeenth",
+    "undinian": "Noʁeiɾemimazɔ",
+    "word_type": "Number",
+    "notes": "Noʁeiɾem",
+    "example_sentences": ""
+  },
+  {
+    "id": 159,
+    "english": "Eighteenth",
+    "undinian": "Limeniɾemimazɔ",
+    "word_type": "Number",
+    "notes": "Limeniɾem",
+    "example_sentences": ""
+  },
+  {
+    "id": 160,
+    "english": "Nineteenth",
+    "undinian": "Doʒeuɾemimazɔ",
+    "word_type": "Number",
+    "notes": "Doʒeuɾem",
+    "example_sentences": ""
+  },
+  {
+    "id": 161,
+    "english": "Twentieth",
+    "undinian": "Temiʒemimazɔ",
+    "word_type": "Number",
+    "notes": "Temiʒem",
+    "example_sentences": ""
+  },
+  {
+    "id": 162,
+    "english": "Twenty First",
+    "undinian": "Imi Temiʒemimazɔ",
+    "word_type": "Number",
+    "notes": "Imi Temiʒem",
+    "example_sentences": ""
+  },
+  {
+    "id": 163,
+    "english": "Thirtieth",
+    "undinian": "ʁepuʒemimazɔ",
+    "word_type": "Number",
+    "notes": "ʁepuʒem",
+    "example_sentences": ""
+  },
+  {
+    "id": 164,
+    "english": "Fortieth",
+    "undinian": "Lamiʒemimazɔ",
+    "word_type": "Number",
+    "notes": "Lamiʒem",
+    "example_sentences": ""
+  },
+  {
+    "id": 165,
+    "english": "Fiftieth",
+    "undinian": "ʃomiʒemimazɔ",
+    "word_type": "Number",
+    "notes": "ʃomiʒem",
+    "example_sentences": ""
+  },
+  {
+    "id": 166,
+    "english": "Sixtieth",
+    "undinian": "ʎøsiʒemimazɔ",
+    "word_type": "Number",
+    "notes": "ʎøsiʒem",
+    "example_sentences": ""
+  },
+  {
+    "id": 167,
+    "english": "Seventieth",
+    "undinian": "Noʁeʒemimazɔ",
+    "word_type": "Number",
+    "notes": "Noʁeʒem",
+    "example_sentences": ""
+  },
+  {
+    "id": 168,
+    "english": "Eightieth",
+    "undinian": "Limeniʒemimazɔ",
+    "word_type": "Number",
+    "notes": "Limeniʒem",
+    "example_sentences": ""
+  },
+  {
+    "id": 169,
+    "english": "Ninetieth",
+    "undinian": "Doʒeuʒemimazɔ",
+    "word_type": "Number",
+    "notes": "Doʒeuʒem",
+    "example_sentences": ""
+  },
+  {
+    "id": 170,
+    "english": "Hundredth",
+    "undinian": "Iɾemiʒemimazɔ",
+    "word_type": "Number",
+    "notes": "Iɾemiʒem",
+    "example_sentences": ""
+  },
+  {
+    "id": 171,
+    "english": "You(Singular)",
+    "undinian": "Tarem",
+    "word_type": "Pronoun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 172,
+    "english": "He",
+    "undinian": "Daken",
+    "word_type": "Pronoun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 173,
+    "english": "She",
+    "undinian": "Sɛri",
+    "word_type": "Pronoun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 174,
+    "english": "It",
+    "undinian": "Fɑ̃",
+    "word_type": "Pronoun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 175,
+    "english": "We",
+    "undinian": "Korem",
+    "word_type": "Pronoun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 176,
+    "english": "You(Plural)",
+    "undinian": "Tareni",
+    "word_type": "Pronoun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 177,
+    "english": "They",
+    "undinian": "Daperi",
+    "word_type": "Pronoun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 178,
+    "english": "Myself",
+    "undinian": "Aremude",
+    "word_type": "Pronoun",
+    "notes": "Ude suffix",
+    "example_sentences": ""
+  },
+  {
+    "id": 179,
+    "english": "Yourself",
+    "undinian": "Taremude",
+    "word_type": "Pronoun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 180,
+    "english": "Yourselves",
+    "undinian": "Tareniude",
+    "word_type": "Pronoun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 181,
+    "english": "Ourselves",
+    "undinian": "Koremude",
+    "word_type": "Pronoun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 182,
+    "english": "Someone",
+    "undinian": "Uremude",
+    "word_type": "Pronoun",
+    "notes": "From ‘Some’",
+    "example_sentences": ""
+  },
+  {
+    "id": 183,
+    "english": "Anyone",
+    "undinian": "ʎemumude",
+    "word_type": "Pronoun",
+    "notes": "From ‘Any’",
+    "example_sentences": ""
+  },
+  {
+    "id": 184,
+    "english": "Everyone",
+    "undinian": "ʎemude",
+    "word_type": "Pronoun",
+    "notes": "From ‘Every’",
+    "example_sentences": ""
+  },
+  {
+    "id": 185,
+    "english": "Nobody",
+    "undinian": "Seømude",
+    "word_type": "Pronoun",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 186,
+    "english": "Itself",
+    "undinian": "Fɑ̃mude",
+    "word_type": "Pronoun",
+    "notes": "Mude added for easier pronunciation",
+    "example_sentences": ""
+  },
+  {
+    "id": 187,
+    "english": "Not",
+    "undinian": "Mei",
+    "word_type": "Particle",
+    "notes": "Used as verb negation particle",
+    "example_sentences": ""
+  },
+  {
+    "id": 188,
+    "english": "Yes",
+    "undinian": "Dø",
+    "word_type": "Particle",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 189,
+    "english": "No",
+    "undinian": "Me",
+    "word_type": "Particle",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 190,
+    "english": "This",
+    "undinian": "Teɾu",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 191,
+    "english": "That",
+    "undinian": "ɾenu",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 192,
+    "english": "And",
+    "undinian": "Ta",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 193,
+    "english": "Up",
+    "undinian": "Pe",
+    "word_type": "Particle",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 194,
+    "english": "Down",
+    "undinian": "Kido",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 195,
+    "english": "Near",
+    "undinian": "ɛm",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 196,
+    "english": "Far",
+    "undinian": "Koʁ",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 197,
+    "english": "Inside",
+    "undinian": "Lademu",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 198,
+    "english": "Outside",
+    "undinian": "Ateɾum",
+    "word_type": "Function",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 199,
+    "english": "Abandon",
+    "undinian": "Zɛsɛku",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 200,
+    "english": "Abhor",
+    "undinian": "Omɔsɛnu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 201,
+    "english": "Abide",
+    "undinian": "Monɛki",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 202,
+    "english": "Abolish",
+    "undinian": "Omeʎɛnu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 203,
+    "english": "Absorb",
+    "undinian": "Omesømœ̃tu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 204,
+    "english": "Abstain",
+    "undinian": "Omenɔdi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 205,
+    "english": "Abuse",
+    "undinian": "Okapumu",
+    "word_type": "Verb",
+    "notes": "Tied to alcohol and drug abuse",
+    "example_sentences": ""
+  },
+  {
+    "id": 206,
+    "english": "Accelerate",
+    "undinian": "odoʎɛsøku",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 207,
+    "english": "Accept",
+    "undinian": "Oduɛsupi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 208,
+    "english": "Acclaim",
+    "undinian": "Odœ̃ʎomɛpu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 209,
+    "english": "Accompany",
+    "undinian": "Dɔmuʎonu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 210,
+    "english": "Accomplish",
+    "undinian": "ʃudɛsɛtu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 211,
+    "english": "Accuse",
+    "undinian": "Dazosɛbi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 212,
+    "english": "Accustom",
+    "undinian": "Ozœ̃nɛnu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 213,
+    "english": "Achieve",
+    "undinian": "Ozɛʎozɑ̃mi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 214,
+    "english": "Acknowledge",
+    "undinian": "Onezadøti",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 215,
+    "english": "Acquire",
+    "undinian": "Odoʎosœ̃tu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 216,
+    "english": "Acquit",
+    "undinian": "Omœ̃ʎoʁɛtu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 217,
+    "english": "Act",
+    "undinian": "Onɛsɛmi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 218,
+    "english": "Adapt",
+    "undinian": "Obaʎosɛdi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 219,
+    "english": "Add/Join",
+    "undinian": "Otuʎanɛtu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 220,
+    "english": "Address",
+    "undinian": "Obɑ̃ʎøni",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 221,
+    "english": "Adhere",
+    "undinian": "øsɛmɛdi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 222,
+    "english": "Adjoin",
+    "undinian": "Unodɛsɛpu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 223,
+    "english": "Administer",
+    "undinian": "Muneʎasɛti",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 224,
+    "english": "Admire",
+    "undinian": "Musosuku",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 225,
+    "english": "Admit",
+    "undinian": "Muʎesɛdi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 226,
+    "english": "Admonish",
+    "undinian": "Menɛsɛtu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 227,
+    "english": "Adopt",
+    "undinian": "Ebaʎosɛmi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 228,
+    "english": "Adore",
+    "undinian": "Otemezu",
+    "word_type": "Verb",
+    "notes": "Not religious in nature",
+    "example_sentences": ""
+  },
+  {
+    "id": 229,
+    "english": "Adorn",
+    "undinian": "Esɛnepu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 230,
+    "english": "Advance",
+    "undinian": "Bɑ̃seʎi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 231,
+    "english": "Advise",
+    "undinian": "Zamozɛnu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 232,
+    "english": "Advocate",
+    "undinian": "ʁedosɛki",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 233,
+    "english": "Affect",
+    "undinian": "oʃɑ̃pɛsɑ̃bi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 234,
+    "english": "Affirm",
+    "undinian": "ozeʁɛsɑ̃ki",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 235,
+    "english": "Afflict",
+    "undinian": "ʁɛsuʎosɛti",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 236,
+    "english": "Afford",
+    "undinian": "Busøʎomu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 237,
+    "english": "Agitate",
+    "undinian": "Meʁɛsɛbu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 238,
+    "english": "Agree",
+    "undinian": "Ozaneʎi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 239,
+    "english": "Aid",
+    "undinian": "ʁɛnusɛbu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 240,
+    "english": "Aim",
+    "undinian": "ʎɛnazɛbu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 241,
+    "english": "Alarm",
+    "undinian": "ʎɛkɛbu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 242,
+    "english": "Alienate",
+    "undinian": "Oʎumɛsœ̃ni",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 243,
+    "english": "Allege",
+    "undinian": "Oʎenosɑ̃ki",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 244,
+    "english": "Alleviate",
+    "undinian": "Omeʁunɔki",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 245,
+    "english": "Allot",
+    "undinian": "ʎɔmɛsumu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 246,
+    "english": "Allow",
+    "undinian": "Zunɛsɛʎu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 247,
+    "english": "Allude",
+    "undinian": "Oʎazɛbu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 248,
+    "english": "Alter",
+    "undinian": "Maʎosɛmu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 249,
+    "english": "Amaze",
+    "undinian": "Zɔʎɛdœ̃pu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 250,
+    "english": "Amend",
+    "undinian": "Omɛnɑ̃du",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 251,
+    "english": "Amuse",
+    "undinian": "ʎɛdabu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 252,
+    "english": "Analyze",
+    "undinian": "Daʎɛsɛpi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 253,
+    "english": "Anger",
+    "undinian": "Ukosɑ̃ku",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 254,
+    "english": "Animate",
+    "undinian": "Omosɛmu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 255,
+    "english": "Annihilate",
+    "undinian": "Ekupɔdi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 256,
+    "english": "Announce",
+    "undinian": "Naʃemepu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 257,
+    "english": "Annoy",
+    "undinian": "ʁɛkonu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 258,
+    "english": "Annul",
+    "undinian": "Onuʎopi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 259,
+    "english": "Answer",
+    "undinian": "Sɛnɛiʁu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 260,
+    "english": "Anticipate",
+    "undinian": "Oʎubœ̃du",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 261,
+    "english": "Apologize",
+    "undinian": "Dazosɛki",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 262,
+    "english": "Appall",
+    "undinian": "ʎɛsœ̃sɛki",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 263,
+    "english": "Appeal",
+    "undinian": "ʎɛsømatu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 264,
+    "english": "Appear",
+    "undinian": "ʁuzɛku",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 265,
+    "english": "Appease",
+    "undinian": "Bɑ̃ʎosɛʎi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 266,
+    "english": "Applaud",
+    "undinian": "œ̃ʎazɛmu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 267,
+    "english": "Apply",
+    "undinian": "Obɑ̃dɔtu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 268,
+    "english": "Appoint",
+    "undinian": "Dɑ̃sɛʎu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 269,
+    "english": "Appraise",
+    "undinian": "øzaʎusɛpi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 270,
+    "english": "Appreciate",
+    "undinian": "ømøsœ̃bi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 271,
+    "english": "Apprehend",
+    "undinian": "Okɑ̃pɔdu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 272,
+    "english": "Approach",
+    "undinian": "Odœ̃sɔʎu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 273,
+    "english": "Approve",
+    "undinian": "Obœ̃sepu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 274,
+    "english": "Argue",
+    "undinian": "Okɑ̃pɛtu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 275,
+    "english": "Arise",
+    "undinian": "Esunu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 276,
+    "english": "Arm",
+    "undinian": "Oketɛdu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 277,
+    "english": "Arouse",
+    "undinian": "Duʎosɛni",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 278,
+    "english": "Arraign",
+    "undinian": "Odazoku",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 279,
+    "english": "Arrange",
+    "undinian": "Dɔbenɛdi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 280,
+    "english": "Arrest",
+    "undinian": "Kɛʎutɛpu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 281,
+    "english": "Arrive",
+    "undinian": "ʁɛnusɛti",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 282,
+    "english": "Arrogate",
+    "undinian": "osalesœ̃mu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 283,
+    "english": "Ascend",
+    "undinian": "ozodɛteʃi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 284,
+    "english": "Ascribe",
+    "undinian": "ʎesumœ̃nu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 285,
+    "english": "Ask",
+    "undinian": "Seneku",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 286,
+    "english": "Assail",
+    "undinian": "Ekuʁedu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 287,
+    "english": "Assemble",
+    "undinian": "ʁɛnusɛtu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 288,
+    "english": "Assent",
+    "undinian": "Ozœ̃netu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 289,
+    "english": "Assert",
+    "undinian": "oʃasumɛtu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 290,
+    "english": "Assign",
+    "undinian": "ʎønɛsœ̃ʎu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 291,
+    "english": "Assimilate",
+    "undinian": "Zezumuʎœ̃bi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 292,
+    "english": "Assist",
+    "undinian": "Unaʁosɛbu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 293,
+    "english": "Associate",
+    "undinian": "Zemosɛmi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 294,
+    "english": "Assume",
+    "undinian": "Omɛsɑ̃mi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 295,
+    "english": "Assure",
+    "undinian": "ʃusomoni",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 296,
+    "english": "Astonish",
+    "undinian": "Musosuʎu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 297,
+    "english": "Atone",
+    "undinian": "Bumosɛmi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 298,
+    "english": "Attach",
+    "undinian": "Oʃunɛsøʎu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 299,
+    "english": "Attack",
+    "undinian": "Ebanepu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 300,
+    "english": "Attain",
+    "undinian": "oʎozɛʎi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 301,
+    "english": "Attempt",
+    "undinian": "Deneseʁi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 302,
+    "english": "Attend",
+    "undinian": "Onumoʁaʎu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 303,
+    "english": "Attest",
+    "undinian": "Oʎɛzɑ̃ʎu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 304,
+    "english": "Attract",
+    "undinian": "Oʎamɛmu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 305,
+    "english": "Attribute",
+    "undinian": "zodemɛʎu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 306,
+    "english": "Auction",
+    "undinian": "ɑ̃døʎumebi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 307,
+    "english": "Audit",
+    "undinian": "ɑ̃zusɛbu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 308,
+    "english": "Augment",
+    "undinian": "ɑ̃nɛsɛtu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 309,
+    "english": "Authenticate",
+    "undinian": "ʃumosɛmi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 310,
+    "english": "Author",
+    "undinian": "Zomɛsœ̃mu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 311,
+    "english": "Authorize",
+    "undinian": "ɑ̃dɔsosɛku",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 312,
+    "english": "Avenge",
+    "undinian": "ʁaʎɔkœ̃mu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 313,
+    "english": "Avert",
+    "undinian": "Oʁɛsani",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 314,
+    "english": "Avoid",
+    "undinian": "ʁuʎosɛni",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 315,
+    "english": "Avow",
+    "undinian": "ʃoʎɛsubi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 316,
+    "english": "Awake",
+    "undinian": "duʎosɛpi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 317,
+    "english": "Award",
+    "undinian": "ʎɑ̃manɛdi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 318,
+    "english": "Bake",
+    "undinian": "ɛʎamu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 319,
+    "english": "Balance",
+    "undinian": "Møsosɛki",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 320,
+    "english": "Ban",
+    "undinian": "ʎɛzudɛnu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 321,
+    "english": "Banish",
+    "undinian": "Bɛʎɛsɛki",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 322,
+    "english": "Bark",
+    "undinian": "ʎɑ̃kopɛbi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 323,
+    "english": "Barter",
+    "undinian": "Dɔmaʎosɛdu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 324,
+    "english": "Base",
+    "undinian": "ʃanœ̃sɛti",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 325,
+    "english": "Bathe",
+    "undinian": "ʎoʁosɛmi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 326,
+    "english": "Battle",
+    "undinian": "Zukudotɛmi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 327,
+    "english": "Be",
+    "undinian": "Ne",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 328,
+    "english": "Be Able",
+    "undinian": "Bezamu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 329,
+    "english": "Be Born",
+    "undinian": "Nozesemu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 330,
+    "english": "Be Established",
+    "undinian": "Denœ̃zoku",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 331,
+    "english": "Be Fitting",
+    "undinian": "Tɛdɛkɛzu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 332,
+    "english": "Be Necessary",
+    "undinian": "Nɛdɛzɑ̃koʁu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 333,
+    "english": "Be Permitted",
+    "undinian": "ʎudɛkesi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 334,
+    "english": "Be Proper",
+    "undinian": "Ebesakɛʁi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 335,
+    "english": "Be Silent",
+    "undinian": "Kodeiri",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 336,
+    "english": "Be Strong",
+    "undinian": "ʁoʎɛsi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 337,
+    "english": "Beam",
+    "undinian": "Somosɛki",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 338,
+    "english": "Bear",
+    "undinian": "Beʎosɛdi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 339,
+    "english": "Beat",
+    "undinian": "ʁɛpobɔki",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 340,
+    "english": "Become",
+    "undinian": "ɛʁosɛdu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 341,
+    "english": "Become Angry",
+    "undinian": "Upesaku",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 342,
+    "english": "Beg",
+    "undinian": "Budesami",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 343,
+    "english": "Beget",
+    "undinian": "Nunøsɛni",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 344,
+    "english": "Begin",
+    "undinian": "dubɛsɛdi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 345,
+    "english": "Beguile",
+    "undinian": "Dukɔsɛdi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 346,
+    "english": "Behave",
+    "undinian": "Zɛnɛbi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 347,
+    "english": "Behold",
+    "undinian": "ʎamɛsubi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 348,
+    "english": "Believe",
+    "undinian": "Detemi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 349,
+    "english": "Belong",
+    "undinian": "Oʎɑ̃nɛsɑ̃ki",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 350,
+    "english": "Bemoan",
+    "undinian": "ʎomɛnœ̃bi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 351,
+    "english": "Bend",
+    "undinian": "Enosɛʎu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 352,
+    "english": "Benefit",
+    "undinian": "Basezuni",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 353,
+    "english": "Bequeath",
+    "undinian": "ʎɛnosɛti",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 354,
+    "english": "Berate",
+    "undinian": "ʁuʎɛkɑ̃bi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 355,
+    "english": "Beseech",
+    "undinian": "Zɛdœ̃sɛti",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 356,
+    "english": "Beset",
+    "undinian": "Zuzɛsɛpi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 357,
+    "english": "Besiege",
+    "undinian": "Ebɑ̃kɛnɔʎu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 358,
+    "english": "Bestow",
+    "undinian": "Zenosɛpu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 359,
+    "english": "Betray",
+    "undinian": "Bœ̃keti",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 360,
+    "english": "Betroth",
+    "undinian": "Zɛbenɛsɔti",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 361,
+    "english": "Bewail",
+    "undinian": "Bœ̃sosɛʎu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 362,
+    "english": "Bewilder",
+    "undinian": "ʃanɑ̃zɛni",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 363,
+    "english": "Bid",
+    "undinian": "Umɛsɛnu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 364,
+    "english": "Bind/Tie",
+    "undinian": "Bømu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 365,
+    "english": "Bite",
+    "undinian": "Mekepɛdi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 366,
+    "english": "Blame",
+    "undinian": "Sɛbenobi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 367,
+    "english": "Bleed",
+    "undinian": "Zobemepu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 368,
+    "english": "Blend",
+    "undinian": "Muzadɛʎi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 369,
+    "english": "Blind",
+    "undinian": "Døkosɛpu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 370,
+    "english": "Block",
+    "undinian": "Zɛʎœ̃kuni",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 371,
+    "english": "Blossom",
+    "undinian": "ʃoʎemɛdi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 372,
+    "english": "Blot",
+    "undinian": "ʎɛmuʎu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 373,
+    "english": "Blow",
+    "undinian": "ʃeʎosɛdu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 374,
+    "english": "Blush",
+    "undinian": "ɛmanœ̃dødi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 375,
+    "english": "Boast",
+    "undinian": "noʎesaʎu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 376,
+    "english": "Boil",
+    "undinian": "ʃɛsoʁɛmu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 377,
+    "english": "Borrow",
+    "undinian": "Makaʁezu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 378,
+    "english": "Bound",
+    "undinian": "ʃunusɛki",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 379,
+    "english": "Bow",
+    "undinian": "Duʎunɛtu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 380,
+    "english": "Boycott",
+    "undinian": "Sɛdakɛʎu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 381,
+    "english": "Brag",
+    "undinian": "Udøsɔʎi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 382,
+    "english": "Braid",
+    "undinian": "Badøsɛbi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 383,
+    "english": "Break",
+    "undinian": "Sapekɛti",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 384,
+    "english": "Breathe",
+    "undinian": "Zøbusemi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 385,
+    "english": "Breed",
+    "undinian": "Nɛsosɛʎu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 386,
+    "english": "Brighten",
+    "undinian": "Uʎɔzamøti",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 387,
+    "english": "Bring",
+    "undinian": "ʃɛsosɛbu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 388,
+    "english": "Browse",
+    "undinian": "bozɔdɛʎu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 389,
+    "english": "Bruise",
+    "undinian": "ʎanazɛki",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 390,
+    "english": "Brush",
+    "undinian": "ʁɛsøsɛbi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 391,
+    "english": "Build/Construct",
+    "undinian": "œ̃depuɾu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 392,
+    "english": "Burden",
+    "undinian": "Enosɛti",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 393,
+    "english": "Burn",
+    "undinian": "Osɛkibu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 394,
+    "english": "Burst",
+    "undinian": "Sapøkɛdu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 395,
+    "english": "Bury",
+    "undinian": "Zɛbɛʎusɛtu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 396,
+    "english": "Buy",
+    "undinian": "œ̃ʁu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 397,
+    "english": "Calculate",
+    "undinian": "Doʎɛdasomi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 398,
+    "english": "Call",
+    "undinian": "ʁedemi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 399,
+    "english": "Calm",
+    "undinian": "Zɛmonu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 400,
+    "english": "Camp",
+    "undinian": "Dozebøpi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 401,
+    "english": "Cancel",
+    "undinian": "Donaʎepu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 402,
+    "english": "Captivate",
+    "undinian": "Dobɛsɛpu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 403,
+    "english": "Care",
+    "undinian": "Dasosɛpu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 404,
+    "english": "Care for",
+    "undinian": "Dasɛtu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 405,
+    "english": "Caress",
+    "undinian": "Maʎadɛmi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 406,
+    "english": "Carry",
+    "undinian": "Beseni",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 407,
+    "english": "Cart",
+    "undinian": "ʁɛʎɛsɛʎu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 408,
+    "english": "Carve",
+    "undinian": "Zamu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 409,
+    "english": "Cascade",
+    "undinian": "Dasøsɛpi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 410,
+    "english": "Cast",
+    "undinian": "Udɛsɛbu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 411,
+    "english": "Catalog",
+    "undinian": "Sɛnɑ̃somi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 412,
+    "english": "Catch",
+    "undinian": "Dobɛsɛdu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 413,
+    "english": "Cause",
+    "undinian": "Dɑ̃sutu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 414,
+    "english": "Caution",
+    "undinian": "Mekɛbɛni",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 415,
+    "english": "Cease",
+    "undinian": "Zuzeʎɛku",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 416,
+    "english": "Cede",
+    "undinian": "Dɛzɛmi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 417,
+    "english": "Celebrate",
+    "undinian": "Dɛmɔsɑ̃mu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 418,
+    "english": "Cement",
+    "undinian": "Dømɛʎosemu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 419,
+    "english": "Censure",
+    "undinian": "Dabopɛki",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 420,
+    "english": "Center",
+    "undinian": "Dɛnosømu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 421,
+    "english": "Certify",
+    "undinian": "Dɛsøʃudɛtu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 422,
+    "english": "Chain",
+    "undinian": "ʁukabɛmu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 423,
+    "english": "Challenge",
+    "undinian": "Buseʁemu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 424,
+    "english": "Change",
+    "undinian": "Maʎosɛmi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 425,
+    "english": "Chant",
+    "undinian": "Donømɛti",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 426,
+    "english": "Charge",
+    "undinian": "Enɛsomu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 427,
+    "english": "Charity",
+    "undinian": "Zuʎunɛsu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 428,
+    "english": "Charm",
+    "undinian": "Nɑ̃mɑ̃eʁu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 429,
+    "english": "Chase",
+    "undinian": "zɛʎozupu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 430,
+    "english": "Chastise",
+    "undinian": "Dozøkomu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 431,
+    "english": "Chat",
+    "undinian": "ʃomaʎosunu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 432,
+    "english": "Cheat",
+    "undinian": "ʃɔzosɛni",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 433,
+    "english": "Check",
+    "undinian": "Demusɛbi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 434,
+    "english": "Cheer",
+    "undinian": "Unɑ̃somu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 435,
+    "english": "Cherish",
+    "undinian": "Zunɛsɛni",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 436,
+    "english": "Chew",
+    "undinian": "Monœ̃zadu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 437,
+    "english": "Chide",
+    "undinian": "Døkɛdu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 438,
+    "english": "Chill",
+    "undinian": "Sɛʃonɛmi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 439,
+    "english": "Choke",
+    "undinian": "Zakɛpu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 440,
+    "english": "Choose",
+    "undinian": "ʎunɛsɛdu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 441,
+    "english": "Chronicle",
+    "undinian": "Nosœ̃sɛdi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 442,
+    "english": "Cipher",
+    "undinian": "Dɔbaʎosɛpi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 443,
+    "english": "Circulate",
+    "undinian": "Dɛʎasemi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 444,
+    "english": "Circumvent",
+    "undinian": "Dusɑ̃ʁomu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 445,
+    "english": "Cite",
+    "undinian": "Duʎosɛpi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 446,
+    "english": "Claim",
+    "undinian": "ʁunɑ̃sødi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 447,
+    "english": "Clap",
+    "undinian": "Baɾɛsɛki",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 448,
+    "english": "Clarify",
+    "undinian": "Dɔsudɛdu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 449,
+    "english": "Clasp",
+    "undinian": "Bɔʎɛdømi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 450,
+    "english": "Classify",
+    "undinian": "Benɛsɛku",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 451,
+    "english": "Clean",
+    "undinian": "Basosɛʎu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 452,
+    "english": "Cleanse",
+    "undinian": "Manuzosɛpi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 453,
+    "english": "Clear",
+    "undinian": "Duʃedumi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 454,
+    "english": "Cleave",
+    "undinian": "Zɑ̃duesɔbu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 455,
+    "english": "Climb",
+    "undinian": "Zodɑ̃zɛdu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 456,
+    "english": "Cling",
+    "undinian": "øsɛsɛnu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 457,
+    "english": "Clink",
+    "undinian": "ʎunusɛmu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 458,
+    "english": "Cloak",
+    "undinian": "Edakɔʁu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 459,
+    "english": "Clog",
+    "undinian": "Umubɛku",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 460,
+    "english": "Close",
+    "undinian": "Dɑ̃tepu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 461,
+    "english": "Clothe",
+    "undinian": "ʁɛzøʎɛpi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 462,
+    "english": "Cloud",
+    "undinian": "Namuʎosɛku",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 463,
+    "english": "Clutch",
+    "undinian": "Dɔbɑ̃lɛni",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 464,
+    "english": "Coagulate",
+    "undinian": "Debemesi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 465,
+    "english": "Coax",
+    "undinian": "Munɔsøku",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 466,
+    "english": "Code",
+    "undinian": "Deʃusɔbi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 467,
+    "english": "Coerce",
+    "undinian": "Denɛsɛʎi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 468,
+    "english": "Coexist",
+    "undinian": "Dœ̃ʁɑ̃sɛpi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 469,
+    "english": "Cohere",
+    "undinian": "Denøsɛbi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 470,
+    "english": "Coincide",
+    "undinian": "Dɔnøsɛmu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 471,
+    "english": "Collaborate",
+    "undinian": "Deʎomesabu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 472,
+    "english": "Collapse",
+    "undinian": "Dekaeɾi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 473,
+    "english": "Collect",
+    "undinian": "Deʎesɛnu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 474,
+    "english": "Collide",
+    "undinian": "ʃønɛsɛʎi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 475,
+    "english": "Collude",
+    "undinian": "Dekapɛsɔtu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 476,
+    "english": "Combat",
+    "undinian": "ʃɛkupɛdi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 477,
+    "english": "Combine",
+    "undinian": "Dɔmunosɛki",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 478,
+    "english": "Come",
+    "undinian": "Taʁeɾu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 479,
+    "english": "Comfort",
+    "undinian": "Zeʎosuni",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 480,
+    "english": "Command",
+    "undinian": "Umekepi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 481,
+    "english": "Commemorate",
+    "undinian": "Dɔmɛsɔti",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 482,
+    "english": "Commence",
+    "undinian": "Dubɛsɛti",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 483,
+    "english": "Commend",
+    "undinian": "Dɔmɛsøku",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 484,
+    "english": "Comment",
+    "undinian": "Dɔmɛʎobu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 485,
+    "english": "Commit",
+    "undinian": "Dɔmɛsoʎi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 486,
+    "english": "Commune",
+    "undinian": "Dɔmasati",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 487,
+    "english": "Communicate",
+    "undinian": "Dɔmanosɛku",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 488,
+    "english": "Commute",
+    "undinian": "Dɔmaʎosɛpi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 489,
+    "english": "Compare",
+    "undinian": "Demosemi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 490,
+    "english": "Compel",
+    "undinian": "Denɛsɛmi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 491,
+    "english": "Compensate",
+    "undinian": "Dɔbɛsøʎi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 492,
+    "english": "Compete",
+    "undinian": "Dɔbɛʎɛdi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 493,
+    "english": "Compile",
+    "undinian": "Dɔbuʎosɛki",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 494,
+    "english": "Complain",
+    "undinian": "ʎokɛsumi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 495,
+    "english": "Complete",
+    "undinian": "Dɔbɑ̃ʎɛbu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 496,
+    "english": "Complicate",
+    "undinian": "Dɔbœ̃ʎudonu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 497,
+    "english": "Compliment",
+    "undinian": "Mɑ̃nœ̃sɛdi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 498,
+    "english": "Comply",
+    "undinian": "œ̃zusɛti",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 499,
+    "english": "Compose",
+    "undinian": "Dɔbenɛsɛpi",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 500,
+    "english": "Compound",
+    "undinian": "Dɔbenɛsɛɾu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 501,
+    "english": "Comprehend",
+    "undinian": "Dɔbɑ̃lɛnɑ̃bu",
+    "word_type": "Verb",
+    "notes": "",
+    "example_sentences": ""
+  }
+]
