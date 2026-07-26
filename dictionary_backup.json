@@ -9294,5 +9294,13 @@
     "word_type": "Emotional adjective",
     "notes": "This means validated, emotionally accepted.",
     "example_sentences": ""
+  },
+  {
+    "id": 1171,
+    "english": "Powerful(Emotional)",
+    "undinian": "Zœ̃",
+    "word_type": "Noun",
+    "notes": "This is about the sensation of feeling powerful, not the physical aspect.",
+    "example_sentences": ""
   }
 ]
