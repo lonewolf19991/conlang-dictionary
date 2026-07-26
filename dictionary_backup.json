@@ -9366,5 +9366,13 @@
     "word_type": "Emotional adjective",
     "notes": "Also confidently, confidence.",
     "example_sentences": ""
+  },
+  {
+    "id": 1180,
+    "english": "Important(Emotional)",
+    "undinian": "Bøʎo",
+    "word_type": "Noun",
+    "notes": "Feeling emotionally important and relevant.",
+    "example_sentences": ""
   }
 ]
