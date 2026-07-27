@@ -9526,5 +9526,13 @@
     "word_type": "Emotional adjective",
     "notes": "Happiness from taking revenge on someone or something. Also happiness, happily.",
     "example_sentences": ""
+  },
+  {
+    "id": 1200,
+    "english": "Sad(General)",
+    "undinian": "ʎuzu",
+    "word_type": "Emotional adjective",
+    "notes": "General adjective. Also Sadness, sadly.",
+    "example_sentences": ""
   }
 ]
