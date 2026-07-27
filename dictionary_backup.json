@@ -5601,10 +5601,10 @@
   },
   {
     "id": 709,
-    "english": "Depress",
+    "english": "Depress(Physical)",
     "undinian": "Bœ̃sumɛbi",
     "word_type": "Verb",
-    "notes": "",
+    "notes": "This is the physical action, not the emotional state.",
     "example_sentences": ""
   },
   {
