@@ -9542,5 +9542,13 @@
     "word_type": "Emotional adjective",
     "notes": "Emotional guilt. Also guilt.",
     "example_sentences": ""
+  },
+  {
+    "id": 1202,
+    "english": "Abandoned(Emotional)",
+    "undinian": "Omudu",
+    "word_type": "Emotional adjective",
+    "notes": "Emotionally abandoned, not the physical action.",
+    "example_sentences": ""
   }
 ]
