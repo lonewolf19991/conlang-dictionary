@@ -9598,5 +9598,13 @@
     "word_type": "Emotional adjective",
     "notes": "Also shame, shamefully.",
     "example_sentences": ""
+  },
+  {
+    "id": 1209,
+    "english": "Ignored(Emotional)",
+    "undinian": "Neda",
+    "word_type": "Emotional adjective",
+    "notes": "Feeling ignored, not the cognitive ignorance.",
+    "example_sentences": ""
   }
 ]
