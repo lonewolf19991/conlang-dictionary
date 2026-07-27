@@ -9510,5 +9510,13 @@
     "word_type": "Emotional adjective",
     "notes": "Happiness derived from inflicting emotional or physical pain unto others. Also happiness, happily.",
     "example_sentences": ""
+  },
+  {
+    "id": 1198,
+    "english": "Happy(Seeing suffering)",
+    "undinian": "Kaksi",
+    "word_type": "Emotional adjective",
+    "notes": "Happiness derived from seeing someone suffer, but without inflicting it oneself, similar to Schadenfreude. Also happiness, happily.",
+    "example_sentences": ""
   }
 ]
