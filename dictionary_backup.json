@@ -9486,5 +9486,13 @@
     "word_type": "Emotional adjective",
     "notes": "Happiness in regards to relations with others, having fulfilling and satisfying interpersonal relationships. Also happiness, happily.",
     "example_sentences": ""
+  },
+  {
+    "id": 1195,
+    "english": "Happy(Purpose)",
+    "undinian": "ɾaiu",
+    "word_type": "Emotional adjective",
+    "notes": "Happiness tied to having a sense of meaning in life, a sense of directedness.",
+    "example_sentences": ""
   }
 ]
