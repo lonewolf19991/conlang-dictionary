@@ -9534,5 +9534,13 @@
     "word_type": "Emotional adjective",
     "notes": "General adjective. Also sadness, sadly.",
     "example_sentences": ""
+  },
+  {
+    "id": 1201,
+    "english": "Guilty(Emotional)",
+    "undinian": "Dɔbe",
+    "word_type": "Emotional adjective",
+    "notes": "Emotional guilt. Also guilt.",
+    "example_sentences": ""
   }
 ]
