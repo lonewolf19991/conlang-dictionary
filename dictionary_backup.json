@@ -9630,5 +9630,13 @@
     "word_type": "Emotional adjective",
     "notes": "Emotional vulnerability, also vulnerable, vulnerability.",
     "example_sentences": ""
+  },
+  {
+    "id": 1213,
+    "english": "Inferior(Emotional)",
+    "undinian": "Bosu",
+    "word_type": "Emotional adjective",
+    "notes": "Emotional inferiority. Also inferiorly, inferiorness.",
+    "example_sentences": ""
   }
 ]
