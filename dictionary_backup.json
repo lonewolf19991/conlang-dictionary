@@ -9710,5 +9710,13 @@
     "word_type": "Emotional adjective",
     "notes": "Disliking one self. Wishing being someone else, wishing not being born. Also sadness, sadly.",
     "example_sentences": ""
+  },
+  {
+    "id": 1223,
+    "english": "Sad(Entrapment)",
+    "undinian": "Zumo",
+    "word_type": "Emotional adjective",
+    "notes": "Feeling dependent on others, that other people's decisions, third parties are against one, and the inability to change that. Also sadly, sadness.",
+    "example_sentences": ""
   }
 ]
