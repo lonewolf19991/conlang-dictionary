@@ -9742,5 +9742,21 @@
     "word_type": "Emotional adjective",
     "notes": "Sadness from seeing others suffer. Also sadness, sadly.",
     "example_sentences": ""
+  },
+  {
+    "id": 1227,
+    "english": "Disgust(General)",
+    "undinian": "ʁɛsœ̃",
+    "word_type": "Emotional adjective",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 1228,
+    "english": "Disapproval",
+    "undinian": "Meba",
+    "word_type": "Emotional adjective",
+    "notes": "",
+    "example_sentences": ""
   }
 ]
