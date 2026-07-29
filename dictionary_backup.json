@@ -9862,5 +9862,13 @@
     "word_type": "Emotional adjective",
     "notes": "Disgust over one's actions. Also disgusting, disgustingly.",
     "example_sentences": ""
+  },
+  {
+    "id": 1242,
+    "english": "Disgust(Decay)",
+    "undinian": "Dokze",
+    "word_type": "Emotional adjective",
+    "notes": "Disgust over rotting, decay, such as corpses, filth, etc. Also disgusting, disgustingly.",
+    "example_sentences": ""
   }
 ]
