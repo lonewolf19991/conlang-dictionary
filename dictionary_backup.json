@@ -9854,5 +9854,13 @@
     "word_type": "Emotional adjective",
     "notes": "Disgust over wrongdoings or abhorrent behavior. Also disgusting, disgustingly.",
     "example_sentences": ""
+  },
+  {
+    "id": 1241,
+    "english": "Disgust(Self)",
+    "undinian": "Bakza",
+    "word_type": "Emotional adjective",
+    "notes": "Disgust over one's actions. Also disgusting, disgustingly.",
+    "example_sentences": ""
   }
 ]
