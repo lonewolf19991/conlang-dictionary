@@ -9878,5 +9878,29 @@
     "word_type": "Emotional adjective",
     "notes": "Also anger, angrily.",
     "example_sentences": ""
+  },
+  {
+    "id": 1244,
+    "english": "Angry(Protective)",
+    "undinian": "Ketu",
+    "word_type": "Emotional adjective",
+    "notes": "Anger caused by a need to protect something or someone valuable. Also anger, angrily.",
+    "example_sentences": ""
+  },
+  {
+    "id": 1245,
+    "english": "Angry(Moral)",
+    "undinian": "Dakø",
+    "word_type": "Emotional adjective",
+    "notes": "Moral outrage. Also anger, angrily.",
+    "example_sentences": ""
+  },
+  {
+    "id": 1246,
+    "english": "Angry(Betrayal)",
+    "undinian": "Pønu",
+    "word_type": "Emotional adjective",
+    "notes": "Anger from being betrayed. Also anger, angrily.",
+    "example_sentences": ""
   }
 ]
