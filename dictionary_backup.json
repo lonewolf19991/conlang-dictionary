@@ -10318,5 +10318,21 @@
     "word_type": "Emotional adjective",
     "notes": "Also inadequately.",
     "example_sentences": ""
+  },
+  {
+    "id": 1299,
+    "english": "Surprise(General)",
+    "undinian": "Neʁu",
+    "word_type": "Emotional adjective",
+    "notes": "",
+    "example_sentences": ""
+  },
+  {
+    "id": 1300,
+    "english": "Surprise(Shock)",
+    "undinian": "Zebu",
+    "word_type": "Emotional adjective",
+    "notes": "",
+    "example_sentences": ""
   }
 ]
