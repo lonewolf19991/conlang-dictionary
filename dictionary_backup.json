@@ -10166,5 +10166,13 @@
     "word_type": "Emotional adjective",
     "notes": "Fear caused by that which is unavoidable. Also fearful, fearfully.",
     "example_sentences": ""
+  },
+  {
+    "id": 1280,
+    "english": "Fear(Protective)",
+    "undinian": "Bune",
+    "word_type": "Emotional adjective",
+    "notes": "Fear of losing something or someone valuable. Also fearful, fearfully.",
+    "example_sentences": ""
   }
 ]
