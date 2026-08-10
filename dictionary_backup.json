@@ -10662,5 +10662,13 @@
     "word_type": "Particle",
     "notes": "Marker indicating despite/although",
     "example_sentences": "Nœ̃ Daneɾemu Sa Bøʎaʁu\n\n(I) went despite the rain"
+  },
+  {
+    "id": 1343,
+    "english": "There",
+    "undinian": "Umu",
+    "word_type": "Function",
+    "notes": "Refers to a location previously established, perceptually salient, or understood from context.",
+    "example_sentences": ""
   }
 ]
