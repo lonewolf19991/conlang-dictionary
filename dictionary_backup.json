@@ -10638,5 +10638,13 @@
     "word_type": "Particle",
     "notes": "Epistemic positive particle. Marker indicating something being likely.",
     "example_sentences": "Em Neɾemepo Ne Mipɛ\nThe sun is likely to exist"
+  },
+  {
+    "id": 1340,
+    "english": "Unlikely",
+    "undinian": "Eʁ",
+    "word_type": "Particle",
+    "notes": "Epistemic negative particle. Marker indicating something being unlikely.",
+    "example_sentences": "Eʁ Neɾemepo Ne Mipɛ\nThe sun is unlikely to exist"
   }
 ]
