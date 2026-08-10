@@ -10646,5 +10646,13 @@
     "word_type": "Particle",
     "notes": "Epistemic negative particle. Marker indicating something being unlikely.",
     "example_sentences": "Eʁ Neɾemepo Ne Mipɛ\nThe sun is unlikely to exist"
+  },
+  {
+    "id": 1341,
+    "english": "Rain",
+    "undinian": "bøʎaʁu",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
   }
 ]
