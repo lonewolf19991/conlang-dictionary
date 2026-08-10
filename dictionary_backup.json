@@ -10654,5 +10654,13 @@
     "word_type": "Noun",
     "notes": "",
     "example_sentences": ""
+  },
+  {
+    "id": 1342,
+    "english": "Despite/Concessive particle",
+    "undinian": "Nœ̃",
+    "word_type": "Particle",
+    "notes": "Marker indicating despite/although",
+    "example_sentences": "Nœ̃ Daneɾemu Sa Bøʎaʁu\n\n(I) went despite the rain"
   }
 ]
