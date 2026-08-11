@@ -3,17 +3,24 @@ import 'database_helper.dart';
 import 'undinian_generator.dart';
 
 class GeneratorDialogHelper {
-  static void showGeneratorDialog({
+  static Future<void> showGeneratorDialog({
     required BuildContext context,
     required Function(String eng, String und, String type, String notes, String examples) onSave,
-  }) {
+  }) async {
+    // Load word types from database
+    final List<String> dbWordTypes = await DatabaseHelper.instance.getUniqueWordTypes();
+    final List<String> wordTypes = dbWordTypes.isEmpty ? ['Noun', 'Verb', 'Adjective', 'Adverb', 'Pronoun', 'Preposition'] : dbWordTypes;
+
+    if (!context.mounted) return;
+
     final TextEditingController latinCtrl = TextEditingController();
     final TextEditingController engCtrl = TextEditingController();
     final TextEditingController undinianTweakCtrl = TextEditingController();
     final TextEditingController notesCtrl = TextEditingController();
     final TextEditingController examplesCtrl = TextEditingController();
+    final TextEditingController newTypeCtrl = TextEditingController();
 
-    String typeChoice = 'Noun';
+    String typeChoice = wordTypes.first;
     String generatedResult = '';
 
     showDialog(
@@ -51,37 +58,74 @@ class GeneratorDialogHelper {
                       ),
                       const SizedBox(height: 16),
 
-                      // --- WORD TYPE DROPDOWN ---
+                      // --- WORD TYPE DROPDOWN (FROM DATABASE) ---
                       DropdownButtonFormField<String>(
                         value: typeChoice,
-                        items: const [
-                          DropdownMenuItem(value: 'Noun', child: Text('Noun')),
-                          DropdownMenuItem(value: 'Verb', child: Text('Verb')),
-                          DropdownMenuItem(
-                            value: 'Adjective',
-                            child: Text('Adjective'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'Adverb',
-                            child: Text('Adverb'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'Pronoun',
-                            child: Text('Pronoun'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'Preposition',
-                            child: Text('Preposition'),
-                          ),
-                        ],
+                        items: wordTypes.map((type) {
+                          return DropdownMenuItem(
+                            value: type,
+                            child: Text(type),
+                          );
+                        }).toList(),
                         onChanged: (v) {
-                          setDialogState(() => typeChoice = v ?? 'Noun');
+                          setDialogState(() => typeChoice = v ?? wordTypes.first);
                         },
                         decoration: const InputDecoration(
                           labelText: 'Target Inflection Class',
                           border: OutlineInputBorder(),
                         ),
                       ),
+
+                      // --- ADD NEW WORD TYPE SECTION ---
+                      const SizedBox(height: 12),
+                      ExpansionTile(
+                        title: const Text(
+                          'Add New Word Type',
+                          style: TextStyle(fontSize: 14, color: Colors.deepPurple),
+                        ),
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                TextField(
+                                  controller: newTypeCtrl,
+                                  decoration: const InputDecoration(
+                                    labelText: 'New Word Type',
+                                    hintText: 'e.g., Conjunction, Participle',
+                                    border: OutlineInputBorder(),
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                SizedBox(
+                                  width: double.infinity,
+                                  child: ElevatedButton.icon(
+                                    icon: const Icon(Icons.add),
+                                    label: const Text('Add Type'),
+                                    onPressed: () {
+                                      final newType = newTypeCtrl.text.trim();
+                                      if (newType.isNotEmpty && !wordTypes.contains(newType)) {
+                                        setDialogState(() {
+                                          wordTypes.add(newType);
+                                          typeChoice = newType;
+                                          newTypeCtrl.clear();
+                                        });
+                                      }
+                                    },
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                const Text(
+                                  'This will add the type to your dictionary for future use.',
+                                  style: TextStyle(fontSize: 12, color: Colors.grey),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
 
                       // --- STEP 2 FIELDS (Expands once word is generated) ---
                       if (generatedResult.isNotEmpty) ...[
@@ -175,7 +219,7 @@ class GeneratorDialogHelper {
                         notesCtrl.clear();
                         examplesCtrl.clear();
                         generatedResult = '';
-                        typeChoice = 'Noun';
+                        typeChoice = wordTypes.first;
                       });
                     },
                     child: const Text('Start Fresh / New Root'),

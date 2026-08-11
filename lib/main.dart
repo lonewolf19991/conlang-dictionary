@@ -11,7 +11,7 @@ import 'dart:convert';
 import 'pdf_helper.dart';
 import 'undinian_generator.dart';
 import 'languagetool_helper.dart';
-import 'generator_dialog_helper.dart'; // ADD THIS IMPORT
+import 'generator_dialog_helper.dart'; 
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
