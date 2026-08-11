@@ -17,6 +17,7 @@ class PdfHelper {
     // 2. Build multi-page structured document layouts
     pdf.addPage(
       pw.MultiPage(
+        maxPages: 500, // Increase this to your expected maximum page count
         pageFormat: PdfPageFormat.letter,
         margin: const pw.EdgeInsets.all(36),
         build: (context) => [
