@@ -10758,5 +10758,13 @@
     "word_type": "Noun",
     "notes": "",
     "example_sentences": ""
+  },
+  {
+    "id": 1356,
+    "english": "Day(time interval)",
+    "undinian": "nɛzɑ̃",
+    "word_type": "Noun",
+    "notes": "Interval time of the day, not the entire day.",
+    "example_sentences": ""
   }
 ]
