@@ -10766,5 +10766,13 @@
     "word_type": "Noun",
     "notes": "Interval time of the day, not the entire day.",
     "example_sentences": ""
+  },
+  {
+    "id": 1357,
+    "english": "Night",
+    "undinian": "nesø",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
   }
 ]
