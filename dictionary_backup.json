@@ -10806,5 +10806,13 @@
     "word_type": "Adverb",
     "notes": "",
     "example_sentences": ""
+  },
+  {
+    "id": 1363,
+    "english": "Dream(Physical)",
+    "undinian": "Neɾim",
+    "word_type": "Noun",
+    "notes": "This is about the act of dreaming, not the idea of future plans.",
+    "example_sentences": ""
   }
 ]
