@@ -389,51 +389,74 @@ class QuillEditorPageState extends State<QuillEditorPage> {
     );
   }
 
-  void _showSaveDialog() {
-    showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          title: const Text('Save Document'),
-          content: TextField(
-            controller: _titleController,
-            decoration: const InputDecoration(
-              hintText: 'Enter file name...',
-              border: OutlineInputBorder(),
-            ),
+  Future<void> _saveDocument() async {
+    final title = _titleController.text.trim();
+
+    if (title.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Please enter a document title before saving.'),
+        ),
+      );
+      return;
+    }
+
+    final deltaJsonString = jsonEncode(
+      _controller.document.toDelta().toJson(),
+    );
+
+    // Check whether a document with this title already exists.
+    final existingDocument =
+        await DatabaseHelper.instance.getDocumentByTitle(title);
+
+    if (!mounted) return;
+
+    if (existingDocument != null) {
+      final shouldOverwrite = await showDialog<bool>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: const Text('Overwrite Document?'),
+          content: Text(
+            'A document named "$title" already exists. '
+            'Would you like to overwrite it?',
           ),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel'),
+              onPressed: () => Navigator.pop(dialogContext, false),
+              child: const Text('No'),
             ),
             ElevatedButton(
-              onPressed: () async {
-                final title = _titleController.text.trim();
-                if (title.isEmpty) return;
-
-                final deltaJsonString = jsonEncode(
-                  _controller.document.toDelta().toJson(),
-                );
-
-                await DatabaseHelper.instance.insertDocument(
-                  title,
-                  deltaJsonString,
-                );
-
-                _titleController.clear();
-                if (mounted) {
-                  Navigator.pop(context);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('"$title" saved!')),
-                  );
-                }
-              },
-              child: const Text('Save'),
+              onPressed: () => Navigator.pop(dialogContext, true),
+              child: const Text('Yes'),
             ),
           ],
-        );
-      },
+        ),
+      );
+
+      if (shouldOverwrite != true || !mounted) return;
+
+      await DatabaseHelper.instance.updateDocument(
+        existingDocument['id'] as int,
+        title,
+        deltaJsonString,
+      );
+    } else {
+      await DatabaseHelper.instance.insertDocument(
+        title,
+        deltaJsonString,
+      );
+    }
+
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          existingDocument != null
+              ? '"$title" overwritten!'
+              : '"$title" saved!',
+        ),
+      ),
     );
   }
 
@@ -480,6 +503,10 @@ class QuillEditorPageState extends State<QuillEditorPage> {
                             onTap: () {
                               final rawContent = doc['content'] as String;
                               setState(() {
+                                // Keep the title field synchronized with the
+                                // document selected from the database.
+                                _titleController.text = docTitle;
+
                                 try {
                                   final List<dynamic> jsonDelta = jsonDecode(
                                     rawContent,
@@ -590,7 +617,7 @@ class QuillEditorPageState extends State<QuillEditorPage> {
           IconButton(
             icon: const Icon(Icons.save),
             tooltip: 'Save Document',
-            onPressed: _showSaveDialog,
+            onPressed: _saveDocument,
           ),
           const VerticalDivider(
             width: 20,
@@ -614,6 +641,17 @@ class QuillEditorPageState extends State<QuillEditorPage> {
           Expanded(
             child: Column(
               children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16.0, 12.0, 16.0, 8.0),
+                  child: TextField(
+                    controller: _titleController,
+                    decoration: const InputDecoration(
+                      labelText: 'Document Title',
+                      hintText: 'Enter document title...',
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                ),
                 QuillSimpleToolbar(
                   controller: _controller,
                   config: const QuillSimpleToolbarConfig(),

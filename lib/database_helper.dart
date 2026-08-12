@@ -111,8 +111,36 @@ class DatabaseHelper {
   // --- EXISTING QUILL DOCUMENT METHODS ---
   Future<int> insertDocument(String title, String contentJson) async {
     final db = await instance.database;
-    return await db.insert('documents', {'title': title, 'content': contentJson},
-        conflictAlgorithm: ConflictAlgorithm.replace);
+    return await db.insert(
+      'documents',
+      {'title': title, 'content': contentJson},
+    );
+  }
+
+  Future<Map<String, dynamic>?> getDocumentByTitle(String title) async {
+    final db = await instance.database;
+    final results = await db.query(
+      'documents',
+      where: 'title = ?',
+      whereArgs: [title],
+      limit: 1,
+    );
+
+    return results.isNotEmpty ? results.first : null;
+  }
+
+  Future<int> updateDocument(
+    int id,
+    String title,
+    String contentJson,
+  ) async {
+    final db = await instance.database;
+    return await db.update(
+      'documents',
+      {'title': title, 'content': contentJson},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
   }
 
   Future<List<Map<String, dynamic>>> getAllDocuments() async {
