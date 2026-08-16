@@ -4,6 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'database_helper.dart';
 import 'dictionary_view.dart';
 import 'import_view.dart';
+import 'statistics_view.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'dart:io';
@@ -135,6 +136,29 @@ class HomeScreen extends StatelessWidget {
                   context,
                   MaterialPageRoute(
                     builder: (c) => const ImportView(),
+                  ),
+                );
+              },
+            ),
+            const SizedBox(height: 24),
+
+            // BUTTON 4: DICTIONARY STATISTICS & REPORTS
+            ElevatedButton.icon(
+              icon: const Icon(Icons.bar_chart_rounded),
+              label: const Text('Dictionary Statistics'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.teal.shade700,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 12,
+                ),
+              ),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (c) => const StatisticsView(),
                   ),
                 );
               },
