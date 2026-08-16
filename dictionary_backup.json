@@ -11014,5 +11014,13 @@
     "word_type": "Function",
     "notes": "Other/alternative function word — Marks an entity, possibility, location, or circumstance as distinct from or additional to one previously established in context. Depending on context, corresponds to other, else, or another.",
     "example_sentences": ""
+  },
+  {
+    "id": 1389,
+    "english": "Day(24 hour cycle)",
+    "undinian": "ʃøfumi",
+    "word_type": "Noun",
+    "notes": "This refers to the entire cycle of a day, rather than the time interval with light. Derived from Moon-Sun",
+    "example_sentences": ""
   }
 ]
