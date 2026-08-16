@@ -1,14 +1,14 @@
 import 'database_helper.dart';
 
-class UndinionStatistics {
+class UndinianStatistics {
   final List<Map<String, dynamic>> _entries;
 
-  UndinionStatistics(this._entries);
+  UndinianStatistics(this._entries);
 
   /// Factory to load statistics from database
-  static Future<UndinionStatistics> loadFromDatabase() async {
+  static Future<UndinianStatistics> loadFromDatabase() async {
     final entries = await DatabaseHelper.instance.getEntries();
-    return UndinionStatistics(entries);
+    return UndinianStatistics(entries);
   }
 
   /// Total number of words in dictionary
@@ -25,22 +25,40 @@ class UndinionStatistics {
   }
 
   /// Count usage of each IPA character in Undinian words
+  /// Treats combining diacriticals (like ɑ̃, œ̃) as single units
+  /// Differentiates between ɑ and ɑ̃, œ and œ̃, etc.
   Map<String, int> getIpaCharacterUsage() {
     final charCounts = <String, int>{};
 
     for (var entry in _entries) {
       final undinian = (entry['undinian'] ?? '').toString();
       
-      // Count each character (excluding spaces and common punctuation)
-      for (int i = 0; i < undinian.length; i++) {
+      // Process character by character, handling combining diacriticals
+      int i = 0;
+      while (i < undinian.length) {
         final char = undinian[i];
         
         // Skip spaces and punctuation
         if (char.trim().isEmpty || RegExp(r'[.,!?;:\-\(\)\[\]]').hasMatch(char)) {
+          i++;
           continue;
         }
         
-        charCounts[char] = (charCounts[char] ?? 0) + 1;
+        // Check if next character is a combining diacritical (like tilde, acute, etc.)
+        String fullChar = char;
+        if (i + 1 < undinian.length) {
+          final nextChar = undinian[i + 1];
+          // Combining diacriticals range: U+0300 to U+036F
+          // This includes: combining grave, acute, circumflex, tilde, macron, breve, dot above,
+          // diaeresis, ring above, caron, double acute, ogonek, etc.
+          if (RegExp(r'[\u0300-\u036F]').hasMatch(nextChar)) {
+            fullChar = char + nextChar;
+            i++; // Skip the combining character in next iteration
+          }
+        }
+        
+        charCounts[fullChar] = (charCounts[fullChar] ?? 0) + 1;
+        i++;
       }
     }
 
@@ -130,6 +148,18 @@ class UndinionStatistics {
     final charUsage = getIpaCharacterUsage();
     final sorted = charUsage.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
+    
+    return sorted.take(limit).toList();
+  }
+
+  /// Get the top N longest words by English length
+  List<Map<String, dynamic>> getLongestWords({int limit = 5}) {
+    final sorted = _entries.toList()
+      ..sort((a, b) {
+        final lenA = ((a['english'] ?? '').toString()).length;
+        final lenB = ((b['english'] ?? '').toString()).length;
+        return lenB.compareTo(lenA); // Descending order
+      });
     
     return sorted.take(limit).toList();
   }

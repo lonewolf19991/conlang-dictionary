@@ -9,12 +9,12 @@ class StatisticsView extends StatefulWidget {
 }
 
 class StatisticsViewState extends State<StatisticsView> {
-  late Future<UndinionStatistics> _statisticsFuture;
+  late Future<UndinianStatistics> _statisticsFuture;
 
   @override
   void initState() {
     super.initState();
-    _statisticsFuture = UndinionStatistics.loadFromDatabase();
+    _statisticsFuture = UndinianStatistics.loadFromDatabase();
   }
 
   @override
@@ -24,7 +24,7 @@ class StatisticsViewState extends State<StatisticsView> {
         title: const Text('Undinian Dictionary Statistics'),
         elevation: 2,
       ),
-      body: FutureBuilder<UndinionStatistics>(
+      body: FutureBuilder<UndinianStatistics>(
         future: _statisticsFuture,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
@@ -58,6 +58,7 @@ class StatisticsViewState extends State<StatisticsView> {
                     value: '${stats.getTotalWords()}',
                     color: Colors.blue,
                     icon: Icons.library_books,
+                    titleColor: Colors.black,
                   ),
 
                   const SizedBox(height: 16),
@@ -73,16 +74,22 @@ class StatisticsViewState extends State<StatisticsView> {
                     value: stats.getAverageSyllables().toStringAsFixed(2),
                     color: Colors.orange,
                     icon: Icons.music_note,
+                    titleColor: Colors.black,
                   ),
 
                   const SizedBox(height: 16),
 
-                  // CARD 4: Most/Least Used Characters
+                  // CARD 4: Longest Words
+                  _buildLongestWordsCard(stats),
+
+                  const SizedBox(height: 16),
+
+                  // CARD 5: Most/Least Used Characters
                   _buildCharacterStatsCard(stats),
 
                   const SizedBox(height: 16),
 
-                  // CARD 5: IPA Character Usage Bar Chart
+                  // CARD 6: IPA Character Usage Bar Chart
                   _buildCharacterUsageChart(stats),
 
                   const SizedBox(height: 16),
@@ -100,6 +107,7 @@ class StatisticsViewState extends State<StatisticsView> {
     required String value,
     required Color color,
     required IconData icon,
+    Color? titleColor,
   }) {
     return Card(
       elevation: 4,
@@ -120,9 +128,9 @@ class StatisticsViewState extends State<StatisticsView> {
                 children: [
                   Text(
                     title,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 14,
-                      color: Colors.grey,
+                      color: titleColor ?? Colors.grey,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -144,7 +152,7 @@ class StatisticsViewState extends State<StatisticsView> {
     );
   }
 
-  Widget _buildWordsByTypeCard(UndinionStatistics stats) {
+  Widget _buildWordsByTypeCard(UndinianStatistics stats) {
     final wordsByType = stats.getWordsByType();
     final sortedTypes =
         wordsByType.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
@@ -216,7 +224,142 @@ class StatisticsViewState extends State<StatisticsView> {
     );
   }
 
-  Widget _buildCharacterStatsCard(UndinionStatistics stats) {
+  Widget _buildLongestWordsCard(UndinianStatistics stats) {
+    final longestWords = stats.getLongestWords(limit: 5);
+
+    if (longestWords.isEmpty) {
+      return Card(
+        elevation: 4,
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Center(
+            child: Text(
+              'No words in dictionary',
+              style: TextStyle(color: Colors.grey.shade700),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Card(
+      elevation: 4,
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Top 5 Longest Words',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 16),
+            ...longestWords.asMap().entries.map((entry) {
+              final index = entry.key;
+              final word = entry.value;
+              final english = (word['english'] ?? '').toString();
+              final undinian = (word['undinian'] ?? '').toString();
+              final wordType = (word['word_type'] ?? 'Unknown').toString();
+
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          width: 32,
+                          height: 32,
+                          decoration: BoxDecoration(
+                            color: Colors.blue.shade700,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Center(
+                            child: Text(
+                              '${index + 1}',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                english,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                undinian,
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontFamily: 'IPAFont',
+                                  color: Colors.grey.shade700,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                wordType,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: _getColorForType(wordType),
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.orange.withOpacity(0.2),
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: Text(
+                            '${english.length} chars',
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Colors.orange.shade700,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (index < longestWords.length - 1)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 12.0),
+                        child: Divider(
+                          color: Colors.grey.shade300,
+                          height: 1,
+                        ),
+                      ),
+                  ],
+                ),
+              );
+            }).toList(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCharacterStatsCard(UndinianStatistics stats) {
     final mostUsed = stats.getMostUsedCharacter();
     final leastUsed = stats.getLeastUsedCharacter();
 
@@ -265,8 +408,9 @@ class StatisticsViewState extends State<StatisticsView> {
                         const Text(
                           'Most Used',
                           style: TextStyle(
-                            color: Colors.grey,
+                            color: Colors.black,
                             fontSize: 12,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                       ],
@@ -301,8 +445,9 @@ class StatisticsViewState extends State<StatisticsView> {
                         const Text(
                           'Least Used',
                           style: TextStyle(
-                            color: Colors.grey,
+                            color: Colors.black,
                             fontSize: 12,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                       ],
@@ -317,7 +462,7 @@ class StatisticsViewState extends State<StatisticsView> {
     );
   }
 
-  Widget _buildCharacterUsageChart(UndinionStatistics stats) {
+  Widget _buildCharacterUsageChart(UndinianStatistics stats) {
     final topChars = stats.getTopCharacters(limit: 15);
 
     if (topChars.isEmpty) {
