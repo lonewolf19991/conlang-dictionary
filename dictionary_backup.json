@@ -11022,5 +11022,13 @@
     "word_type": "Noun",
     "notes": "This refers to the entire cycle of a day, rather than the time interval with light. Derived from Moon-Sun",
     "example_sentences": ""
+  },
+  {
+    "id": 1390,
+    "english": "Smile(Verb)",
+    "undinian": "aɛmi",
+    "word_type": "Verb",
+    "notes": "Derived from the noun as per the grammar rules of undinian",
+    "example_sentences": ""
   }
 ]
