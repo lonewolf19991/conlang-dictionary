@@ -11062,5 +11062,13 @@
     "word_type": "Function",
     "notes": "This applies to phrases rather than nouns. Similar to Japanese soretomo.",
     "example_sentences": "koneiae ne bomeni mø zaeku, tekae metakae ne aɾem\n\nMy father and brother eat or I drink"
+  },
+  {
+    "id": 1395,
+    "english": "And (Phrase level)",
+    "undinian": "kuɾae",
+    "word_type": "Function",
+    "notes": "This applies to phrases rather than nouns. Similar to Japanese soshite.",
+    "example_sentences": "koneiae ne bomeni mø zaeku, kuɾae metakae ne aɾem\n\nMy brother and father eat and I drink"
   }
 ]
