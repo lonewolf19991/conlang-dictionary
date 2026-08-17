@@ -11078,5 +11078,13 @@
     "word_type": "Function",
     "notes": "Marker indicating 'AND'",
     "example_sentences": "Bomeni Mø Arem\nMy father and I"
+  },
+  {
+    "id": 1397,
+    "english": "World",
+    "undinian": "mazɛʁ",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": ""
   }
 ]
