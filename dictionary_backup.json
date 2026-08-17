@@ -11070,5 +11070,13 @@
     "word_type": "Function",
     "notes": "This applies to phrases rather than nouns. Similar to Japanese soshite.",
     "example_sentences": "koneiae ne bomeni mø zaeku, kuɾae metakae ne aɾem\n\nMy brother and father eat and I drink"
+  },
+  {
+    "id": 1396,
+    "english": "Or",
+    "undinian": "Mø",
+    "word_type": "Function",
+    "notes": "Marker indicating 'AND'",
+    "example_sentences": "Bomeni Mø Arem\nMy father and I"
   }
 ]
