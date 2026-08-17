@@ -189,24 +189,98 @@ class HomeScreen extends StatelessWidget {
   void _handleGeneratorDialog(BuildContext context) {
     GeneratorDialogHelper.showGeneratorDialog(
       context: context,
-      onSave: (eng, und, type, notes, examples) async {
+      onSave: (eng, und, type, notes, examples, protected) async {
         await DatabaseHelper.instance.insertEntry(
           eng,
           und,
           type,
           notes,
           examples,
+          protected: protected,
         );
 
         if (context.mounted) {
+          final protectedLabel = protected ? ' [PROTECTED]' : '';
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('Successfully added "$und" ($type)!'),
+              content: Text('Successfully added "$und" ($type)$protectedLabel!'),
             ),
           );
         }
       },
     );
+  }
+
+  /// Helper method to update a word entry with protection check
+  /// If the word is protected, shows a confirmation dialog
+  Future<bool> updateWordWithProtectionCheck({
+    required BuildContext context,
+    required int entryId,
+    required String english,
+    required String undinian,
+    required String wordType,
+    required String notes,
+    required String examples,
+  }) async {
+    final isProtected = await DatabaseHelper.instance.isWordProtected(entryId);
+
+    if (!context.mounted) return false;
+
+    if (isProtected) {
+      // Show confirmation dialog for protected word
+      final confirmed = await showDialog<bool>(
+        context: context,
+        barrierDismissible: false,
+        builder: (ctx) => AlertDialog(
+          title: const Text('Protected Word'),
+          content: const Text(
+            'This word is protected, which means it was used in a text already. Are you sure you want to overwrite?',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('No'),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.orange,
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Yes'),
+            ),
+          ],
+        ),
+      );
+
+      if (confirmed != true) return false;
+    }
+
+    // Perform the update
+    try {
+      await DatabaseHelper.instance.updateEntry(
+        entryId,
+        english,
+        undinian,
+        wordType,
+        notes,
+        examples,
+      );
+
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Entry updated successfully!')),
+        );
+      }
+      return true;
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error updating entry: $e')),
+        );
+      }
+      return false;
+    }
   }
 
   void _handleDatabaseRestoration(BuildContext context) async {

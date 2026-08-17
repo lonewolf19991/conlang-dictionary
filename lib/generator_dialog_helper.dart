@@ -5,7 +5,7 @@ import 'undinian_generator.dart';
 class GeneratorDialogHelper {
   static Future<void> showGeneratorDialog({
     required BuildContext context,
-    required Function(String eng, String und, String type, String notes, String examples) onSave,
+    required Function(String eng, String und, String type, String notes, String examples, bool protected) onSave,
   }) async {
     // Load word types from database
     final List<String> dbWordTypes = await DatabaseHelper.instance.getUniqueWordTypes();
@@ -22,6 +22,7 @@ class GeneratorDialogHelper {
 
     String typeChoice = wordTypes.first;
     String generatedResult = '';
+    bool isProtected = false;
 
     showDialog(
       context: context,
@@ -174,6 +175,27 @@ class GeneratorDialogHelper {
                             border: OutlineInputBorder(),
                           ),
                         ),
+                        const SizedBox(height: 12),
+                        // --- PROTECTED CHECKBOX ---
+                        Row(
+                          children: [
+                            Checkbox(
+                              value: isProtected,
+                              onChanged: (value) {
+                                setDialogState(() {
+                                  isProtected = value ?? false;
+                                });
+                              },
+                              activeColor: Colors.deepPurple,
+                            ),
+                            const Expanded(
+                              child: Text(
+                                'Mark as protected (used in text already)',
+                                style: TextStyle(fontSize: 14),
+                              ),
+                            ),
+                          ],
+                        ),
                       ],
                     ],
                   ),
@@ -220,6 +242,7 @@ class GeneratorDialogHelper {
                         examplesCtrl.clear();
                         generatedResult = '';
                         typeChoice = wordTypes.first;
+                        isProtected = false;
                       });
                     },
                     child: const Text('Start Fresh / New Root'),
@@ -237,8 +260,8 @@ class GeneratorDialogHelper {
 
                       if (eng.isEmpty || tweakedUnd.isEmpty) return;
 
-                      // Call the provided callback function
-                      onSave(eng, tweakedUnd, typeChoice, notes, examples);
+                      // Call the provided callback function with protected status
+                      onSave(eng, tweakedUnd, typeChoice, notes, examples, isProtected);
 
                       Navigator.pop(dialogCtx);
                     },
