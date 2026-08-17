@@ -331,7 +331,7 @@ class StatisticsViewState extends State<StatisticsView> {
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(
-                            '${english.length} chars',
+                            '${undinian.length} chars',
                             style: TextStyle(
                               fontSize: 12,
                               color: Colors.orange.shade700,

@@ -152,12 +152,12 @@ class UndinianStatistics {
     return sorted.take(limit).toList();
   }
 
-  /// Get the top N longest words by English length
+  /// Get the top N longest words by Undinian length
   List<Map<String, dynamic>> getLongestWords({int limit = 5}) {
     final sorted = _entries.toList()
       ..sort((a, b) {
-        final lenA = ((a['english'] ?? '').toString()).length;
-        final lenB = ((b['english'] ?? '').toString()).length;
+        final lenA = ((a['undinian'] ?? '').toString()).length;
+        final lenB = ((b['undinian'] ?? '').toString()).length;
         return lenB.compareTo(lenA); // Descending order
       });
     
