@@ -12012,7 +12012,7 @@
     "word_type": "Particle",
     "notes": "Marks a constituent as hypothetical, unrealized, or not presented as corresponding directly to the current reality. It may introduce hypothetical conditions, wishes, imagined situations, and counterfactual scenarios.",
     "example_sentences": "Kue ʁue \nHypothetical life",
-    "protected": 0
+    "protected": 1
   },
   {
     "id": 1346,
