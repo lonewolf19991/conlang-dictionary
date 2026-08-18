@@ -1514,11 +1514,11 @@
   {
     "id": 178,
     "english": "Myself",
-    "undinian": "Aremude",
+    "undinian": "Aɾemude",
     "word_type": "Pronoun",
     "notes": "Ude suffix",
     "example_sentences": "",
-    "protected": 0
+    "protected": 1
   },
   {
     "id": 179,
