@@ -12508,5 +12508,14 @@
     "notes": "Restrictive function word — Restricts the scope of the following constituent to the specified entity, quantity, property, or proposition, corresponding broadly to only, just, or nothing but in English.",
     "example_sentences": "",
     "protected": 0
+  },
+  {
+    "id": 1403,
+    "english": "Seam",
+    "undinian": "dɔmuza",
+    "word_type": "Noun",
+    "notes": "",
+    "example_sentences": "",
+    "protected": 0
   }
 ]
