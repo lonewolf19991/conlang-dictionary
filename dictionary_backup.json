@@ -12502,8 +12502,8 @@
   },
   {
     "id": 1402,
-    "english": "Only",
-    "undinian": "amɛʁ (Restrictive function word)",
+    "english": "Only(Restrictive function word)",
+    "undinian": "amɛʁ",
     "word_type": "Function",
     "notes": "Restrictive function word — Restricts the scope of the following constituent to the specified entity, quantity, property, or proposition, corresponding broadly to only, just, or nothing but in English.",
     "example_sentences": "",
