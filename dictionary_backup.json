@@ -12589,5 +12589,14 @@
     "notes": "",
     "example_sentences": "",
     "protected": 0
+  },
+  {
+    "id": 1412,
+    "english": "Even (Scalar focus function word)",
+    "undinian": "fa",
+    "word_type": "Function",
+    "notes": "Marks a constituent as an extreme or unexpected member of a relevant semantic scale or set. It corresponds primarily to even in English. When occurring within the scope of nominal or clausal negation, it may produce a not even X interpretation.",
+    "example_sentences": "ne fa aɾem - Even I, even me",
+    "protected": 0
   }
 ]
