@@ -13030,5 +13030,14 @@
     "notes": "",
     "example_sentences": "",
     "protected": 0
+  },
+  {
+    "id": 1462,
+    "english": "Dream(Physical, Verb)",
+    "undinian": "neɾimu",
+    "word_type": "Verb",
+    "notes": "This is the physical act of dreaming, not the desire or hope, see wish for that verb.",
+    "example_sentences": "",
+    "protected": 0
   }
 ]
