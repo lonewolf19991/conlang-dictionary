@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'pdf_helper.dart';
+import 'font_feature_helper.dart';
 
 class GlossingView extends StatefulWidget {
   const GlossingView({super.key});
@@ -14,7 +15,6 @@ class _GlossingRow {
   TextEditingController leipzig = TextEditingController();
   TextEditingController english = TextEditingController();
   
-  // Color maps for words in this row
   Map<int, Color> undianianWordColors = {};
   Map<int, Color> ipaWordColors = {};
   Map<int, Color> leipzigWordColors = {};
@@ -30,6 +30,7 @@ class _GlossingRow {
 
 class _GlossingViewState extends State<GlossingView> {
   List<_GlossingRow> glossingRows = [_GlossingRow()];
+  bool showLigatureTest = false;
 
   final List<String> _rowLabels = [
     'Undinian Text',
@@ -63,26 +64,11 @@ class _GlossingViewState extends State<GlossingView> {
   @override
   void initState() {
     super.initState();
-    _debugLigatureSupport();
-  }
-
-  /// Debug function to check if ligatures are being rendered properly
-  void _debugLigatureSupport() {
-    debugPrint('=== UNDINIAN LIGATURE SUPPORT DEBUG ===');
-    debugPrint('FontFeature.enable("liga") is being applied to Undinian text');
-    debugPrint('Expected behavior: Consonants and vowels should merge into single glyphs');
-    debugPrint('');
-    debugPrint('If ligatures are NOT visible:');
-    debugPrint('1. Check that undinian.ttf is in assets/fonts/');
-    debugPrint('2. Verify undinian.ttf has ligatures defined (use FontTools or FontLab)');
-    debugPrint('3. Run: flutter clean && flutter pub get && flutter run');
-    debugPrint('4. On Linux, verify harfbuzz is installed for text shaping:');
-    debugPrint('   sudo apt-get install libharfbuzz0b');
-    debugPrint('5. Check pubspec.yaml has correct font registration');
-    debugPrint('');
-    debugPrint('Ligatures are enabled via:');
-    debugPrint('  fontFeatures: const [FontFeature.enable("liga")]');
-    debugPrint('======================================');
+    // Run comprehensive ligature debugging on startup
+    Future.delayed(const Duration(milliseconds: 100), () {
+      FontFeatureHelper.debugLigatureRendering();
+      FontFeatureHelper.verifyLigatureSupport(context);
+    });
   }
 
   void _showColorPicker(int rowIndex, int fieldIndex, int wordIndex) {
@@ -185,45 +171,74 @@ class _GlossingViewState extends State<GlossingView> {
     TextEditingController controller,
     String fontFamily,
   ) {
+    final isUndinian = fontFamily == 'Undinian';
+    
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Label
-        Text(
-          _rowLabels[fieldIndex],
-          style: const TextStyle(
-            fontSize: 11,
-            fontWeight: FontWeight.bold,
-            color: Colors.black54,
-          ),
-        ),
-        Text(
-          fontFamily,
-          style: const TextStyle(
-            fontSize: 9,
-            color: Colors.black38,
-            fontStyle: FontStyle.italic,
-          ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  _rowLabels[fieldIndex],
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black54,
+                  ),
+                ),
+                Text(
+                  fontFamily,
+                  style: const TextStyle(
+                    fontSize: 9,
+                    color: Colors.black38,
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
+              ],
+            ),
+            if (isUndinian)
+              Tooltip(
+                message: 'Undinian font with ligatures enabled',
+                child: Icon(
+                  Icons.info_outline,
+                  size: 16,
+                  color: Colors.blue.shade600,
+                ),
+              ),
+          ],
         ),
         const SizedBox(height: 8),
 
         // Text input with ligature support
+        // Note: TextField (EditableText) has limited support for OpenType features
+        // Ligatures will show better in the rendered display below
         TextField(
           controller: controller,
           onChanged: (_) => setState(() {}),
-          style: TextStyle(
-            fontFamily: fontFamily,
-            fontSize: 16,
-            fontFeatures: const [
-              FontFeature.enable('liga'), // Enable ligatures
-            ],
-          ),
+          style: isUndinian
+              ? TextStyle(
+                  fontFamily: 'Undinian',
+                  fontSize: 16,
+                  fontFeatures: FontFeatureHelper.getUndianianFeatures(),
+                )
+              : TextStyle(
+                  fontFamily: fontFamily,
+                  fontSize: 16,
+                ),
           decoration: InputDecoration(
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(6),
               borderSide: BorderSide(color: Colors.grey.shade300),
             ),
             hintText: 'Enter text...',
+            hintStyle: TextStyle(
+              color: Colors.grey.shade400,
+            ),
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 12.0,
               vertical: 12.0,
@@ -233,7 +248,7 @@ class _GlossingViewState extends State<GlossingView> {
           minLines: 2,
         ),
 
-        // Colored words display
+        // Colored words display with ligature support
         const SizedBox(height: 10),
         _buildColoredWordsDisplay(rowIndex, fieldIndex, controller, fontFamily),
       ],
@@ -249,6 +264,7 @@ class _GlossingViewState extends State<GlossingView> {
     final text = controller.text;
     final words = text.split(' ').where((w) => w.isNotEmpty).toList();
     final colorMap = _getColorMap(rowIndex, fieldIndex);
+    final isUndinian = fontFamily == 'Undinian';
 
     if (words.isEmpty || text.isEmpty) {
       return const SizedBox.shrink();
@@ -281,18 +297,28 @@ class _GlossingViewState extends State<GlossingView> {
               ),
               borderRadius: BorderRadius.circular(4),
             ),
-            child: Text(
-              word,
-              style: TextStyle(
-                fontFamily: fontFamily,
-                fontSize: 15,
-                color: hasColor ? color : Colors.black87,
-                fontWeight: hasColor ? FontWeight.w600 : FontWeight.normal,
-                fontFeatures: const [
-                  FontFeature.enable('liga'), // Enable ligatures
-                ],
-              ),
-            ),
+            child: isUndinian
+                ? RichText(
+                    text: TextSpan(
+                      style: FontFeatureHelper.createUndianianTextStyle(
+                        fontSize: 45, // 3x bigger for Undinian
+                        color: hasColor ? color : Colors.black87,
+                        fontWeight:
+                            hasColor ? FontWeight.w600 : FontWeight.normal,
+                      ),
+                      text: word,
+                    ),
+                  )
+                : Text(
+                    word,
+                    style: TextStyle(
+                      fontFamily: fontFamily,
+                      fontSize: 15,
+                      color: hasColor ? color : Colors.black87,
+                      fontWeight:
+                          hasColor ? FontWeight.w600 : FontWeight.normal,
+                    ),
+                  ),
           ),
         );
       }),
@@ -427,11 +453,95 @@ class _GlossingViewState extends State<GlossingView> {
               ),
               const SizedBox(height: 6),
               Text(
-                'Tap words to color them. Add multiple rows for longer texts.',
+                'Tap words to color them. Undinian font supports ligatures (consonant-vowel merging).',
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: Colors.grey.shade600,
                     ),
               ),
+              const SizedBox(height: 28),
+
+              // Ligature test toggle
+              ExpansionTile(
+                title: const Text('Ligature Test & Debugging'),
+                subtitle: const Text('Check if ligatures are rendering correctly'),
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Type consonant-vowel pairs in the Undinian field below:',
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        const SizedBox(height: 12),
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: Colors.grey.shade100,
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: Text(
+                            'Examples: ba be bi bo bu ca ce ci co cu da de di do du',
+                            style: TextStyle(
+                              fontFamily: 'Undinian',
+                              fontSize: 14,
+                              fontFeatures: FontFeatureHelper.getUndianianFeatures(),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        RichText(
+                          text: TextSpan(
+                            children: [
+                              const TextSpan(
+                                text: '✓ Ligatures working: ',
+                                style: TextStyle(
+                                  color: Colors.green,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              TextSpan(
+                                text: 'Each pair (ba, be, bi) appears as a SINGLE merged glyph',
+                                style: TextStyle(color: Colors.green.shade700),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        RichText(
+                          text: TextSpan(
+                            children: [
+                              const TextSpan(
+                                text: '✗ Ligatures NOT working: ',
+                                style: TextStyle(
+                                  color: Colors.red,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              TextSpan(
+                                text:
+                                    'Characters stay separate (2 chars visible per pair)',
+                                style: TextStyle(color: Colors.red.shade700),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        const Text(
+                          '📋 Check the Flutter console (bottom of IDE) for detailed diagnostic information.',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontStyle: FontStyle.italic,
+                            color: Colors.blue,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+
               const SizedBox(height: 28),
 
               // Dynamic glossing rows
@@ -471,7 +581,7 @@ class _GlossingViewState extends State<GlossingView> {
                           ),
                           const SizedBox(height: 16),
 
-                          // Undinian
+                          // Undinian (with ligatures)
                           _buildTextField(rowIndex, 0, row.undinian, 'Undinian'),
                           const SizedBox(height: 20),
 

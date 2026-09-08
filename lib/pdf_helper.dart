@@ -11,18 +11,15 @@ class PdfHelper {
   }) async {
     final pdf = pw.Document();
 
-    // 1. Load the system IPA font asset into memory for the PDF canvas
     final fontData = await rootBundle.load('assets/fonts/charisRegular.ttf');
     final ipaFont = pw.Font.ttf(fontData);
 
-    // 2. Build multi-page structured document layouts
     pdf.addPage(
       pw.MultiPage(
         maxPages: 500,
         pageFormat: PdfPageFormat.letter,
         margin: const pw.EdgeInsets.all(36),
         build: (context) => [
-          // Header Banner
           pw.Header(
             level: 0,
             child: pw.Row(
@@ -46,7 +43,6 @@ class PdfHelper {
           ),
           pw.SizedBox(height: 16),
 
-          // Core Data Layout Table
           pw.TableHelper.fromTextArray(
             headers: [
               'English Definition',
@@ -148,31 +144,33 @@ class PdfHelper {
     );
   }
 
-  /// Generate a PDF for linguistic glossing with color-coded words and Undinian font support
+  /// Generate a PDF for linguistic glossing with color-coded words
   static Future<void> generateGlossingPdf({
-    required dynamic glossingRows, // List<_GlossingRow> from glossing_view.dart
+    required dynamic glossingRows,
   }) async {
     final pdf = pw.Document();
 
-    // Load Undinian font for PDF rendering
+    // Load fonts
     late pw.Font undianianFont;
+    late pw.Font charisFont;
+
     try {
-      final undianianFontData = await rootBundle.load('assets/fonts/undinian.ttf');
+      final undianianFontData =
+          await rootBundle.load('assets/fonts/undinian.ttf');
       undianianFont = pw.Font.ttf(undianianFontData);
+      debugPrint('✓ Undinian font loaded for PDF');
     } catch (e) {
-      debugPrint('WARNING: Could not load Undinian font for PDF: $e');
-      debugPrint('Using default font instead. Undinian text may not render correctly.');
-      // Fallback to default font
+      debugPrint('✗ Could not load Undinian font for PDF: $e');
       undianianFont = pw.Font.helvetica();
     }
 
-    // Load Charis font
-    late pw.Font charisFont;
     try {
-      final charisFontData = await rootBundle.load('assets/fonts/charisRegular.ttf');
+      final charisFontData =
+          await rootBundle.load('assets/fonts/charisRegular.ttf');
       charisFont = pw.Font.ttf(charisFontData);
+      debugPrint('✓ Charis font loaded for PDF');
     } catch (e) {
-      debugPrint('WARNING: Could not load Charis font for PDF: $e');
+      debugPrint('✗ Could not load Charis font for PDF: $e');
       charisFont = pw.Font.helvetica();
     }
 
@@ -194,6 +192,7 @@ class PdfHelper {
         pw.Text(
           label,
           style: pw.TextStyle(
+            font: font,
             fontSize: 10,
             fontWeight: pw.FontWeight.bold,
             color: PdfColors.grey700,
@@ -232,7 +231,8 @@ class PdfHelper {
                     color: color != null
                         ? _colorToPdfColor(color)
                         : PdfColors.black,
-                    fontWeight: color != null ? pw.FontWeight.bold : null,
+                    fontWeight:
+                        color != null ? pw.FontWeight.bold : pw.FontWeight.normal,
                   ),
                 ),
               );
@@ -248,7 +248,6 @@ class PdfHelper {
         pageFormat: PdfPageFormat.letter,
         margin: const pw.EdgeInsets.all(50),
         build: (context) => [
-          // Title
           pw.Text(
             'Linguistic Glossing Analysis',
             style: pw.TextStyle(
@@ -261,13 +260,11 @@ class PdfHelper {
           pw.Container(height: 1.5, color: PdfColors.grey400),
           pw.SizedBox(height: 20),
 
-          // Build content for all glossing rows
           ...List.generate(glossingRows.length, (rowIndex) {
             final row = glossingRows[rowIndex];
             return pw.Column(
               crossAxisAlignment: pw.CrossAxisAlignment.start,
               children: [
-                // Row header
                 pw.Text(
                   'Translation Set ${rowIndex + 1}',
                   style: pw.TextStyle(
@@ -279,7 +276,6 @@ class PdfHelper {
                 ),
                 pw.SizedBox(height: 10),
 
-                // Undinian Row
                 if (row.undinian.text.isNotEmpty)
                   ..._buildColoredRow(
                     'Undinian Text',
@@ -288,7 +284,6 @@ class PdfHelper {
                     undianianFont,
                   ),
 
-                // IPA Row
                 if (row.ipa.text.isNotEmpty)
                   ..._buildColoredRow(
                     'IPA Pronunciation',
@@ -297,7 +292,6 @@ class PdfHelper {
                     charisFont,
                   ),
 
-                // Leipzig Row
                 if (row.leipzig.text.isNotEmpty)
                   ..._buildColoredRow(
                     'Leipzig Notation',
@@ -306,7 +300,6 @@ class PdfHelper {
                     charisFont,
                   ),
 
-                // English Row
                 if (row.english.text.isNotEmpty)
                   ..._buildColoredRow(
                     'English Translation',
