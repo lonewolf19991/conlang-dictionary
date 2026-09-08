@@ -30,6 +30,7 @@ class _DictionaryViewState extends State<DictionaryView> {
       TextEditingController();
 
   String _selectedWordType = 'Noun';
+  bool _protected = false;
   List<String> _wordTypes = [
     'Noun',
     'Verb',
@@ -95,28 +96,29 @@ class _DictionaryViewState extends State<DictionaryView> {
   void _handleGeneratorDialog() {
     GeneratorDialogHelper.showGeneratorDialog(
       context: context,
-      onSave: (eng, und, type, notes, examples) async {
-        await DatabaseHelper.instance.insertEntry(
+      onSave: (eng, und, type, notes, examples, _) {
+        DatabaseHelper.instance.insertEntry(
           eng,
           und,
           type,
           notes,
           examples,
-        );
-
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('Successfully added "$und" ($type)!'),
-            ),
-          );
-          _refreshList(filter: _searchController.text);
-        }
+        ).then((_) {
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('Successfully added "$und" ($type)!'),
+              ),
+            );
+            _refreshList(filter: _searchController.text);
+          }
+        });
       },
     );
   }
 
   void _showAddEntryDialog() {
+    _clearForm();
     showDialog(
       context: context,
       builder: (dialogContext) {
@@ -178,6 +180,20 @@ class _DictionaryViewState extends State<DictionaryView> {
                       decoration: const InputDecoration(labelText: 'Examples'),
                       maxLines: 3,
                     ),
+                    const SizedBox(height: 8),
+                    CheckboxListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: const Text('Protected'),
+                      subtitle: const Text(
+                        'Warn before this word is changed in the future.',
+                      ),
+                      value: _protected,
+                      onChanged: (value) {
+                        setDialogState(() {
+                          _protected = value ?? false;
+                        });
+                      },
+                    ),
                   ],
                 ),
               ),
@@ -235,6 +251,7 @@ class _DictionaryViewState extends State<DictionaryView> {
         notes,
         examples,
         formCtx,
+        (existingRow['protected'] as int?) == 1,
       );
     } else {
       await DatabaseHelper.instance.insertEntry(
@@ -243,6 +260,7 @@ class _DictionaryViewState extends State<DictionaryView> {
         type,
         notes,
         examples,
+        protected: _protected,
       );
       _clearForm();
       if (formCtx.mounted) Navigator.pop(formCtx);
@@ -258,13 +276,18 @@ class _DictionaryViewState extends State<DictionaryView> {
     String notes,
     String examples,
     BuildContext formCtx,
+    bool existingProtected,
   ) {
     showDialog(
       context: context,
       builder: (warnCtx) {
         return AlertDialog(
           title: const Text('Constraint Match Found'),
-          content: const Text('Word already exists. Overwrite everything?'),
+          content: Text(
+            existingProtected
+                ? 'This word is protected because it was used in one of the texts. Are you sure you want to change this word, it was used in one of the texts?'
+                : 'Word already exists. Overwrite everything?',
+          ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(warnCtx),
@@ -283,6 +306,7 @@ class _DictionaryViewState extends State<DictionaryView> {
                   type,
                   notes,
                   examples,
+                  protected: existingProtected ? true : _protected,
                 );
                 _clearForm();
                 if (warnCtx.mounted) Navigator.pop(warnCtx);
@@ -344,6 +368,19 @@ class _DictionaryViewState extends State<DictionaryView> {
                 Text(item['undinian'] ?? '', style: _ipaStyle),
                 const Divider(),
                 Text('Type: ${item['word_type']}'),
+                if ((item['protected'] as int?) == 1) ...[
+                  const SizedBox(height: 8),
+                  const Row(
+                    children: [
+                      Icon(Icons.lock, size: 16, color: Colors.orange),
+                      SizedBox(width: 6),
+                      Text(
+                        'Protected',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
+                ],
                 const SizedBox(height: 12),
                 const Text(
                   'Notes:',
@@ -406,6 +443,7 @@ class _DictionaryViewState extends State<DictionaryView> {
     _undinianController.text = item['undinian'] ?? '';
     _notesController.text = item['notes'] ?? '';
     _examplesController.text = item['example_sentences'] ?? '';
+    _protected = (item['protected'] as int?) == 1;
     final existingType = item['word_type'] ?? 'Noun';
     if (_wordTypes.contains(existingType) && existingType != 'Other...') {
       _selectedWordType = existingType;
@@ -467,6 +505,20 @@ class _DictionaryViewState extends State<DictionaryView> {
                       controller: _examplesController,
                       decoration: const InputDecoration(labelText: 'Examples'),
                     ),
+                    const SizedBox(height: 8),
+                    CheckboxListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: const Text('Protected'),
+                      subtitle: const Text(
+                        'Warn before this word is changed in the future.',
+                      ),
+                      value: _protected,
+                      onChanged: (value) {
+                        setDialogState(() {
+                          _protected = value ?? false;
+                        });
+                      },
+                    ),
                   ],
                 ),
               ),
@@ -493,6 +545,19 @@ class _DictionaryViewState extends State<DictionaryView> {
                                 customInput.substring(1).toLowerCase();
                     }
                     if (eng.isEmpty || und.isEmpty) return;
+
+                    final wasProtected = (item['protected'] as int?) == 1;
+
+                    // A protected word requires explicit confirmation before
+                    // any of its data can be changed.
+                    if (wasProtected) {
+                      final confirmed = await _showProtectedWordWarning(
+                        item['english'] ?? 'this word',
+                      );
+
+                      if (!confirmed) return;
+                    }
+
                     await DatabaseHelper.instance.updateEntry(
                       item['id'] as int,
                       eng,
@@ -500,7 +565,9 @@ class _DictionaryViewState extends State<DictionaryView> {
                       type,
                       notes,
                       examples,
+                      protected: _protected,
                     );
+
                     _clearForm();
                     if (editCtx.mounted) Navigator.pop(editCtx);
                     _refreshList(filter: _searchController.text);
@@ -515,6 +582,32 @@ class _DictionaryViewState extends State<DictionaryView> {
     );
   }
 
+  Future<bool> _showProtectedWordWarning(String word) async {
+    final result = await showDialog<bool>(
+      context: context,
+      builder: (warningCtx) {
+        return AlertDialog(
+          title: const Text('Protected Word'),
+          content: Text(
+            'Are you sure you want to change this word, it was used in one of the texts?',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(warningCtx, false),
+              child: const Text('No'),
+            ),
+            ElevatedButton(
+              onPressed: () => Navigator.pop(warningCtx, true),
+              child: const Text('Yes'),
+            ),
+          ],
+        );
+      },
+    );
+
+    return result ?? false;
+  }
+
   void _clearForm() {
     _englishController.clear();
     _undinianController.clear();
@@ -522,6 +615,7 @@ class _DictionaryViewState extends State<DictionaryView> {
     _examplesController.clear();
     _customWordTypeController.clear();
     _selectedWordType = 'Noun';
+    _protected = false;
   }
 
   @override

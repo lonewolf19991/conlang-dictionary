@@ -23,7 +23,7 @@ class DatabaseHelper {
 
     final Database db = await openDatabase(
       path,
-      version: 3,
+      version: 4,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
     );
@@ -70,6 +70,12 @@ class DatabaseHelper {
     if (oldVersion < 3) {
       await _createDictionaryEntriesTable(db);
     }
+    if (oldVersion < 4) {
+      // Add protected column to existing dictionary_entries table
+      await db.execute(
+        'ALTER TABLE dictionary_entries ADD COLUMN protected INTEGER DEFAULT 0'
+      );
+    }
   }
 
   Future<void> _createDictionaryEntriesTable(Database db) async {
@@ -80,7 +86,8 @@ class DatabaseHelper {
         undinian TEXT UNIQUE,
         word_type TEXT,
         notes TEXT,
-        example_sentences TEXT
+        example_sentences TEXT,
+        protected INTEGER DEFAULT 0
       )
     ''');
   }
@@ -111,8 +118,36 @@ class DatabaseHelper {
   // --- EXISTING QUILL DOCUMENT METHODS ---
   Future<int> insertDocument(String title, String contentJson) async {
     final db = await instance.database;
-    return await db.insert('documents', {'title': title, 'content': contentJson},
-        conflictAlgorithm: ConflictAlgorithm.replace);
+    return await db.insert(
+      'documents',
+      {'title': title, 'content': contentJson},
+    );
+  }
+
+  Future<Map<String, dynamic>?> getDocumentByTitle(String title) async {
+    final db = await instance.database;
+    final results = await db.query(
+      'documents',
+      where: 'title = ?',
+      whereArgs: [title],
+      limit: 1,
+    );
+
+    return results.isNotEmpty ? results.first : null;
+  }
+
+  Future<int> updateDocument(
+    int id,
+    String title,
+    String contentJson,
+  ) async {
+    final db = await instance.database;
+    return await db.update(
+      'documents',
+      {'title': title, 'content': contentJson},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
   }
 
   Future<List<Map<String, dynamic>>> getAllDocuments() async {
@@ -140,20 +175,24 @@ class DatabaseHelper {
     return res.isNotEmpty;
   }
 
-  Future<int> insertEntry(String eng, String und, String type, String notes, String examples) async {
+  Future<int> insertEntry(String eng, String und, String type, String notes, String examples, {bool protected = false}) async {
     final db = await instance.database;
     final id = await db.insert('dictionary_entries', {
-      'english': eng, 'undinian': und, 'word_type': type, 'notes': notes, 'example_sentences': examples
+      'english': eng, 'undinian': und, 'word_type': type, 'notes': notes, 'example_sentences': examples, 'protected': protected ? 1 : 0
     });
     await triggerGitBackup(); // Synchronizes JSON and fires bash push script
     return id;
   }
 
-  Future<int> updateEntry(int id, String eng, String und, String type, String notes, String examples) async {
+  Future<int> updateEntry(int id, String eng, String und, String type, String notes, String examples, {bool? protected}) async {
     final db = await instance.database;
-    final count = await db.update('dictionary_entries', {
+    final updateData = <String, dynamic>{
       'english': eng, 'undinian': und, 'word_type': type, 'notes': notes, 'example_sentences': examples
-    }, where: 'id = ?', whereArgs: [id]);
+    };
+    if (protected != null) {
+      updateData['protected'] = protected ? 1 : 0;
+    }
+    final count = await db.update('dictionary_entries', updateData, where: 'id = ?', whereArgs: [id]);
     await triggerGitBackup(); // Synchronizes JSON and fires bash push script
     return count;
   }
@@ -180,6 +219,46 @@ class DatabaseHelper {
       "SELECT DISTINCT word_type FROM dictionary_entries WHERE word_type IS NOT NULL AND word_type != ''"
     );
     return List.generate(maps.length, (i) => maps[i]['word_type'] as String);
+  }
+
+  /// Check if a word is protected by its ID
+  Future<bool> isWordProtected(int id) async {
+    final db = await instance.database;
+    final results = await db.query(
+      'dictionary_entries',
+      where: 'id = ?',
+      whereArgs: [id],
+      limit: 1,
+    );
+    if (results.isEmpty) return false;
+    return (results.first['protected'] as int?) == 1;
+  }
+
+  /// Toggle protection status of a word
+  Future<int> toggleProtection(int id) async {
+    final db = await instance.database;
+    final isCurrentlyProtected = await isWordProtected(id);
+    final count = await db.update(
+      'dictionary_entries',
+      {'protected': isCurrentlyProtected ? 0 : 1},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+    await triggerGitBackup();
+    return count;
+  }
+
+  /// Set protection status of a word
+  Future<int> setProtection(int id, bool protect) async {
+    final db = await instance.database;
+    final count = await db.update(
+      'dictionary_entries',
+      {'protected': protect ? 1 : 0},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+    await triggerGitBackup();
+    return count;
   }
 
  Future<String> restoreDatabaseFromGitHub() async {
@@ -221,6 +300,7 @@ class DatabaseHelper {
               'word_type': item['word_type'],
               'notes': item['notes'],
               'example_sentences': item['example_sentences'],
+              'protected': item['protected'] ?? 0,
             },
           );
         }
