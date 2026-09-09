@@ -64,7 +64,6 @@ class _GlossingViewState extends State<GlossingView> {
   @override
   void initState() {
     super.initState();
-    // Run comprehensive ligature debugging on startup
     Future.delayed(const Duration(milliseconds: 100), () {
       FontFeatureHelper.debugLigatureRendering();
       FontFeatureHelper.verifyLigatureSupport(context);
@@ -176,7 +175,6 @@ class _GlossingViewState extends State<GlossingView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Label
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -213,10 +211,6 @@ class _GlossingViewState extends State<GlossingView> {
           ],
         ),
         const SizedBox(height: 8),
-
-        // Text input with ligature support
-        // Note: TextField (EditableText) has limited support for OpenType features
-        // Ligatures will show better in the rendered display below
         TextField(
           controller: controller,
           onChanged: (_) => setState(() {}),
@@ -247,8 +241,6 @@ class _GlossingViewState extends State<GlossingView> {
           maxLines: null,
           minLines: 2,
         ),
-
-        // Colored words display with ligature support
         const SizedBox(height: 10),
         _buildColoredWordsDisplay(rowIndex, fieldIndex, controller, fontFamily),
       ],
@@ -301,7 +293,7 @@ class _GlossingViewState extends State<GlossingView> {
                 ? RichText(
                     text: TextSpan(
                       style: FontFeatureHelper.createUndianianTextStyle(
-                        fontSize: 45, // 3x bigger for Undinian
+                        fontSize: 45,
                         color: hasColor ? color : Colors.black87,
                         fontWeight:
                             hasColor ? FontWeight.w600 : FontWeight.normal,
@@ -459,92 +451,6 @@ class _GlossingViewState extends State<GlossingView> {
                     ),
               ),
               const SizedBox(height: 28),
-
-              // Ligature test toggle
-              ExpansionTile(
-                title: const Text('Ligature Test & Debugging'),
-                subtitle: const Text('Check if ligatures are rendering correctly'),
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          'Type consonant-vowel pairs in the Undinian field below:',
-                          style: TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                        const SizedBox(height: 12),
-                        Container(
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                            color: Colors.grey.shade100,
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: Text(
-                            'Examples: ba be bi bo bu ca ce ci co cu da de di do du',
-                            style: TextStyle(
-                              fontFamily: 'Undinian',
-                              fontSize: 14,
-                              fontFeatures: FontFeatureHelper.getUndianianFeatures(),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        RichText(
-                          text: TextSpan(
-                            children: [
-                              const TextSpan(
-                                text: '✓ Ligatures working: ',
-                                style: TextStyle(
-                                  color: Colors.green,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              TextSpan(
-                                text: 'Each pair (ba, be, bi) appears as a SINGLE merged glyph',
-                                style: TextStyle(color: Colors.green.shade700),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        RichText(
-                          text: TextSpan(
-                            children: [
-                              const TextSpan(
-                                text: '✗ Ligatures NOT working: ',
-                                style: TextStyle(
-                                  color: Colors.red,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              TextSpan(
-                                text:
-                                    'Characters stay separate (2 chars visible per pair)',
-                                style: TextStyle(color: Colors.red.shade700),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        const Text(
-                          '📋 Check the Flutter console (bottom of IDE) for detailed diagnostic information.',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontStyle: FontStyle.italic,
-                            color: Colors.blue,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 28),
-
-              // Dynamic glossing rows
               ...List.generate(glossingRows.length, (rowIndex) {
                 final row = glossingRows[rowIndex];
                 return Column(
@@ -559,7 +465,6 @@ class _GlossingViewState extends State<GlossingView> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // Row header
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
@@ -580,20 +485,12 @@ class _GlossingViewState extends State<GlossingView> {
                             ],
                           ),
                           const SizedBox(height: 16),
-
-                          // Undinian (with ligatures)
                           _buildTextField(rowIndex, 0, row.undinian, 'Undinian'),
                           const SizedBox(height: 20),
-
-                          // IPA
                           _buildTextField(rowIndex, 1, row.ipa, 'Charis'),
                           const SizedBox(height: 20),
-
-                          // Leipzig
                           _buildTextField(rowIndex, 2, row.leipzig, 'Charis'),
                           const SizedBox(height: 20),
-
-                          // English
                           _buildTextField(rowIndex, 3, row.english, 'Charis'),
                         ],
                       ),
@@ -602,8 +499,6 @@ class _GlossingViewState extends State<GlossingView> {
                   ],
                 );
               }),
-
-              // Add new row button
               Center(
                 child: ElevatedButton.icon(
                   icon: const Icon(Icons.add),
@@ -619,7 +514,6 @@ class _GlossingViewState extends State<GlossingView> {
                   onPressed: _addNewGlossingRow,
                 ),
               ),
-
               const SizedBox(height: 32),
             ],
           ),

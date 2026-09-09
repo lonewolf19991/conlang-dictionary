@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' show Color;
 import 'package:flutter/services.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -12,9 +12,12 @@ class PdfHelper {
     debugPrint('[PdfHelper] $message');
   }
 
-  // Rasterizes Undinian font text into PNG bytes using ui.ParagraphBuilder 
-  // to ensure ligatures render 100% identically to the app UI in glossing views.
-  static Future<Uint8List> _renderUndinianToImage(String text, {double fontSize = 48.0}) async {
+  // Rasterizes Undinian font text into PNG bytes with custom color support
+  static Future<Uint8List> _renderUndinianToImage(
+    String text, {
+    double fontSize = 48.0,
+    ui.Color color = const ui.Color(0xFF000000),
+  }) async {
     try {
       final builder = ui.ParagraphBuilder(
         ui.ParagraphStyle(
@@ -25,7 +28,7 @@ class PdfHelper {
         ..pushStyle(ui.TextStyle(
           fontFamily: 'Undinian',
           fontSize: fontSize,
-          color: const ui.Color(0xFF000000),
+          color: color,
         ))
         ..addText(text);
 
@@ -54,7 +57,7 @@ class PdfHelper {
     }
   }
 
-  /// Dictionary View PDF Export (Table format with filtered/full selection support)[cite: 11]
+  /// Dictionary View PDF Export (Table format with filtered/full selection support)
   static Future<void> generateDictionaryPdf({
     required List<Map<String, dynamic>> entries,
     required bool printAll,
@@ -150,7 +153,7 @@ class PdfHelper {
     );
   }
 
-  /// Text Editor Workspace PDF Export[cite: 11]
+  /// Text Editor Workspace PDF Export
   static Future<void> generateDocumentPdf({
     required String documentTitle,
     required String plainTextContent,
@@ -208,12 +211,10 @@ class PdfHelper {
     );
   }
 
-  /// Linguistic Glossing Tool PDF Export (with rasterized script ligatures)[cite: 10]
+  /// Linguistic Glossing Tool PDF Export (aligned word columns, colored words/glyphs)
   static Future<void> generateGlossingPdf({
-    List<Map<String, String>>? glossingEntries,
-    dynamic glossingRows,
+    required dynamic glossingRows,
     String? documentTitle,
-    String? title,
   }) async {
     _log('generateGlossingPdf called.');
     final pdf = pw.Document();
@@ -226,45 +227,32 @@ class PdfHelper {
       charisFont = pw.Font.helvetica();
     }
 
-    final docTitle = documentTitle ?? title ?? 'Linguistic Glossing Analysis';
+    final docTitle = documentTitle ?? 'Linguistic Glossing Analysis';
 
-    List<Map<String, String>> normalizedEntries = [];
-    List<Uint8List?> undinianImages = [];
+    PdfColor _colorToPdfColor(Color color) {
+      return PdfColor.fromInt(color.value);
+    }
 
-    if (glossingRows != null) {
-      for (var row in glossingRows) {
-        try {
-          final uText = row.undinian.text ?? '';
-          final iText = row.ipa.text ?? '';
-          final lText = row.leipzig.text ?? '';
-          final eText = row.english.text ?? '';
+    // Pre-render Undinian images for all rows and words with their corresponding colors
+    List<Map<int, Uint8List>> rowUndinianImages = [];
+    for (var row in glossingRows) {
+      Map<int, Uint8List> imgMap = {};
+      final String undinianText = (row.undinian.text ?? '').toString();
+      final List<String> words = undinianText.split(' ').where((String w) => w.isNotEmpty).toList();
+      final uColors = row.undianianWordColors ?? row.undinianWordColors ?? {};
 
-          normalizedEntries.add({
-            'undinian': uText,
-            'ipa': iText,
-            'leipzig': lText,
-            'english': eText,
-          });
+      for (int i = 0; i < words.length; i++) {
+        final color = uColors[i];
+        final uiColor = color != null 
+            ? ui.Color(color.value) 
+            : const ui.Color(0xFF000000);
 
-          if (uText.isNotEmpty) {
-            final imgBytes = await _renderUndinianToImage(uText);
-            undinianImages.add(imgBytes);
-          } else {
-            undinianImages.add(null);
-          }
-        } catch (_) {}
-      }
-    } else if (glossingEntries != null) {
-      for (var entry in glossingEntries) {
-        final uText = entry['undinian'] ?? '';
-        normalizedEntries.add(entry);
-        if (uText.isNotEmpty) {
-          final imgBytes = await _renderUndinianToImage(uText);
-          undinianImages.add(imgBytes);
-        } else {
-          undinianImages.add(null);
+        final imgBytes = await _renderUndinianToImage(words[i], color: uiColor);
+        if (imgBytes.isNotEmpty) {
+          imgMap[i] = imgBytes;
         }
       }
+      rowUndinianImages.add(imgMap);
     }
 
     pdf.addPage(
@@ -283,175 +271,144 @@ class PdfHelper {
           pw.SizedBox(height: 4),
           pw.Container(height: 1.5, color: PdfColors.grey400),
           pw.SizedBox(height: 20),
-          ...normalizedEntries.asMap().entries.map((mapEntry) {
-            final index = mapEntry.key;
-            final entry = mapEntry.value;
+          ...List.generate(glossingRows.length, (rowIndex) {
+            final row = glossingRows[rowIndex];
+            final String uText = (row.undinian.text ?? '').toString();
+            final String iText = (row.ipa.text ?? '').toString();
+            final String lText = (row.leipzig.text ?? '').toString();
+            final String eText = (row.english.text ?? '').toString();
 
-            final undinianText = entry['undinian'] ?? '';
-            final ipaText = entry['ipa'] ?? '';
-            final leipzigText = entry['leipzig'] ?? '';
-            final englishText = entry['english'] ?? '';
-            final uImage = (index < undinianImages.length) ? undinianImages[index] : null;
+            if (uText.isEmpty && iText.isEmpty && lText.isEmpty && eText.isEmpty) {
+              return pw.SizedBox.shrink();
+            }
+
+            final List<String> uWords = uText.split(' ').where((String w) => w.isNotEmpty).toList();
+            final List<String> iWords = iText.split(' ').where((String w) => w.isNotEmpty).toList();
+            final List<String> lWords = lText.split(' ').where((String w) => w.isNotEmpty).toList();
+            final List<String> eWords = eText.split(' ').where((String w) => w.isNotEmpty).toList();
+
+            final int maxCols = [uWords.length, iWords.length, lWords.length, eWords.length]
+                .reduce((a, b) => a > b ? a : b);
+
+            if (maxCols == 0) return pw.SizedBox.shrink();
+
+            final uColors = row.undianianWordColors ?? row.undinianWordColors ?? {};
+            final iColors = row.ipaWordColors ?? {};
+            final lColors = row.leipzigWordColors ?? {};
+            final eColors = row.englishWordColors ?? {};
+            final imgMap = rowUndinianImages[rowIndex];
+
+            List<pw.TableRow> tableRows = [];
+
+            // 1. Undinian Row
+            List<pw.Widget> uRowCells = [];
+            for (int col = 0; col < maxCols; col++) {
+              if (col < uWords.length) {
+                final color = uColors[col];
+                final pdfColor = color != null ? _colorToPdfColor(color) : null;
+                final img = imgMap[col];
+
+                uRowCells.add(
+                  pw.Container(
+                    padding: const pw.EdgeInsets.only(bottom: 6, right: 12),
+                    child: img != null
+                        ? pw.Image(pw.MemoryImage(img), height: 22, alignment: pw.Alignment.centerLeft)
+                        : pw.Text(uWords[col], style: pw.TextStyle(font: charisFont, fontSize: 12)),
+                  ),
+                );
+              } else {
+                uRowCells.add(pw.SizedBox());
+              }
+            }
+            tableRows.add(pw.TableRow(children: uRowCells));
+
+            // 2. IPA Row
+            List<pw.Widget> iRowCells = [];
+            for (int col = 0; col < maxCols; col++) {
+              if (col < iWords.length) {
+                final color = iColors[col];
+                final pdfColor = color != null ? _colorToPdfColor(color) : null;
+                iRowCells.add(
+                  pw.Container(
+                    padding: const pw.EdgeInsets.only(bottom: 6, right: 12),
+                    child: pw.Text(
+                      iWords[col],
+                      style: pw.TextStyle(
+                        font: charisFont,
+                        fontSize: 11,
+                        fontStyle: pw.FontStyle.italic,
+                        color: pdfColor ?? PdfColors.black,
+                      ),
+                    ),
+                  ),
+                );
+              } else {
+                iRowCells.add(pw.SizedBox());
+              }
+            }
+            tableRows.add(pw.TableRow(children: iRowCells));
+
+            // 3. Leipzig Row
+            List<pw.Widget> lRowCells = [];
+            for (int col = 0; col < maxCols; col++) {
+              if (col < lWords.length) {
+                final color = lColors[col];
+                final pdfColor = color != null ? _colorToPdfColor(color) : null;
+                lRowCells.add(
+                  pw.Container(
+                    padding: const pw.EdgeInsets.only(bottom: 6, right: 12),
+                    child: pw.Text(
+                      lWords[col],
+                      style: pw.TextStyle(
+                        font: charisFont,
+                        fontSize: 11,
+                        fontWeight: pw.FontWeight.bold,
+                        color: pdfColor ?? PdfColors.black,
+                      ),
+                    ),
+                  ),
+                );
+              } else {
+                lRowCells.add(pw.SizedBox());
+              }
+            }
+            tableRows.add(pw.TableRow(children: lRowCells));
+
+            // 4. English Row
+            List<pw.Widget> eRowCells = [];
+            for (int col = 0; col < maxCols; col++) {
+              if (col < eWords.length) {
+                final color = eColors[col];
+                final pdfColor = color != null ? _colorToPdfColor(color) : null;
+                eRowCells.add(
+                  pw.Container(
+                    padding: const pw.EdgeInsets.only(bottom: 6, right: 12),
+                    child: pw.Text(
+                      eWords[col],
+                      style: pw.TextStyle(
+                        font: charisFont,
+                        fontSize: 11,
+                        color: pdfColor ?? PdfColors.black,
+                      ),
+                    ),
+                  ),
+                );
+              } else {
+                eRowCells.add(pw.SizedBox());
+              }
+            }
+            tableRows.add(pw.TableRow(children: eRowCells));
 
             return pw.Container(
-              margin: const pw.EdgeInsets.only(bottom: 20),
+              margin: const pw.EdgeInsets.only(bottom: 24),
               padding: const pw.EdgeInsets.all(12),
               decoration: pw.BoxDecoration(
                 border: pw.Border.all(color: PdfColors.grey300, width: 1),
                 borderRadius: const pw.BorderRadius.all(pw.Radius.circular(6)),
               ),
-              child: pw.Column(
-                crossAxisAlignment: pw.CrossAxisAlignment.start,
-                children: [
-                  pw.Text(
-                    'Translation Set ${index + 1}',
-                    style: pw.TextStyle(
-                      fontSize: 10,
-                      fontWeight: pw.FontWeight.bold,
-                      color: PdfColors.grey700,
-                      font: charisFont,
-                    ),
-                  ),
-                  pw.SizedBox(height: 6),
-                  if (uImage != null && uImage.isNotEmpty) ...[
-                    pw.Row(
-                      crossAxisAlignment: pw.CrossAxisAlignment.start,
-                      children: [
-                        pw.SizedBox(
-                          width: 90,
-                          child: pw.Text(
-                            'Undinian Text:',
-                            style: pw.TextStyle(
-                              fontSize: 10,
-                              font: charisFont,
-                              color: PdfColors.grey700,
-                            ),
-                          ),
-                        ),
-                        pw.Expanded(
-                          child: pw.Image(
-                            pw.MemoryImage(uImage),
-                            height: 24,
-                            alignment: pw.Alignment.centerLeft,
-                          ),
-                        ),
-                      ],
-                    ),
-                    pw.SizedBox(height: 6),
-                  ] else if (undinianText.isNotEmpty) ...[
-                    pw.Row(
-                      crossAxisAlignment: pw.CrossAxisAlignment.start,
-                      children: [
-                        pw.SizedBox(
-                          width: 90,
-                          child: pw.Text(
-                            'Undinian Text:',
-                            style: pw.TextStyle(
-                              fontSize: 10,
-                              font: charisFont,
-                              color: PdfColors.grey700,
-                            ),
-                          ),
-                        ),
-                        pw.Expanded(
-                          child: pw.Text(
-                            undinianText,
-                            style: pw.TextStyle(
-                              font: charisFont,
-                              fontSize: 14,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    pw.SizedBox(height: 6),
-                  ],
-                  if (ipaText.isNotEmpty) ...[
-                    pw.Row(
-                      crossAxisAlignment: pw.CrossAxisAlignment.start,
-                      children: [
-                        pw.SizedBox(
-                          width: 90,
-                          child: pw.Text(
-                            'IPA Pronunciation:',
-                            style: pw.TextStyle(
-                              fontSize: 10,
-                              font: charisFont,
-                              color: PdfColors.grey700,
-                            ),
-                          ),
-                        ),
-                        pw.Expanded(
-                          child: pw.Text(
-                            ipaText,
-                            style: pw.TextStyle(
-                              font: charisFont,
-                              fontSize: 12,
-                              fontStyle: pw.FontStyle.italic,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    pw.SizedBox(height: 6),
-                  ],
-                  if (leipzigText.isNotEmpty) ...[
-                    pw.Row(
-                      crossAxisAlignment: pw.CrossAxisAlignment.start,
-                      children: [
-                        pw.SizedBox(
-                          width: 90,
-                          child: pw.Text(
-                            'Leipzig Notation:',
-                            style: pw.TextStyle(
-                              fontSize: 10,
-                              font: charisFont,
-                              color: PdfColors.grey700,
-                            ),
-                          ),
-                        ),
-                        pw.Expanded(
-                          child: pw.Text(
-                            leipzigText,
-                            style: pw.TextStyle(
-                              font: charisFont,
-                              fontSize: 12,
-                              fontWeight: pw.FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    pw.SizedBox(height: 6),
-                  ],
-                  if (englishText.isNotEmpty) ...[
-                    pw.Row(
-                      crossAxisAlignment: pw.CrossAxisAlignment.start,
-                      children: [
-                        pw.SizedBox(
-                          width: 90,
-                          child: pw.Text(
-                            'English Translation:',
-                            style: pw.TextStyle(
-                              fontSize: 10,
-                              font: charisFont,
-                              color: PdfColors.grey700,
-                            ),
-                          ),
-                        ),
-                        pw.Expanded(
-                          child: pw.Text(
-                            '‘$englishText’',
-                            style: pw.TextStyle(
-                              font: charisFont,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ],
+              child: pw.Table(
+                defaultVerticalAlignment: pw.TableCellVerticalAlignment.middle,
+                children: tableRows,
               ),
             );
           }),
